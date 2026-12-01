@@ -42,7 +42,6 @@ reference. Here is a list of these types:
 `geotrans`             geometric transformation descriptor (or 
                        gfGeoTrans object)
 `fem`                  fem descriptor (or gfFem object)
-`eltm`                 elementary matrix descriptor (or gfEltm object)
 `integ`                integration method descriptor (or gfInteg object)
 `model`                model descriptor (or gfModel object)
 `global_function`      global function descriptor
@@ -69,7 +68,6 @@ gf_asm
   M = gf_asm('mass matrix', mesh_im mim, mesh_fem mf1[, mesh_fem mf2[, int region]])
   L = gf_asm('laplacian', mesh_im mim, mesh_fem mf_u, mesh_fem mf_d, vec a[, int region])
   Le = gf_asm('linear elasticity', mesh_im mim, mesh_fem mf_u, mesh_fem mf_d, vec lambda_d, vec mu_d[, int region])
-  TRHS = gf_asm('nonlinear elasticity', mesh_im mim, mesh_fem mf_u, vec U, string law, mesh_fem mf_d, mat params, {'tangent matrix'|'rhs'|'incompressible tangent matrix', mesh_fem mf_p, vec P|'incompressible rhs', mesh_fem mf_p, vec P})
   A = gf_asm('helmholtz', mesh_im mim, mesh_fem mf_u, mesh_fem mf_d, vec k[, int region])
   A = gf_asm('bilaplacian', mesh_im mim, mesh_fem mf_u, mesh_fem mf_d, vec a[, int region])
   A = gf_asm('bilaplacian KL', mesh_im mim, mesh_fem mf_u, mesh_fem mf_d, vec a, vec nu[, int region])
@@ -82,8 +80,6 @@ gf_asm
   gf_asm('define linear hardening function', string name, scalar sigma_y0, scalar H, ... [string 'Frobenius'])
   gf_asm('define Ramberg Osgood hardening function', string name, scalar sigma_ref, {scalar eps_ref | scalar E, scalar alpha}, scalar n[, string 'Frobenius'])
   gf_asm('expression analysis', string expression [, {mesh mesh | mesh_im mim}] [, der_order] [, model model] [, string varname, int is_variable[, {mesh_fem mf | mesh_imd mimd}], ...])
-  {...} = gf_asm('volumic' [,CVLST], expr [, mesh_ims, mesh_fems, data...])
-  {...} = gf_asm('boundary', int bnum, string expr [, mesh_im mim, mesh_fem mf, data...])
   Mi = gf_asm('interpolation matrix', mesh_fem mf, {mesh_fem mfi | vec pts})
   Me = gf_asm('extrapolation matrix',mesh_fem mf,  {mesh_fem mfe | vec pts})
   B = gf_asm('integral contact Uzawa projection', int bnum, mesh_im mim, mesh_fem mf_u, vec U, mesh_fem mf_lambda, vec vec_lambda, mesh_fem mf_obstacle, vec obstacle, scalar r [, {scalar coeff | mesh_fem mf_coeff, vec coeff} [, int option[, scalar alpha, vec W]]])
@@ -193,42 +189,6 @@ gf_asm
     with <latex style="text"><![CDATA[C]]></latex> defined via <literal>lambda_d</literal> and <literal>mu_d</literal>.
     
     Return a spmat object.
-
-
-  ``TRHS = gf_asm('nonlinear elasticity', mesh_im mim, mesh_fem mf_u, vec U, string law, mesh_fem mf_d, mat params, {'tangent matrix'|'rhs'|'incompressible tangent matrix', mesh_fem mf_p, vec P|'incompressible rhs', mesh_fem mf_p, vec P})``
-
-    Assembles terms (tangent matrix and right hand side) for nonlinear elasticity.
-    
-    The solution <literal>U</literal> is required at the current time-step. The <literal>law</literal>
-    may be choosen among:
-    
-    - 'SaintVenant Kirchhoff':
-      Linearized law, should be avoided. This law has the two usual
-      Lame coefficients as parameters, called lambda and mu.
-    - 'Mooney Rivlin':
-      This law has three parameters, called C1, C2 and D1.
-      Can be preceded with the words 'compressible' or 'incompressible' to force
-      a specific version. By default, the incompressible version is considered
-      which requires only the first two material coefficients.
-    - 'neo Hookean':
-      A special case of the 'Mooney Rivlin' law that requires one material
-      coefficient less (C2 = 0). By default, its compressible version is used.
-    - 'Ciarlet Geymonat':
-      This law has 3 parameters, called lambda, mu and gamma, with
-      gamma chosen such that gamma is in ]-lambda/2-mu, -mu[.
-    
-    The parameters of the material law are described on the mesh_fem <literal>mf_d</literal>.
-    The matrix <literal>params</literal> should have <literal>nbdof(mf_d)</literal> columns, each row
-    correspounds to a parameter.
-    
-    The last argument selects what is to be built: either the tangent
-    matrix, or the right hand side. If the incompressibility is
-    considered, it should be followed by a mesh_fem <literal>mf_p</literal>, for the
-    pression.
-    
-    Return a spmat object (tangent matrix), vec object (right hand
-    side), tuple of spmat objects (incompressible tangent matrix), or
-    tuple of vec objects (incompressible right hand side).
 
 
   ``A = gf_asm('helmholtz', mesh_im mim, mesh_fem mf_u, mesh_fem mf_d, vec k[, int region])``
@@ -362,36 +322,6 @@ gf_asm
 
     Analyse a high-level generic assembly expression and print
     information about the provided expression.
-
-
-  ``{...} = gf_asm('volumic' [,CVLST], expr [, mesh_ims, mesh_fems, data...])``
-
-    Low-level generic assembly procedure for volumic assembly.
-    
-    The expression <literal>expr</literal> is evaluated over the mesh_fem's listed in the
-    arguments (with optional data) and assigned to the output arguments.
-    For details about the syntax of assembly expressions, please refer
-    to the getfem user manual (or look at the file getfem_assembling.h
-    in the GetFEM sources).
-    
-    For example, the L2 norm of a field can be computed with::
-    
-      gf_compute('L2 norm') or with the square root of:
-    
-      gf_asm('volumic','u=data(#1); V()+=u(i).u(j).comp(Base(#1).Base(#1))(i,j)',mim,mf,U)
-    
-    The Laplacian stiffness matrix can be evaluated with::
-    
-      gf_asm('laplacian',mim, mf, mf_data, A) or equivalently with:
-    
-      gf_asm('volumic','a=data(#2);M(#1,#1)+=sym(comp(Grad(#1).Grad(#1).Base(#2))(:,i,:,i,j).a(j))', mim,mf,mf_data,A);
-
-
-  ``{...} = gf_asm('boundary', int bnum, string expr [, mesh_im mim, mesh_fem mf, data...])``
-
-    Low-level generic boundary assembly.
-    
-    See the help for gf_asm('volumic').
 
 
   ``Mi = gf_asm('interpolation matrix', mesh_fem mf, {mesh_fem mfi | vec pts})``
@@ -985,79 +915,6 @@ gf_delete
     once.
     
 
-gf_eltm
--------------------------------------------
-
-**Synopsis**
-
-::
-
-  E = gf_eltm('base', fem FEM)
-  E = gf_eltm('grad', fem FEM)
-  E = gf_eltm('hessian', fem FEM)
-  E = gf_eltm('normal')
-  E = gf_eltm('grad_geotrans')
-  E = gf_eltm('grad_geotrans_inv')
-  E = gf_eltm('product', eltm A, eltm B)
-
-**Description :**
-
-
-General constructor for eltm objects.
-
-
-  This object represents a type of elementary matrix. In order to obtain a
-  numerical value of these matrices, see gf_mesh_im_get(mesh_im MI, 'eltm').
-
-  If you have very particular assembling needs, or if you just want to check
-  the content of an elementary matrix, this function might be useful. But
-  the generic assembly abilities of gf_asm(...) should suit most needs.
-
-
-**Command list :**
-
-
-
-  ``E = gf_eltm('base', fem FEM)``
-
-    return a descriptor for the integration of shape functions on
-    elements, using the fem <literal>FEM</literal>. 
-
-
-  ``E = gf_eltm('grad', fem FEM)``
-
-    return a descriptor for the integration of the gradient of shape
-    functions on elements, using the fem <literal>FEM</literal>.
-
-
-  ``E = gf_eltm('hessian', fem FEM)``
-
-    return a descriptor for the integration of the hessian of shape
-    functions on elements, using the fem <literal>FEM</literal>.
-
-
-  ``E = gf_eltm('normal')``
-
-    return a descriptor for the unit normal of convex faces.
-
-
-  ``E = gf_eltm('grad_geotrans')``
-
-    return a descriptor to the gradient matrix of the geometric
-    transformation.
-
-
-  ``E = gf_eltm('grad_geotrans_inv')``
-
-    return a descriptor to the inverse of the gradient matrix of the
-    geometric transformation (this is rarely used).
-
-
-  ``E = gf_eltm('product', eltm A, eltm B)``
-
-    return a descriptor for the integration of the tensorial product of
-    elementary matrices <literal>A</literal> and <literal>B</literal>.
-
 gf_fem
 -------------------------------------------
 
@@ -1573,15 +1430,8 @@ General constructor for integ objects.
     description of finite element and integration methods for a complete
     reference):
     
-     - IM_EXACT_SIMPLEX(n) :
-       Exact integration on simplices (works only with linear geometric
-       transformations and PK fem's).
      - IM_PRODUCT(A,B) :
        Product of two integration methods.
-     - IM_EXACT_PARALLELEPIPED(n) :
-       Exact integration on parallelepipeds.
-     - IM_EXACT_PRISM(n) :
-       Exact integration on prisms.
      - IM_GAUSS1D(k) :
        Gauss method on the segment, order <literal>k=1,3,...,99</literal>.
      - IM_NC(n,k) :
@@ -1614,9 +1464,8 @@ General constructor for integ objects.
     
      - I = gf_integ('IM_GAUSS_PARALLELEPIPED(2,5)')
     
-    Note that 'exact integration' should be avoided in general, since they
-    only apply to linear geometric transformations, are quite slow, and
-    subject to numerical stability problems for high degree fem's. 
+    Note that the exact integration methods (IM_EXACT_SIMPLEX, ...) have
+    been removed in GetFEM 6.0. 
 
 gf_integ_get
 -------------------------------------------
@@ -1647,7 +1496,8 @@ gf_integ_get
 
   ``b = gf_integ_get(integ I, 'is_exact')``
 
-    Return 0 if the integration is an approximate one.
+    Return 0 (exact integration methods have been removed in GetFEM 6.0,
+    all methods are approximate ones).
 
 
   ``d = gf_integ_get(integ I, 'dim')``
@@ -1663,40 +1513,35 @@ gf_integ_get
     Count the points for the volume integration, and points for
     surface integration on each face of the reference convex.
     
-    Only for approximate methods, this has no meaning for exact
-    integration methods!
+    Only for approximate methods (not for IM_NONE).
 
 
   ``Pp = gf_integ_get(integ I, 'pts')``
 
     Return the list of integration points
     
-    Only for approximate methods, this has no meaning for exact
-    integration methods!
+    Only for approximate methods (not for IM_NONE).
 
 
   ``Pf = gf_integ_get(integ I, 'face_pts',F)``
 
     Return the list of integration points for a face.
     
-    Only for approximate methods, this has no meaning for exact
-    integration methods!
+    Only for approximate methods (not for IM_NONE).
 
 
   ``Cp = gf_integ_get(integ I, 'coeffs')``
 
     Returns the coefficients associated to each integration point.
     
-    Only for approximate methods, this has no meaning for exact
-    integration methods!
+    Only for approximate methods (not for IM_NONE).
 
 
   ``Cf = gf_integ_get(integ I, 'face_coeffs',F)``
 
     Returns the coefficients associated to each integration of a face.
     
-    Only for approximate methods, this has no meaning for exact
-    integration methods!
+    Only for approximate methods (not for IM_NONE).
 
 
   ``s = gf_integ_get(integ I, 'char')``
@@ -1864,6 +1709,7 @@ gf_linsolve
   {U, cond} = gf_linsolve('lu', spmat M, vec b)
   {U, cond} = gf_linsolve('superlu', spmat M, vec b)
   {U, cond} = gf_linsolve('mumps', spmat M, vec b, ... ['sym'])
+  {lambda, PHI} = gf_linsolve('eigsh', spmat K[, spmat M][, int nev[, scalar sigma]])
 
 **Description :**
 
@@ -1919,6 +1765,20 @@ gf_linsolve
     If the option <literal>sym</literal> is provided, the symmetric version of the MUMPS
     solver will be used.
 
+
+  ``{lambda, PHI} = gf_linsolve('eigsh', spmat K[, spmat M][, int nev[, scalar sigma]])``
+
+    The <literal>nev</literal> eigenvalues (6 by default) nearest to <literal>sigma</literal> (0 by
+    default) of <literal>K.phi = lambda M.phi</literal>, and their modes, by ARPACK-ng.
+    
+    <literal>K</literal> should be symmetric and <literal>M</literal> symmetric positive semi-definite
+    (<literal>M</literal> omitted: the identity). The eigenvalues <literal>lambda</literal> are
+    ascending, the modes are the rows of <literal>PHI</literal> (nev x n), M-orthonormal.
+    The implicitly restarted Lanczos method of ARPACK in shift-invert
+    mode, <literal>K - sigma M</literal> factorized by MUMPS or SuperLU (the same method
+    and defaults as scipy.sparse.linalg.eigsh). Needs <literal>nev < n</literal>.
+    Available when GetFEM is built with ARPACK-ng.
+
 gf_mesh
 -------------------------------------------
 
@@ -1939,8 +1799,12 @@ gf_mesh
   M = gf_mesh('load', string filename)
   M = gf_mesh('from string', string s)
   M = gf_mesh('import', string format, string filename)
+  M = gf_mesh('faces', mesh m2[, imat CVFIDs])
   M = gf_mesh('clone', mesh m2)
-  M = gf_mesh('generate', mesher_object mo, scalar h[, int K = 1[, mat vertices]])
+  M = gf_mesh('parallelepipeds', mesh m2)
+  M = gf_mesh('quadrangles', mesh m2[, scalar qmin = 0.4])
+  M = gf_mesh('generate', mesher_object mo, scalar h[, int K = 1[, mat vertices[, mat size_points, vec sizes[, scalar growth = 1.3]]]])
+  M = gf_mesh('generate surface', mesher_object mo, scalar h[, int K = 1[, mat vertices[, mat size_points, vec sizes[, scalar growth = 1.3]]]])
 
 **Description :**
 
@@ -2083,19 +1947,66 @@ General constructor for mesh objects.
       "GT='GT_QK(2,2)';ORG=[0,0,0];SIZES=[4];NSUBDIV=[3];SYMMETRIES=2"
 
 
+  ``M = gf_mesh('faces', mesh m2[, imat CVFIDs])``
+
+    Create the mesh of faces of <literal>m2</literal>: one element per face listed in
+    <literal>CVFIDs</literal> (a two-rows matrix: convex #ids, face numbers), by default
+    the outer faces of <literal>m2</literal>. Each element has the nodes of its face and the
+    geometric transformation of the face (of the same degree as that of
+    its convex: the faces of a curved mesh are curved), in the space of
+    <literal>m2</literal>; the points are shared. The elements are numbered in the order of
+    <literal>CVFIDs</literal> (for instance, the boundary of a 3D mesh as a surface mesh).
+
+
   ``M = gf_mesh('clone', mesh m2)``
 
     Create a copy of a mesh.
 
 
-  ``M = gf_mesh('generate', mesher_object mo, scalar h[, int K = 1[, mat vertices]])``
+  ``M = gf_mesh('parallelepipeds', mesh m2)``
+
+    Create a mesh of quadrilaterals (2D) or hexahedra (3D) by splitting each
+    simplex of <literal>m2</literal> (a mesh of triangles or tetrahedra, possibly curved)
+    into parallelepipeds, one per vertex: the cell of a vertex has for
+    vertices the centers of gravity of the faces (of all dimensions) of the
+    simplex containing it. The geometric transformations are GT_QK of the
+    degree of those of <literal>m2</literal>, whose curved boundary is then followed. The
+    regions of <literal>m2</literal> are transferred. With the meshes of
+    <literal></literal>gf_mesh('generate')<literal></literal>, any domain can thus be meshed with
+    quadrilaterals or hexahedra (of fair, not optimal, shape: angles of
+    about 120 degrees at the centers of gravity).
+
+
+  ``M = gf_mesh('quadrangles', mesh m2[, scalar qmin = 0.4])``
+
+    Create a mesh of quadrilaterals from a mesh <literal>m2</literal> of triangles (possibly
+    curved): the pairs of adjacent triangles making a convex quadrilateral
+    of quality at least <literal>qmin</literal> (1 - the largest deviation of its angles
+    from the right angle, relative to it) are recombined, the best first,
+    then each quadrilateral is split into four and each remaining triangle
+    into three. The quadrilaterals are about half the size of the triangles
+    (mesh with twice the size wanted); they follow a curved boundary of
+    <literal>m2</literal>, but the new nodes on a straight boundary of a curved domain are
+    on the chords (project them on the domain). The regions of <literal>m2</literal> are
+    transferred (two triangles are recombined only if they are in the same
+    regions and their common edge is in no region).
+
+
+  ``M = gf_mesh('generate', mesher_object mo, scalar h[, int K = 1[, mat vertices[, mat size_points, vec sizes[, scalar growth = 1.3]]]])``
 
     Call the experimental mesher of GetFEM on the geometry represented
     by <literal>mo</literal>. Please control the conformity of the produced mesh. You can
     help the mesher by adding a priori vertices in the array <literal>vertices</literal>
     which should be of size <literal></literal>n x m<literal></literal> where <literal></literal>n<literal></literal> n is the dimension of
-    the mesh and <literal></literal>m<literal></literal> the number of points. <literal>h</literal> is approximate diameter
-    of the elements. <literal>K</literal> is the degree of the mesh (>1 for curved boundaries).
+    the mesh and <literal></literal>m<literal></literal> the number of points (possibly none). <literal>h</literal> is
+    approximate diameter of the elements. <literal>K</literal> is the degree of the mesh
+    (>1 for curved boundaries). Local sizes may be given at points: the
+    columns of <literal>size_points</literal> (<literal></literal>n x p<literal></literal>), of sizes <literal>sizes</literal> (<literal></literal>p<literal></literal> values,
+    smaller than <literal>h</literal>); the size of the elements at a point is then
+    min(h, s + (growth - 1) d) over the sizes s given, d being the distance
+    to the points of size s (<literal>growth</literal>: the rate at which the elements grow
+    away from them). Local sizes are given on parts of the domain (an edge,
+    a face, a region) by points sampled on them, about s apart.
     The mesher will try to optimize the quality of the elements. This
     operation may be time consuming. Note that if the mesh generation fails,
     because of some random procedure used, it can be run again since it will
@@ -2104,6 +2015,19 @@ General constructor for mesh objects.
     deactivated using <literal>gf_util('trace level', 2)</literal>. More information
     can be obtained by <literal>gf_util('trace level', 4)</literal>. See <literal></literal>gf_mesher_object<literal></literal>
     to manipulate geometric primitives in order to describe the geometry.
+
+
+  ``M = gf_mesh('generate surface', mesher_object mo, scalar h[, int K = 1[, mat vertices[, mat size_points, vec sizes[, scalar growth = 1.3]]]])``
+
+    Mesh of the boundary only of the geometry represented by <literal>mo</literal>, with the
+    experimental mesher of GetFEM (the arguments are the ones of
+    <literal></literal>gf_mesh('generate')<literal></literal>): triangles in 3D (segments in 2D), curved
+    for <literal>K</literal> > 1. The boundary is sampled with the size <literal>h</literal> (its edges and
+    corners first, in 3D), the volume is meshed with elements growing away
+    from it, and the outer faces of this mesh are kept and improved (edge
+    flips and smoothing on the boundary). Faster than meshing the volume
+    with the size <literal>h</literal> when <literal>h</literal> is small, the surface mesh is closed (each
+    edge in two triangles) and conforming at the sharp edges.
 
 gf_mesh_get
 -------------------------------------------
@@ -3479,7 +3403,6 @@ gf_mesh_im_get
 
   {I, CV2I} = gf_mesh_im_get(mesh_im MI, 'integ'[, mat CVids])
   CVids = gf_mesh_im_get(mesh_im MI, 'convex_index')
-  M = gf_mesh_im_get(mesh_im MI, 'eltm', eltm em, int cv [, int f])
   Ip = gf_mesh_im_get(mesh_im MI, 'im_nodes'[, mat CVids])
   gf_mesh_im_get(mesh_im MI, 'save',string filename[, 'with mesh'])
   gf_mesh_im_get(mesh_im MI, 'char'[,'with mesh'])
@@ -3518,18 +3441,6 @@ gf_mesh_im_get
     Return the list of convexes who have a integration method.
     
     Convexes who have the dummy IM_NONE method are not listed.
-
-
-  ``M = gf_mesh_im_get(mesh_im MI, 'eltm', eltm em, int cv [, int f])``
-
-    Return the elementary matrix (or tensor) integrated on the convex <literal>cv</literal>.
-    
-    **WARNING**
-    
-    Be sure that the fem used for the construction of <literal>em</literal> is compatible
-    with the fem assigned to element <literal>cv</literal> ! This is not checked by the
-    function ! If the argument <literal>f</literal> is given, then the elementary tensor
-    is integrated on the face <literal>f</literal> of <literal>cv</literal> instead of the whole convex.
 
 
   ``Ip = gf_mesh_im_get(mesh_im MI, 'im_nodes'[, mat CVids])``
@@ -3890,9 +3801,15 @@ gf_mesher_object
   MF = gf_mesher_object('cone', vec origin, vec n, scalar length, scalar half_angle)
   MF = gf_mesher_object('torus', scalar R, scalar r)
   MF = gf_mesher_object('rectangle', vec rmin, vec rmax)
+  MF = gf_mesher_object('ellipse', vec center, scalar r1, scalar r2[, scalar angle])
+  MF = gf_mesher_object('ellipsoid', vec center, vec radii[, mat axes])
+  MF = gf_mesher_object('polygon', mat vertices[, mat controls])
   MF = gf_mesher_object('intersect', mesher_object object1 , mesher_object object2, ...)
   MF = gf_mesher_object('union', mesher_object object1 , mesher_object object2, ...)
-  MF = gf_mesher_object('set minus', mesher_object object1 , mesher_object object2)
+  MF = gf_mesher_object('set minus', mesher_object object1 , mesher_object object2, ...)
+  MF = gf_mesher_object('extrusion', mesher_object object2d, scalar z0, scalar z1)
+  MF = gf_mesher_object('revolution', mesher_object object2d)
+  MF = gf_mesher_object('placed', mesher_object object, vec origin, vec axis1[, vec axis2])
 
 **Description :**
 
@@ -3944,6 +3861,31 @@ General constructor for mesher_object objects.
     Represents a rectangle (or parallelepiped in 3D) parallel to the axes.
 
 
+  ``MF = gf_mesher_object('ellipse', vec center, scalar r1, scalar r2[, scalar angle])``
+
+    Represents an ellipse in 2D of semi-axes <literal>r1</literal> and <literal>r2</literal>, the first one
+    along the direction of angle <literal>angle</literal> (in radians, 0 by default) with
+    the x axis.
+
+
+  ``MF = gf_mesher_object('ellipsoid', vec center, vec radii[, mat axes])``
+
+    Represents an ellipsoid in 3D of semi-axes <literal>radii</literal> (3 values), along
+    the x, y and z axes, or along the columns of the 3 x 3 matrix <literal>axes</literal>
+    (orthonormalized).
+
+
+  ``MF = gf_mesher_object('polygon', mat vertices[, mat controls])``
+
+    Represents a simple polygon in 2D (not necessarily convex), the columns
+    of <literal>vertices</literal> (2 x n) being its vertices, in either order. With
+    <literal>controls</literal> (4 x n), its sides may be curved: the side j, from the
+    vertex j to the vertex j+1 (the last one to the first one), is the
+    cubic Bezier curve of control points the vertex j, (controls[0, j],
+    controls[1, j]), (controls[2, j], controls[3, j]) and the vertex j+1,
+    or a segment if its column of <literal>controls</literal> is NaN.
+
+
   ``MF = gf_mesher_object('intersect', mesher_object object1 , mesher_object object2, ...)``
 
     Intersection of several objects.
@@ -3954,9 +3896,32 @@ General constructor for mesher_object objects.
     Union of several objects.
 
 
-  ``MF = gf_mesher_object('set minus', mesher_object object1 , mesher_object object2)``
+  ``MF = gf_mesher_object('set minus', mesher_object object1 , mesher_object object2, ...)``
 
-    Geometric object being object1 minus object2.
+    Geometric object being object1 minus object2 (minus the union of
+    object2, object3, ... when more objects are given).
+
+
+  ``MF = gf_mesher_object('extrusion', mesher_object object2d, scalar z0, scalar z1)``
+
+    3D object obtained by extruding the 2D object <literal>object2d</literal> along the z
+    axis, between z = <literal>z0</literal> and z = <literal>z1</literal>.
+
+
+  ``MF = gf_mesher_object('revolution', mesher_object object2d)``
+
+    3D object obtained by the revolution about the z axis of the 2D object
+    <literal>object2d</literal>, given in the (r, z) half plane (r >= 0). The parts of
+    <literal>object2d</literal> with r < 0 are ignored.
+
+
+  ``MF = gf_mesher_object('placed', mesher_object object, vec origin, vec axis1[, vec axis2])``
+
+    The object <literal>object</literal>, given in a local frame, placed with the origin of
+    its frame at <literal>origin</literal> and its first axes along <literal>axis1</literal> (and <literal>axis2</literal>
+    in 3D; the third one is axis1 x axis2): a rigid motion. The axes are
+    orthonormalized (<literal>axis2</literal> is made orthogonal to <literal>axis1</literal>). For instance,
+    an extrusion of a 2D object in any plane.
 
 gf_mesher_object_get
 -------------------------------------------
@@ -3966,6 +3931,8 @@ gf_mesher_object_get
 ::
 
   s = gf_mesher_object_get(mesher_object MO, 'char')
+  d = gf_mesher_object_get(mesher_object MO, 'distance', mat PTS)
+  Q = gf_mesher_object_get(mesher_object MO, 'project', mat PTS)
   gf_mesher_object_get(mesher_object MO, 'display')
 
 **Description :**
@@ -3985,6 +3952,22 @@ gf_mesher_object_get
     This can be used to perform comparisons between two
     different mesher_object objects.
     This function is to be completed.
+
+
+  ``d = gf_mesher_object_get(mesher_object MO, 'distance', mat PTS)``
+
+    The signed distance of the mesher_object at the points <literal>PTS</literal> (one point per
+    column): negative inside, zero on its boundary (not exactly the
+    euclidean distance for every object, see the mesher).
+
+
+  ``Q = gf_mesher_object_get(mesher_object MO, 'project', mat PTS)``
+
+    The points <literal>PTS</literal> (one point per column) projected on the boundary
+    of the mesher_object (on its zero level, by Newton iterations along the
+    gradient of its signed distance), e.g. the new boundary nodes of a
+    refined mesh. A point already on it stays; a point whose projection
+    fails stays too.
 
 
   ``gf_mesher_object_get(mesher_object MO, 'display')``
@@ -4038,7 +4021,7 @@ gf_model_get
   t = gf_model_get(model M, 'get time')
   T = gf_model_get(model M, 'tangent_matrix')
   gf_model_get(model M, 'rhs')
-  gf_model_get(model M, 'brick term rhs', int ind_brick[, int ind_term, int sym, int ind_iter])
+  gf_model_get(model M, 'brick term rhs', int ind_brick[, int ind_term, int sym])
   z = gf_model_get(model M, 'memsize')
   gf_model_get(model M, 'variable list')
   gf_model_get(model M, 'brick list')
@@ -4061,11 +4044,8 @@ gf_model_get
   V = gf_model_get(model M, 'compute Von Mises or Tresca', string varname, string lawname, string dataname, mesh_fem mf_vm[, string version])
   V = gf_model_get(model M, 'compute finite strain elasticity Von Mises',  string lawname, string varname, string params, mesh_fem mf_vm[, int region])
   V = gf_model_get(model M, 'compute second Piola Kirchhoff tensor', string varname, string lawname, string dataname, mesh_fem mf_sigma)
-  gf_model_get(model M, 'elastoplasticity next iter', mesh_im mim, string varname, string previous_dep_name, string projname, string datalambda, string datamu, string datathreshold, string datasigma)
   gf_model_get(model M, 'small strain elastoplasticity next iter', mesh_im mim,  string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, string theta = '1' [, string dt = 'timestep']] [, int region = -1])
   V = gf_model_get(model M, 'small strain elastoplasticity Von Mises', mesh_im mim, mesh_fem mf_vm, string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, string theta = '1' [, string dt = 'timestep']] [, int region])
-  V = gf_model_get(model M, 'compute elastoplasticity Von Mises or Tresca', string datasigma, mesh_fem mf_vm[, string version])
-  V = gf_model_get(model M, 'compute plastic part', mesh_im mim, mesh_fem mf_pl, string varname, string previous_dep_name, string projname, string datalambda, string datamu, string datathreshold, string datasigma)
   gf_model_get(model M, 'finite strain elastoplasticity next iter', mesh_im mim, string lawname, string unknowns_type, [, string varnames, ...] [, string params, ...] [, int region = -1])
   V = gf_model_get(model M, 'compute finite strain elastoplasticity Von Mises', mesh_im mim, mesh_fem mf_vm, string lawname, string unknowns_type, [, string varnames, ...] [, string params, ...] [, int region = -1])
   V = gf_model_get(model M, 'sliding data group name of large sliding contact brick', int indbrick)
@@ -4118,17 +4098,15 @@ gf_model_get
     Return the right hand side of the tangent problem.
 
 
-  ``gf_model_get(model M, 'brick term rhs', int ind_brick[, int ind_term, int sym, int ind_iter])``
+  ``gf_model_get(model M, 'brick term rhs', int ind_brick[, int ind_term, int sym])``
 
     Gives the access to the part of the right hand side of a term
-    of a particular nonlinear brick. Does not account of the eventual
-    time dispatcher. An assembly of the rhs has to be done first.
-    <literal>ind_brick</literal> is the brick index. <literal>ind_term</literal> is the index of the
-    term inside the brick (default value : 1).
-    <literal>sym</literal> is to access to the second right hand side of for symmetric
-    terms acting on two different variables (default is 0).
-    <literal>ind_iter</literal> is the iteration number when time dispatchers are
-    used (default is 1).
+    of a particular nonlinear brick. An assembly of the rhs has to be
+    done first. <literal>ind_brick</literal> is the brick index. <literal>ind_term</literal> is the index
+    of the term inside the brick (default value :
+    1). <literal>sym</literal> is to access to the second
+    right hand side of for symmetric terms acting on two different
+    variables (default is 0).
 
 
   ``z = gf_model_get(model M, 'memsize')``
@@ -4249,12 +4227,13 @@ gf_model_get
       whether the solver converged. For a linear problem, <literal>converged</literal> is 0
       when the linear solver failed: singular matrix detected by the solver
       (zero pivot), or computed solution whose normwise backward error
-      |K U - F| / (|K| |U| + |F|) exceeds max(<literal>max_res</literal>, 1e-8) (for instance
+      <latex style="text"><![CDATA[\|K U - F\| / (\|K\| \|U\| + \|F\|)]]></latex>
+      exceeds max(<literal>max_res</literal>, 1e-8) (for instance
       a solver leaving a zero solution). On a singular but compatible
       system, a solution may be found while <literal>converged</literal> is 0: it is then not
       unique. A numerically singular or very ill-conditioned matrix is not
       always detected, since the backward error of a stable direct solver
-      remains small: check |K U - F| / |F| if needed.
+      remains small: check <latex style="text"><![CDATA[\|K U - F\| / \|F\|]]></latex> if needed.
     
       Note that it is possible to disable some variables
       (see gf_model_set(model M, 'disable variable') ) in order to
@@ -4360,19 +4339,6 @@ gf_model_get
     coefficients.
 
 
-  ``gf_model_get(model M, 'elastoplasticity next iter', mesh_im mim, string varname, string previous_dep_name, string projname, string datalambda, string datamu, string datathreshold, string datasigma)``
-
-    Used with the old (obsolete) elastoplasticity brick to pass from an
-    iteration to the next one.
-    Compute and save the stress constraints sigma for the next iterations.
-    'mim' is the integration method to use for the computation.
-    'varname' is the main variable of the problem.
-    'previous_dep_name' represents the displacement at the previous time step.
-    'projname' is the type of projection to use. For the moment it could only be 'Von Mises' or 'VM'.
-    'datalambda' and 'datamu' are the Lame coefficients of the material.
-    'datasigma' is a vector which will contain the new stress constraints values.
-
-
   ``gf_model_get(model M, 'small strain elastoplasticity next iter', mesh_im mim,  string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, string theta = '1' [, string dt = 'timestep']] [, int region = -1])``
 
     Function that allows to pass from a time step to another for the
@@ -4395,21 +4361,6 @@ gf_model_get
     exactly the same as for <literal>add_small_strain_elastoplasticity_brick</literal>.
     Remember that <literal>small_strain_elastoplasticity_next_iter</literal> has to be called
     before any call of this function.
-
-
-  ``V = gf_model_get(model M, 'compute elastoplasticity Von Mises or Tresca', string datasigma, mesh_fem mf_vm[, string version])``
-
-    Compute on <literal>mf_vm</literal> the Von-Mises or the Tresca stress of a field for plasticity and return it into the vector V.
-    <literal>datasigma</literal> is a vector which contains the stress constraints values
-    supported by the mesh. <literal>version</literal> should be 'Von_Mises' or 'Tresca'
-    ('Von_Mises' is the default).
-
-
-  ``V = gf_model_get(model M, 'compute plastic part', mesh_im mim, mesh_fem mf_pl, string varname, string previous_dep_name, string projname, string datalambda, string datamu, string datathreshold, string datasigma)``
-
-    Compute on <literal>mf_pl</literal> the plastic part and return it into the vector V.
-    <literal>datasigma</literal> is a vector which contains the stress constraints values
-    supported by the mesh.
 
 
   ``gf_model_get(model M, 'finite strain elastoplasticity next iter', mesh_im mim, string lawname, string unknowns_type, [, string varnames, ...] [, string params, ...] [, int region = -1])``
@@ -4578,7 +4529,6 @@ gf_model_set
   ind = gf_model_set(model M, 'add nonlinear elasticity brick', mesh_im mim, string varname, string constitutive_law, string dataname[, int region])
   ind = gf_model_set(model M, 'add finite strain elasticity brick', mesh_im mim, string constitutive_law, string varname, string params[, int region])
   ind = gf_model_set(model M, 'add small strain elastoplasticity brick', mesh_im mim,  string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, string theta = '1' [, string dt = 'timestep']] [, int region = -1])
-  ind = gf_model_set(model M, 'add elastoplasticity brick', mesh_im mim ,string projname, string varname, string previous_dep_name, string datalambda, string datamu, string datathreshold, string datasigma[, int region])
   ind = gf_model_set(model M, 'add finite strain elastoplasticity brick', mesh_im mim , string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, int region = -1])
   ind = gf_model_set(model M, 'add nonlinear incompressibility brick', mesh_im mim, string varname, string multname_pressure[, int region])
   ind = gf_model_set(model M, 'add finite strain incompressibility brick', mesh_im mim, string varname, string multname_pressure[, int region])
@@ -4604,21 +4554,17 @@ gf_model_set
   gf_model_set(model M, 'enable bricks', ivec bricks_indices)
   gf_model_set(model M, 'disable variable', string varname)
   gf_model_set(model M, 'enable variable', string varname)
-  gf_model_set(model M, 'first iter')
-  gf_model_set(model M, 'next iter')
   ind = gf_model_set(model M, 'add basic contact brick', string varname_u, string multname_n[, string multname_t], string dataname_r, spmat BN[, spmat BT, string dataname_friction_coeff][, string dataname_gap[, string dataname_alpha[, int augmented_version[, string dataname_gamma, string dataname_wt]]])
   ind = gf_model_set(model M, 'add basic contact brick two deformable bodies', string varname_u1, string varname_u2, string multname_n, string dataname_r, spmat BN1, spmat BN2[, string dataname_gap[, string dataname_alpha[, int augmented_version]]])
   gf_model_set(model M, 'contact brick set BN', int indbrick, spmat BN)
   gf_model_set(model M, 'contact brick set BT', int indbrick, spmat BT)
   ind = gf_model_set(model M, 'add nodal contact with rigid obstacle brick',  mesh_im mim, string varname_u, string multname_n[, string multname_t], string dataname_r[, string dataname_friction_coeff], int region, string obstacle[,  int augmented_version])
-  ind = gf_model_set(model M, 'add contact with rigid obstacle brick',  mesh_im mim, string varname_u, string multname_n[, string multname_t], string dataname_r[, string dataname_friction_coeff], int region, string obstacle[,  int augmented_version])
   ind = gf_model_set(model M, 'add integral contact with rigid obstacle brick',  mesh_im mim, string varname_u, string multname, string dataname_obstacle, string dataname_r [, string dataname_friction_coeff], int region [, int option [, string dataname_alpha [, string dataname_wt [, string dataname_gamma [, string dataname_vt]]]]])
   ind = gf_model_set(model M, 'add penalized contact with rigid obstacle brick',  mesh_im mim, string varname_u, string dataname_obstacle, string dataname_r [, string dataname_coeff], int region [, int option, string dataname_lambda, [, string dataname_alpha [, string dataname_wt]]])
   ind = gf_model_set(model M, 'add Nitsche contact with rigid obstacle brick', mesh_im mim, string varname, string Neumannterm, string dataname_obstacle, string gamma0name,  int region[, scalar theta[, string dataname_friction_coeff[, string dataname_alpha, string dataname_wt]]])
   ind = gf_model_set(model M, 'add Nitsche midpoint contact with rigid obstacle brick', mesh_im mim, string varname, string Neumannterm, string Neumannterm_wt, string dataname_obstacle, string gamma0name,  int region, scalar theta, string dataname_friction_coeff, string dataname_alpha, string dataname_wt)
   ind = gf_model_set(model M, 'add Nitsche fictitious domain contact brick', mesh_im mim, string varname1, string varname2, string dataname_d1, string dataname_d2, string gamma0name [, scalar theta[, string dataname_friction_coeff[, string dataname_alpha, string dataname_wt1,string dataname_wt2]]])
   ind = gf_model_set(model M, 'add nodal contact between nonmatching meshes brick',  mesh_im mim1[, mesh_im mim2], string varname_u1[, string varname_u2], string multname_n[, string multname_t], string dataname_r[, string dataname_fr], int rg1, int rg2[, int slave1, int slave2,  int augmented_version])
-  ind = gf_model_set(model M, 'add nonmatching meshes contact brick',  mesh_im mim1[, mesh_im mim2], string varname_u1[, string varname_u2], string multname_n[, string multname_t], string dataname_r[, string dataname_fr], int rg1, int rg2[, int slave1, int slave2,  int augmented_version])
   ind = gf_model_set(model M, 'add integral contact between nonmatching meshes brick',  mesh_im mim, string varname_u1, string varname_u2, string multname, string dataname_r [, string dataname_friction_coeff], int region1, int region2 [, int option [, string dataname_alpha [, string dataname_wt1 , string dataname_wt2]]])
   ind = gf_model_set(model M, 'add penalized contact between nonmatching meshes brick',  mesh_im mim, string varname_u1, string varname_u2, string dataname_r [, string dataname_coeff], int region1, int region2 [, int option [, string dataname_lambda, [, string dataname_alpha [, string dataname_wt1, string dataname_wt2]]]])
   ind = gf_model_set(model M, 'add integral large sliding contact brick raytracing', string dataname_r, scalar release_distance, [, string dataname_fr[, string dataname_alpha[, int version]]])
@@ -5548,7 +5494,8 @@ gf_model_set
     vector field described on a finite element method for variable
     coefficients. <literal>region</literal> is an optional mesh region on which the term
     is added. If it is not specified, it is added on the whole mesh.
-    This brick use the low-level generic assembly.
+    Since GetFEM 6.0, this brick is a GWFL term (the variable should have
+    the same dimension as the mesh).
     Returns the brick index in the model.
 
 
@@ -5654,29 +5601,6 @@ gf_model_set
     strain and plastic multiplier).
 
 
-  ``ind = gf_model_set(model M, 'add elastoplasticity brick', mesh_im mim ,string projname, string varname, string previous_dep_name, string datalambda, string datamu, string datathreshold, string datasigma[, int region])``
-
-    Old (obsolete) brick which do not use the high level generic
-    assembly. Add a nonlinear elastoplastic term to the model relatively
-    to the variable <literal>varname</literal>, in small deformations, for an isotropic
-    material and for a quasistatic model. <literal>projname</literal> is the type of
-    projection that used: only the Von Mises projection is
-    available with 'VM' or 'Von Mises'.
-    <literal>datasigma</literal> is the variable representing the constraints on the material.
-    <literal>previous_dep_name</literal> represents the displacement at the previous time step.
-    Moreover, the finite element method on which <literal>varname</literal> is described
-    is an K ordered mesh_fem, the <literal>datasigma</literal> one have to be at least
-    an K-1 ordered mesh_fem.
-    <literal>datalambda</literal> and <literal>datamu</literal> are the Lame coefficients of the studied
-    material.
-    <literal>datathreshold</literal> is the plasticity threshold of the material.
-    The three last variables could be constants or described on the
-    same finite element method.
-    <literal>region</literal> is an optional mesh region on which the term is added.
-    If it is not specified, it is added on the whole mesh.
-    Return the brick index in the model.
-
-
   ``ind = gf_model_set(model M, 'add finite strain elastoplasticity brick', mesh_im mim , string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, int region = -1])``
 
     Add a finite strain elastoplasticity brick to the model.
@@ -5726,7 +5650,8 @@ gf_model_set
     condition between the finite element method describing the pressure and the
     primal variable has to be satisfied. <literal>region</literal> is an optional mesh region on
     which the term is added. If it is not specified, it is added on the
-    whole mesh. Return the brick index in the model.
+    whole mesh. Deprecated: identical to 'add finite strain
+    incompressibility brick'. Return the brick index in the model.
 
 
   ``ind = gf_model_set(model M, 'add finite strain incompressibility brick', mesh_im mim, string varname, string multname_pressure[, int region])``
@@ -5996,18 +5921,6 @@ gf_model_set
     Enable a disabled variable (and its attached multipliers).
 
 
-  ``gf_model_set(model M, 'first iter')``
-
-    To be executed before the first iteration of a time integration
-    scheme.
-
-
-  ``gf_model_set(model M, 'next iter')``
-
-    To be executed at the end of each iteration of a time
-    integration scheme.
-
-
   ``ind = gf_model_set(model M, 'add basic contact brick', string varname_u, string multname_n[, string multname_t], string dataname_r, spmat BN[, spmat BT, string dataname_friction_coeff][, string dataname_gap[, string dataname_alpha[, int augmented_version[, string dataname_gamma, string dataname_wt]]])``
 
     Add a contact with or without friction brick to the model.
@@ -6101,11 +6014,6 @@ gf_model_set
     3 for the new unsymmetric method.
     Basically, this brick compute the matrix BN
     and the vectors gap and alpha and calls the basic contact brick.
-
-
-  ``ind = gf_model_set(model M, 'add contact with rigid obstacle brick',  mesh_im mim, string varname_u, string multname_n[, string multname_t], string dataname_r[, string dataname_friction_coeff], int region, string obstacle[,  int augmented_version])``
-
-    DEPRECATED FUNCTION. Use 'add nodal contact with rigid obstacle brick' instead.
 
 
   ``ind = gf_model_set(model M, 'add integral contact with rigid obstacle brick',  mesh_im mim, string varname_u, string multname, string dataname_obstacle, string dataname_r [, string dataname_friction_coeff], int region [, int option [, string dataname_alpha [, string dataname_wt [, string dataname_gamma [, string dataname_vt]]]]])``
@@ -6254,11 +6162,6 @@ gf_model_set
     3 for the new unsymmetric method.
     Basically, this brick computes the matrices BN and BT and the vectors
     gap and alpha and calls the basic contact brick.
-
-
-  ``ind = gf_model_set(model M, 'add nonmatching meshes contact brick',  mesh_im mim1[, mesh_im mim2], string varname_u1[, string varname_u2], string multname_n[, string multname_t], string dataname_r[, string dataname_fr], int rg1, int rg2[, int slave1, int slave2,  int augmented_version])``
-
-    DEPRECATED FUNCTION. Use 'add nodal contact between nonmatching meshes brick' instead.
 
 
   ``ind = gf_model_set(model M, 'add integral contact between nonmatching meshes brick',  mesh_im mim, string varname_u1, string varname_u2, string multname, string dataname_r [, string dataname_friction_coeff], int region1, int region2 [, int option [, string dataname_alpha [, string dataname_wt1 , string dataname_wt2]]])``
@@ -7529,7 +7432,9 @@ gf_util
   tl = gf_util('warning level' [, int level])
   tl = gf_util('set num threads', int nb_threads)
   tl = gf_util('mpi parallelism level')
+  v = gf_util('version')
   tl = gf_util('mumps linked')
+  tl = gf_util('arpack linked')
 
 **Description :**
 
@@ -7584,9 +7489,21 @@ gf_util
     2 means that both assembly and solve (with MUMPS) are MPI parallel.
 
 
+  ``v = gf_util('version')``
+
+    Returns the version of GetFEM, as a string (e.g. "5.5").
+
+
   ``tl = gf_util('mumps linked')``
 
     Returns 1 if mumps is linked in GetFEM and 0 otherwise.
+    
+
+
+  ``tl = gf_util('arpack linked')``
+
+    Returns 1 if ARPACK-ng is linked in GetFEM (the eigensolver of
+    gf_linsolve('eigsh', ...)) and 0 otherwise.
     
 
 gf_workspace

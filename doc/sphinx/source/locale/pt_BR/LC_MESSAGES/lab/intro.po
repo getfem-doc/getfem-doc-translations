@@ -1,0 +1,239 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2004-2026 GetFEM project
+# This file is distributed under the same license as the GetFEM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: GetFEM 5.6\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 18:48+0000\n"
+"PO-Revision-Date: 2026-11-30 18:48+0000\n"
+"Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+#: ../source/lab/intro.rst:8
+msgid "Introduction and installation"
+msgstr ""
+
+#: ../source/lab/intro.rst:11
+msgid "What it is"
+msgstr ""
+
+#: ../source/lab/intro.rst:13
+msgid ""
+"GetFEM Lab (``getfem_lab``) is a pure |py| package. A model is a file in the"
+" JSON format which follows the logic of |gf|: shared definitions "
+"(parameters, materials, geometries, meshes, fields), then *models*, each of "
+"them a ``gf.Model`` with its variables, modules (predefined physics), weak "
+"form terms and conditions, then global solvers chaining the models. The "
+"interface edits this file; two steps, each in a separate process, compute "
+"from it:"
+msgstr ""
+
+#: ../source/lab/intro.rst:21
+msgid ""
+"the *meshing*: a generated script builds each mesh (with the |gf| mesher, "
+"|gmsh| or Netgen) and evaluates the named selections on it, which become "
+"|gf| regions;"
+msgstr ""
+
+#: ../source/lab/intro.rst:24
+msgid ""
+"the *solve*: a generated |gf| script loads the meshes, builds the models, "
+"solves them and writes the results (integrated quantities, |vtu| files)."
+msgstr ""
+
+#: ../source/lab/intro.rst:27
+msgid "The window of the interface"
+msgstr ""
+
+#: ../source/lab/intro.rst:32
+msgid "Requirements"
+msgstr ""
+
+#: ../source/lab/intro.rst:34
+msgid "|py| 3 (tested with 3.13) and |np|;"
+msgstr ""
+
+#: ../source/lab/intro.rst:35
+msgid ""
+"the ``getfem`` |py| module (see :doc:`../install/install_linux`). Some "
+"features need recent additions to the |gf| mesher: polygons, ellipses, "
+"extrusions and revolutions of 2D objects (an error message says so when the "
+"installed |gf| lacks them);"
+msgstr ""
+
+#: ../source/lab/intro.rst:39
+msgid ""
+"for the window: PySide6, and PyVista (with VTK) for the 3D view (``pip "
+"install pyside6 pyvista``; on Debian, the packages ``python3-pyside6.*`` and"
+" ``python3-pyvista``). The 3D view is the Qt widget of VTK itself (pyvistaqt"
+" is not needed). The command line does not need them;"
+msgstr ""
+
+#: ../source/lab/intro.rst:44
+msgid ""
+"optional: |gmsh| (``pip install gmsh``), the default mesher of the "
+"constructive and CAD geometries, also used to read CAD files and to export "
+"geometries as STEP, IGES or BREP; Netgen (``pip install netgen-mesher``)."
+msgstr ""
+
+#: ../source/lab/intro.rst:48
+msgid ""
+"The package is neither compiled nor installed by the build of |gf|: it is "
+"run from the ``lab`` directory of the sources, or installed with ``pip`` "
+"from there, which gives the command ``getfem_lab``::"
+msgstr ""
+
+#: ../source/lab/intro.rst:57
+msgid "Starting"
+msgstr ""
+
+#: ../source/lab/intro.rst:67
+msgid ""
+"Without installing it, ``python -m getfem_lab`` from the ``lab`` directory "
+"does the same (``python -m getfem_lab examples/plate.json``)."
+msgstr ""
+
+#: ../source/lab/intro.rst:70
+msgid ""
+"Without a file (and with *File ▸ New*), the window opens an empty project: "
+"no geometry, no mesh, no model. The status bar gives the next step (a "
+"geometry, then a mesh of it, then a model on the mesh); *Add a mesh* is "
+"offered once there is a geometry, *Add a model* once there is a mesh. An "
+"empty project is valid, but there is nothing to compute: *Build mesh* and "
+"*Compute* say what is missing. ``getfem_lab new model.json`` writes a "
+"starting model instead (heat conduction on the unit square)."
+msgstr ""
+
+#: ../source/lab/intro.rst:78
+msgid ""
+"``--python /path/to/python`` selects the interpreter that runs the "
+"computations (the one that provides |gf|, |gmsh| and Netgen), when it is not"
+" the one of the interface. A start-up window shows the versions of the "
+"interface and of |gf| (``--no-splash``, or the environment variable "
+"``GETFEM_LAB_NO_SPLASH``, removes it)."
+msgstr ""
+
+#: ../source/lab/intro.rst:85
+msgid "Icon and launcher"
+msgstr ""
+
+#: ../source/lab/intro.rst:87
+msgid ""
+"The interface has its own icon (a tripod in plane elasticity, computed by "
+"the interface itself: ``lab/tools/make_icon.py`` rebuilds it), which is also"
+" the mark of the logo of |gf| (``lab/tools/make_logo.py`` builds the logo, "
+"its letters \"FEM\" meshed in quadrangles, triangles and both, for the "
+"documentation, the Scilab help and the start-up window). The icon is shown "
+"by the bar of the running applications:"
+msgstr ""
+
+#: ../source/lab/intro.rst:94
+msgid ""
+"on macOS, the Dock shows it while the interface runs. The name in the menu "
+"bar and under the icon is \"GetFEM Lab\" when ``pyobjc`` is installed (``pip"
+" install pyobjc-framework-Cocoa``), \"Python\" otherwise;"
+msgstr ""
+
+#: ../source/lab/intro.rst:97
+msgid ""
+"on Linux, the window manager receives it with the windows. The dash of GNOME"
+" (Ubuntu) shows the icon of the *desktop file* of the application: ::"
+msgstr ""
+
+#: ../source/lab/intro.rst:104
+msgid ""
+"writes ``~/.local/share/applications/getfem-lab.desktop`` and the icons in "
+"``~/.local/share/icons/hicolor``. The interface is then also among the "
+"applications (it can be pinned to the dash), and opens as it is started now:"
+" the same interpreter, the same ``PYTHONPATH`` (where ``getfem`` is found), "
+"and the package from the same place. Run it again when one of them changes. "
+"The desktop file finds the windows by their class ``GetFEM Lab`` (X11) or "
+"their identifier ``getfem-lab`` (Wayland)."
+msgstr ""
+
+#: ../source/lab/intro.rst:113
+msgid ""
+"The tests of the interface are in ``lab/tests`` (``python -m pytest tests``,"
+" also run by ``make check``, or ``make -C lab check`` for them only); those "
+"of the window run without a screen."
+msgstr ""
+
+#: ../source/lab/intro.rst:118
+msgid "Environment variables"
+msgstr ""
+
+#: ../source/lab/intro.rst:120
+msgid "``GETFEM_LAB_DEFAULT_MESHER``"
+msgstr ""
+
+#: ../source/lab/intro.rst:121
+msgid ""
+"mesher of the new meshes of the constructive and CAD geometries (default "
+"``gmsh``; ``getfem`` without |gmsh|)."
+msgstr ""
+
+#: ../source/lab/intro.rst:123
+msgid "``GETFEM_LAB_MATERIALS``"
+msgstr ""
+
+#: ../source/lab/intro.rst:124
+msgid ""
+"the file of your own material library (default "
+"``~/.config/getfem_lab/materials.json``)."
+msgstr ""
+
+#: ../source/lab/intro.rst:126
+msgid "``GETFEM_LAB_NO_SPLASH``"
+msgstr ""
+
+#: ../source/lab/intro.rst:127
+msgid "no start-up window (as ``--no-splash``)."
+msgstr ""
+
+#: ../source/lab/intro.rst:128
+msgid "``GETFEM_LAB_WAYLAND``"
+msgstr ""
+
+#: ../source/lab/intro.rst:129
+msgid ""
+"under Wayland (Linux), keeps Qt's Wayland platform. By default the interface"
+" uses Qt's X11 platform there (through XWayland), when it works: the 3D view"
+" is VTK's widget, which renders in an X window, and under Wayland it would "
+"open apart (the frame of the interface empty). Qt's X11 platform needs "
+"``libxcb-cursor0`` (Ubuntu: ``sudo apt install libxcb-cursor0``). "
+"``QT_QPA_PLATFORM``, if set, is used as is."
+msgstr ""
+
+#: ../source/lab/intro.rst:135
+msgid "``GETFEM_LAB_GL_INFO``"
+msgstr ""
+
+#: ../source/lab/intro.rst:136
+msgid ""
+"prints what the OpenGL driver gives to the 3D view (depth buffer, samples, "
+"capabilities), at its first rendering (display problems)."
+msgstr ""
+
+#: ../source/lab/intro.rst:138
+msgid "``GETFEM_LAB_NO_3D``"
+msgstr ""
+
+#: ../source/lab/intro.rst:139
+msgid "replaces the 3D view by a placeholder (tests)."
+msgstr ""
+
+#: ../source/lab/intro.rst:140
+msgid "``GETFEM_LAB_OFFSCREEN_3D``"
+msgstr ""
+
+#: ../source/lab/intro.rst:141
+msgid "draws the 3D view off screen (tests, screenshots)."
+msgstr ""

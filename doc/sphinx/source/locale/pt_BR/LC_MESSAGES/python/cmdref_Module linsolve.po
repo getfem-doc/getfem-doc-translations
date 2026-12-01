@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 06:18+0000\n"
+"POT-Creation-Date: 2026-11-30 18:48+0000\n"
 "PO-Revision-Date: 2018-07-16 07:17+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -112,4 +112,30 @@ msgstr ""
 msgid ""
 "If the option `sym` is provided, the symmetric version of the MUMPS solver "
 "will be used."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
+#: of getfem.getfem.linsolve_eigsh:1
+msgid ""
+"Synopsis: (lambda, PHI) = linsolve_eigsh(SpMat K[, SpMat M][, int nev[, "
+"scalar sigma]])"
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
+#: of getfem.getfem.linsolve_eigsh:3
+msgid ""
+"The `nev` eigenvalues (6 by default) nearest to `sigma` (0 by default) of "
+"`K.phi = lambda M.phi`, and their modes, by ARPACK-ng."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
+#: of getfem.getfem.linsolve_eigsh:6
+msgid ""
+"`K` should be symmetric and `M` symmetric positive semi-definite (`M` "
+"omitted: the identity). The eigenvalues `lambda` are ascending, the modes "
+"are the rows of `PHI` (nev x n), M-orthonormal. The implicitly restarted "
+"Lanczos method of ARPACK in shift-invert mode, `K - sigma M` factorized by "
+"MUMPS or SuperLU (the same method and defaults as "
+"scipy.sparse.linalg.eigsh). Needs `nev < n`. Available when GetFEM is built "
+"with ARPACK-ng."
 msgstr ""

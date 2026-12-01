@@ -4,8 +4,8 @@
 
 .. _ud:
 
-User Documentation
-##################
+User documentation of the library
+#################################
 
 .. toctree::
    :maxdepth: 2
@@ -21,7 +21,6 @@ User Documentation
    binteg
    rmesh
    gasm_high
-   gasm_low
    asm
    interMM
    ifem

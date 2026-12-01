@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 06:18+0000\n"
+"POT-Creation-Date: 2026-11-30 18:48+0000\n"
 "PO-Revision-Date: 2018-07-16 06:58+0000\n"
 "Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/87607/ja/)\n"
@@ -29,36 +29,61 @@ msgstr "gf_mesher_object_get"
 msgid "**Synopsis**"
 msgstr "**概要**"
 
-#: ../source/scilab/cmdref_gf_mesher_object_get.rst:17
+#: ../source/scilab/cmdref_gf_mesher_object_get.rst:19
 msgid "**Description :**"
 msgstr "**説明 :**"
 
-#: ../source/scilab/cmdref_gf_mesher_object_get.rst:20
+#: ../source/scilab/cmdref_gf_mesher_object_get.rst:22
 msgid "General function for querying information about mesher_object objects."
 msgstr "mesher_objectオブジェクトに関する情報を照会するための汎用的な関数です．"
 
-#: ../source/scilab/cmdref_gf_mesher_object_get.rst:23
+#: ../source/scilab/cmdref_gf_mesher_object_get.rst:25
 msgid "**Command list :**"
 msgstr "**コマンドリスト**"
 
-#: ../source/scilab/cmdref_gf_mesher_object_get.rst:27
+#: ../source/scilab/cmdref_gf_mesher_object_get.rst:29
 msgid "``s = gf_mesher_object_get(mesher_object MO, 'char')``"
 msgstr "``s = gf_mesher_object_get(mesher_object MO, 'char')``"
 
-#: ../source/scilab/cmdref_gf_mesher_object_get.rst:29
+#: ../source/scilab/cmdref_gf_mesher_object_get.rst:31
 msgid "Output a (unique) string representation of the mesher_object."
 msgstr "mesher_objectの(ユニークな)string representationを出力します．"
 
-#: ../source/scilab/cmdref_gf_mesher_object_get.rst:31
+#: ../source/scilab/cmdref_gf_mesher_object_get.rst:33
 msgid ""
 "This can be used to perform comparisons between two different mesher_object "
 "objects. This function is to be completed."
 msgstr "これを使用して，2つの異なるmesher_object オブジェクト間の比較を実行できます．この機能は完成予定です．"
 
-#: ../source/scilab/cmdref_gf_mesher_object_get.rst:36
+#: ../source/scilab/cmdref_gf_mesher_object_get.rst:38
+msgid "``d = gf_mesher_object_get(mesher_object MO, 'distance', mat PTS)``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object_get.rst:40
+msgid ""
+"The signed distance of the mesher_object at the points "
+"<literal>PTS</literal> (one point per column): negative inside, zero on its "
+"boundary (not exactly the euclidean distance for every object, see the "
+"mesher)."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object_get.rst:45
+msgid "``Q = gf_mesher_object_get(mesher_object MO, 'project', mat PTS)``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object_get.rst:47
+msgid ""
+"The points <literal>PTS</literal> (one point per column) projected on the "
+"boundary of the mesher_object (on its zero level, by Newton iterations along"
+" the gradient of its signed distance), e.g. the new boundary nodes of a "
+"refined mesh. A point already on it stays; a point whose projection fails "
+"stays too."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object_get.rst:54
 msgid "``gf_mesher_object_get(mesher_object MO, 'display')``"
 msgstr "``gf_mesher_object_get(mesher_object MO, 'display')``"
 
-#: ../source/scilab/cmdref_gf_mesher_object_get.rst:38
+#: ../source/scilab/cmdref_gf_mesher_object_get.rst:56
 msgid "displays a short summary for a mesher_object object."
 msgstr "mesher_objectオブジェクトの概要が表示されます．"

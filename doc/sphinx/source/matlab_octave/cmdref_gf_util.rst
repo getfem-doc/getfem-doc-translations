@@ -17,7 +17,9 @@ gf_util
   tl = gf_util('warning level' [, int level])
   tl = gf_util('set num threads', int nb_threads)
   tl = gf_util('mpi parallelism level')
+  v = gf_util('version')
   tl = gf_util('mumps linked')
+  tl = gf_util('arpack linked')
 
 **Description :**
 
@@ -72,8 +74,20 @@ gf_util
     2 means that both assembly and solve (with MUMPS) are MPI parallel.
 
 
+  ``v = gf_util('version')``
+
+    Returns the version of GetFEM, as a string (e.g. "5.5").
+
+
   ``tl = gf_util('mumps linked')``
 
     Returns 1 if mumps is linked in GetFEM and 0 otherwise.
+    
+
+
+  ``tl = gf_util('arpack linked')``
+
+    Returns 1 if ARPACK-ng is linked in GetFEM (the eigensolver of
+    gf_linsolve('eigsh', ...)) and 0 otherwise.
     
 

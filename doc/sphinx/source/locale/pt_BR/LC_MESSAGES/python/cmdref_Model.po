@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 06:18+0000\n"
+"POT-Creation-Date: 2026-12-01 15:20+0000\n"
 "PO-Revision-Date: 2018-07-16 07:17+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -551,47 +551,11 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.add_contact_with_rigid_obstacle_brick:1
-msgid ""
-"Synopsis: ind = Model.add_contact_with_rigid_obstacle_brick(self,  MeshIm "
-"mim, string varname_u, string multname_n[, string multname_t], string "
-"dataname_r[, string dataname_friction_coeff], int region, string obstacle[,"
-"  int augmented_version])"
-msgstr ""
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.add_contact_with_rigid_obstacle_brick:3
-msgid ""
-"DEPRECATED FUNCTION. Use 'add nodal contact with rigid obstacle brick' "
-"instead."
-msgstr ""
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.add_data:1
 msgid ""
 "Add a fixed size data to the model.  `sizes` is either a integer (for a "
 "scalar or vector data) or a vector of dimensions for a tensor data. `name` "
 "is the data name."
-msgstr ""
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.add_elastoplasticity_brick:1
-msgid ""
-"Old (obsolete) brick which do not use the high level generic assembly. Add a"
-" nonlinear elastoplastic term to the model relatively to the variable "
-"`varname`, in small deformations, for an isotropic material and for a "
-"quasistatic model. `projname` is the type of projection that used: only the "
-"Von Mises projection is available with 'VM' or 'Von Mises'. `datasigma` is "
-"the variable representing the constraints on the material. "
-"`previous_dep_name` represents the displacement at the previous time step. "
-"Moreover, the finite element method on which `varname` is described is an K "
-"ordered mesh_fem, the `datasigma` one have to be at least an K-1 ordered "
-"mesh_fem. `datalambda` and `datamu` are the Lame coefficients of the studied"
-" material. `datathreshold` is the plasticity threshold of the material. The "
-"three last variables could be constants or described on the same finite "
-"element method. `region` is an optional mesh region on which the term is "
-"added. If it is not specified, it is added on the whole mesh. Return the "
-"brick index in the model."
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
@@ -1395,8 +1359,9 @@ msgid ""
 "length depends on the law. It could be a short vector of constant values or "
 "a vector field described on a finite element method for variable "
 "coefficients. `region` is an optional mesh region on which the term is "
-"added. If it is not specified, it is added on the whole mesh. This brick use"
-" the low-level generic assembly. Returns the brick index in the model."
+"added. If it is not specified, it is added on the whole mesh. Since GetFEM "
+"6.0, this brick is a GWFL term (the variable should have the same dimension "
+"as the mesh). Returns the brick index in the model."
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
@@ -1419,8 +1384,8 @@ msgid ""
 " Be aware that an inf-sup condition between the finite element method "
 "describing the pressure and the primal variable has to be satisfied. "
 "`region` is an optional mesh region on which the term is added. If it is not"
-" specified, it is added on the whole mesh. Return the brick index in the "
-"model."
+" specified, it is added on the whole mesh. Deprecated: identical to 'add "
+"finite strain incompressibility brick'. Return the brick index in the model."
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
@@ -1458,22 +1423,6 @@ msgid ""
 "Model.add_nonlinear_term() but for an integration on a direct product of two"
 " domains, a first specfied by ``mim`` and ``region`` and a second one by "
 "``secondary_domain`` which has to be declared first into the model."
-msgstr ""
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.add_nonmatching_meshes_contact_brick:1
-msgid ""
-"Synopsis: ind = Model.add_nonmatching_meshes_contact_brick(self,  MeshIm "
-"mim1[, MeshIm mim2], string varname_u1[, string varname_u2], string "
-"multname_n[, string multname_t], string dataname_r[, string dataname_fr], "
-"int rg1, int rg2[, int slave1, int slave2,  int augmented_version])"
-msgstr ""
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.add_nonmatching_meshes_contact_brick:3
-msgid ""
-"DEPRECATED FUNCTION. Use 'add nodal contact between nonmatching meshes "
-"brick' instead."
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
@@ -2030,12 +1979,11 @@ msgstr ""
 #: of getfem.getfem.Model.brick_term_rhs:1
 msgid ""
 "Gives the access to the part of the right hand side of a term of a "
-"particular nonlinear brick. Does not account of the eventual time "
-"dispatcher. An assembly of the rhs has to be done first. `ind_brick` is the "
-"brick index. `ind_term` is the index of the term inside the brick (default "
-"value : 0). `sym` is to access to the second right hand side of for "
-"symmetric terms acting on two different variables (default is 0). `ind_iter`"
-" is the iteration number when time dispatchers are used (default is 0)."
+"particular nonlinear brick. An assembly of the rhs has to be done first. "
+"`ind_brick` is the brick index. `ind_term` is the index of the term inside "
+"the brick (default value : 0). `sym` is to access to the second right hand "
+"side of for symmetric terms acting on two different variables (default is "
+"0)."
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
@@ -2079,15 +2027,6 @@ msgid ""
 " or a vector field described on a finite element method for variable "
 "coefficients. `version` should be  'Von_Mises' or 'Tresca' ('Von_Mises' is "
 "the default)."
-msgstr ""
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.compute_elastoplasticity_Von_Mises_or_Tresca:1
-msgid ""
-"Compute on `mf_vm` the Von-Mises or the Tresca stress of a field for "
-"plasticity and return it into the vector V. `datasigma` is a vector which "
-"contains the stress constraints values supported by the mesh. `version` "
-"should be 'Von_Mises' or 'Tresca' ('Von_Mises' is the default)."
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
@@ -2138,14 +2077,6 @@ msgid ""
 "Compute the Von-Mises stress  of a displacement field for isotropic "
 "linearized elasticity in 3D or in 2D with plane stress assumption. "
 "Parametrized by Young's modulus and Poisson ratio."
-msgstr ""
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.compute_plastic_part:1
-msgid ""
-"Compute on `mf_pl` the plastic part and return it into the vector V. "
-"`datasigma` is a vector which contains the stress constraints values "
-"supported by the mesh."
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
@@ -2242,20 +2173,6 @@ msgid "displays a short summary for a Model object."
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.elastoplasticity_next_iter:1
-msgid ""
-"Used with the old (obsolete) elastoplasticity brick to pass from an "
-"iteration to the next one. Compute and save the stress constraints sigma for"
-" the next iterations. 'mim' is the integration method to use for the "
-"computation. 'varname' is the main variable of the problem. "
-"'previous_dep_name' represents the displacement at the previous time step. "
-"'projname' is the type of projection to use. For the moment it could only be"
-" 'Von Mises' or 'VM'. 'datalambda' and 'datamu' are the Lame coefficients of"
-" the material. 'datasigma' is a vector which will contain the new stress "
-"constraints values."
-msgstr ""
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.enable_bricks:1
 msgid "Enable a disabled brick."
 msgstr ""
@@ -2285,12 +2202,6 @@ msgid ""
 "function updates the state variables defined in the last two entries of "
 "`varnames`, and resets the plastic multiplier field given as the second "
 "entry of `varnames`."
-msgstr ""
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.first_iter:1
-msgid ""
-"To be executed before the first iteration of a time integration scheme."
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
@@ -2391,12 +2302,6 @@ msgstr ""
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.nbdof:1
 msgid "Return the total number of degrees of freedom of the model."
-msgstr ""
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.next_iter:1
-msgid ""
-"To be executed at the end of each iteration of a time integration scheme."
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
@@ -2615,16 +2520,17 @@ msgid ""
 "Return the number of iterations, if an iterative method is used, and whether"
 " the solver converged. For a linear problem, `converged` is 0 when the "
 "linear solver failed: singular matrix detected by the solver (zero pivot), "
-"or computed solution whose normwise backward error |K U - F| / (|K| |U| + "
-"|F|) exceeds max(`max_res`, 1e-8) (for instance a solver leaving a zero "
-"solution). On a singular but compatible system, a solution may be found "
-"while `converged` is 0: it is then not unique. A numerically singular or "
-"very ill-conditioned matrix is not always detected, since the backward error"
-" of a stable direct solver remains small: check |K U - F| / |F| if needed."
+"or computed solution whose normwise backward error :math:`\\|K U - F\\| / "
+"(\\|K\\| \\|U\\| + \\|F\\|)` exceeds max(`max_res`, 1e-8) (for instance a "
+"solver leaving a zero solution). On a singular but compatible system, a "
+"solution may be found while `converged` is 0: it is then not unique. A "
+"numerically singular or very ill-conditioned matrix is not always detected, "
+"since the backward error of a stable direct solver remains small: check "
+":math:`\\|K U - F\\| / \\|F\\|` if needed."
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.solve:42
+#: of getfem.getfem.Model.solve:43
 msgid ""
 "Note that it is possible to disable some variables (see "
 "Model.disable_variable() ) in order to solve the problem only with respect "

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 06:58+0000\n"
+"POT-Creation-Date: 2026-12-01 15:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -57,15 +57,39 @@ msgid "``MF = MesherObject('rectangle', vec rmin, vec rmax)`` Represents a recta
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject:34
+msgid "``MF = MesherObject('ellipse', vec center, scalar r1, scalar r2[, scalar angle])`` Represents an ellipse in 2D of semi-axes `r1` and `r2`, the first one along the direction of angle `angle` (in radians, 0 by default) with the x axis."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject:39
+msgid "``MF = MesherObject('ellipsoid', vec center, vec radii[, mat axes])`` Represents an ellipsoid in 3D of semi-axes `radii` (3 values), along the x, y and z axes, or along the columns of the 3 x 3 matrix `axes` (orthonormalized)."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject:44
+msgid "``MF = MesherObject('polygon', mat vertices[, mat controls])`` Represents a simple polygon in 2D (not necessarily convex), the columns of `vertices` (2 x n) being its vertices, in either order. With `controls` (4 x n), its sides may be curved: the side j, from the vertex j to the vertex j+1 (the last one to the first one), is the cubic Bezier curve of control points the vertex j, (controls[0, j], controls[1, j]), (controls[2, j], controls[3, j]) and the vertex j+1, or a segment if its column of `controls` is NaN."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject:53
 msgid "``MF = MesherObject('intersect', MesherObject object1 , MesherObject object2, ...)`` Intersection of several objects."
 msgstr ""
 
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject:37
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject:56
 msgid "``MF = MesherObject('union', MesherObject object1 , MesherObject object2, ...)`` Union of several objects."
 msgstr ""
 
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject:40
-msgid "``MF = MesherObject('set minus', MesherObject object1 , MesherObject object2)`` Geometric object being object1 minus object2."
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject:59
+msgid "``MF = MesherObject('set minus', MesherObject object1 , MesherObject object2, ...)`` Geometric object being object1 minus object2 (minus the union of object2, object3, ... when more objects are given)."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject:63
+msgid "``MF = MesherObject('extrusion', MesherObject object2d, scalar z0, scalar z1)`` 3D object obtained by extruding the 2D object `object2d` along the z axis, between z = `z0` and z = `z1`."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject:67
+msgid "``MF = MesherObject('revolution', MesherObject object2d)`` 3D object obtained by the revolution about the z axis of the 2D object `object2d`, given in the (r, z) half plane (r >= 0). The parts of `object2d` with r < 0 are ignored."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject:72
+msgid "``MF = MesherObject('placed', MesherObject object, vec origin, vec axis1[, vec axis2])`` The object `object`, given in a local frame, placed with the origin of its frame at `origin` and its first axes along `axis1` (and `axis2` in 3D; the third one is axis1 x axis2): a rigid motion. The axes are orthonormalized (`axis2` is made orthogonal to `axis1`). For instance, an extrusion of a 2D object in any plane."
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject.char:1
@@ -78,4 +102,12 @@ msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject.display:1
 msgid "displays a short summary for a MesherObject object."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject.distance:1
+msgid "The signed distance of the MesherObject at the points `PTS` (one point per column): negative inside, zero on its boundary (not exactly the euclidean distance for every object, see the mesher)."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.MesherObject.project:1
+msgid "The points `PTS` (one point per column) projected on the boundary of the MesherObject (on its zero level, by Newton iterations along the gradient of its signed distance), e.g. the new boundary nodes of a refined mesh. A point already on it stays; a point whose projection fails stays too."
 msgstr ""

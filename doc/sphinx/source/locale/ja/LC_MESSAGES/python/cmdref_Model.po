@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 06:18+0000\n"
+"POT-Creation-Date: 2026-12-01 15:20+0000\n"
 "PO-Revision-Date: 2018-07-16 07:17+0000\n"
 "Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/87607/ja/)\n"
@@ -712,26 +712,6 @@ msgid ""
 msgstr "接触境界をマスターとスレーブの両方である摩擦ブリックを持つ既存のバイアスされていないNitschelargeスライド接触に追加します．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.add_contact_with_rigid_obstacle_brick:1
-msgid ""
-"Synopsis: ind = Model.add_contact_with_rigid_obstacle_brick(self,  MeshIm "
-"mim, string varname_u, string multname_n[, string multname_t], string "
-"dataname_r[, string dataname_friction_coeff], int region, string obstacle[,"
-"  int augmented_version])"
-msgstr ""
-"概要: ind = Model.add_contact_with_rigid_obstacle_brick(self, MeshIm mim, "
-"string varname_u, string multname_n[, string multname_t], string "
-"dataname_r[, string dataname_friction_coeff], int region, string obstacle[, "
-"int augmented_version])"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.add_contact_with_rigid_obstacle_brick:3
-msgid ""
-"DEPRECATED FUNCTION. Use 'add nodal contact with rigid obstacle brick' "
-"instead."
-msgstr "非推奨機能です．代わりに 'add nodal contact with rigid obstacle brick' を使用してください．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.add_data:1
 msgid ""
 "Add a fixed size data to the model.  `sizes` is either a integer (for a "
@@ -740,34 +720,6 @@ msgid ""
 msgstr ""
 "固定サイズのデータをモデルに追加します． `sizes` は整数(スカラーまたはベクトルデータ用)かテンソルデータの次元のベクトルです． `name` "
 "はデータ名です．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.add_elastoplasticity_brick:1
-msgid ""
-"Old (obsolete) brick which do not use the high level generic assembly. Add a"
-" nonlinear elastoplastic term to the model relatively to the variable "
-"`varname`, in small deformations, for an isotropic material and for a "
-"quasistatic model. `projname` is the type of projection that used: only the "
-"Von Mises projection is available with 'VM' or 'Von Mises'. `datasigma` is "
-"the variable representing the constraints on the material. "
-"`previous_dep_name` represents the displacement at the previous time step. "
-"Moreover, the finite element method on which `varname` is described is an K "
-"ordered mesh_fem, the `datasigma` one have to be at least an K-1 ordered "
-"mesh_fem. `datalambda` and `datamu` are the Lame coefficients of the studied"
-" material. `datathreshold` is the plasticity threshold of the material. The "
-"three last variables could be constants or described on the same finite "
-"element method. `region` is an optional mesh region on which the term is "
-"added. If it is not specified, it is added on the whole mesh. Return the "
-"brick index in the model."
-msgstr ""
-"上位レベルの汎用アセンブリを使用しない古い(廃止予定の)ブリック．等方性材料および準静的モデルの場合，微小変形で変数 `varname` "
-"に対して相対的に非線形弾塑性項をモデルに追加します． `projname` は使用される投影のタイプです． 'VM' または 'Von Mises' "
-"で使用できるのは Von Mises 投影だけです． `datasigma` はマテリアルの制約を表す変数です． `previous_dep_name`"
-" は，前のタイムステップでのディスプレイスメントを表します．さらに， `varname` が記述される有限要素法は，K次のmesh_femであり， "
-"`datasigma` は，少なくともK-1次のmesh_femでなければなりません． `datalambda` および `datamu` "
-"は検討した材料のLame係数である． `datathreshold` "
-"は材料の塑性閾値です．最後の3つの変数は，定数であったり，同じ有限要素法で記述されていたりします． `region` "
-"は項が追加されるオプションのメッシュ領域です．指定しない場合は，メッシュ全体に追加されます．モデル内のブリックインデックスを返します．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.add_element_extrapolation_transformation:1
@@ -1791,22 +1743,10 @@ msgid ""
 "length depends on the law. It could be a short vector of constant values or "
 "a vector field described on a finite element method for variable "
 "coefficients. `region` is an optional mesh region on which the term is "
-"added. If it is not specified, it is added on the whole mesh. This brick use"
-" the low-level generic assembly. Returns the brick index in the model."
+"added. If it is not specified, it is added on the whole mesh. Since GetFEM "
+"6.0, this brick is a GWFL term (the variable should have the same dimension "
+"as the mesh). Returns the brick index in the model."
 msgstr ""
-"変数 `varname` (deprecated "
-"brick，代わりにadd_finite_strain_elasticityを使用してください)に関する非線形弾性項をモデルに追加します．`lawname`"
-" は構成則であり 'SaintVenant Kirchhoff' ， 'Mooney Rivlin' ， 'neo Hookean' ，  "
-"'Ciarlet Geymonat'  または  'generalized Blatz Ko' のいずれかになります． 'Mooney Rivlin' "
-"および 'neo Hookean' 則の名前の前に 'compressible' または 'incompressible' "
-"を付けると，対応するバージョンが使用されます．これらの法則の圧縮性バージョンには，追加の材料係数が1つ必要です．既定では，'Mooney Rivlin'"
-" 則の非圧縮性バージョンと'neo Hookean' 則の圧縮性バージョンが考慮されます．一般に 'neo Hookean' は'Mooney "
-"Rivlin' "
-"則の特殊なケースであり，一つの係数を少なくする必要があります．重要:変数が2次元メッシュ上で定義されている場合，平面歪み近似が自動的に使用されます． "
-"`dataname` "
-"は構成則のパラメータのベクトルです．長さは法則によります．これは，定数値の短いベクトル，または可変係数の有限要素法で記述されたベクトルフィールドです． "
-"`region` "
-"はオプションの項が追加されるメッシュ領域です．指定しない場合は，メッシュ全体に追加されます．このブリックは，低水準汎用アセンブリを使用します．モデル内のブリックのインデックスを返します．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.add_nonlinear_generic_assembly_brick:1
@@ -1830,12 +1770,9 @@ msgid ""
 " Be aware that an inf-sup condition between the finite element method "
 "describing the pressure and the primal variable has to be satisfied. "
 "`region` is an optional mesh region on which the term is added. If it is not"
-" specified, it is added on the whole mesh. Return the brick index in the "
-"model."
+" specified, it is added on the whole mesh. Deprecated: identical to 'add "
+"finite strain incompressibility brick'. Return the brick index in the model."
 msgstr ""
-"非線形非圧縮性条件を(有限歪み弾性の場合) `variable` に追加します． `multname_pressure` "
-"は圧力を表す変数です．圧力を記述する有限要素法と主変数との間の入力条件を満たす必要があることに注意してください． `region` "
-"はオプションの項が追加されるメッシュ領域です．指定しない場合は，メッシュ全体に追加されます．モデル内のブリックインデックスを返します．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.add_nonlinear_term:1
@@ -1884,27 +1821,6 @@ msgstr ""
 "弱形式言語の式で与えられる非線形項を追加します． Model.add_nonlinear_term() "
 "のようではなく，二つのドメインの直積上での積分の場合には，最初に ``mim`` と ``region`` で指定されたものと "
 "``secondary_domain`` で指定されたものを最初にモデルに宣言しなければなりません．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.add_nonmatching_meshes_contact_brick:1
-msgid ""
-"Synopsis: ind = Model.add_nonmatching_meshes_contact_brick(self,  MeshIm "
-"mim1[, MeshIm mim2], string varname_u1[, string varname_u2], string "
-"multname_n[, string multname_t], string dataname_r[, string dataname_fr], "
-"int rg1, int rg2[, int slave1, int slave2,  int augmented_version])"
-msgstr ""
-"概要: ind = Model.add_nonmatching_meshes_contact_brick(self, MeshIm mim1[, "
-"MeshIm mim2], string varname_u1[, string varname_u2], string multname_n[, "
-"string multname_t], string dataname_r[, string dataname_fr], int rg1, int "
-"rg2[, int slave1, int slave2, int augmented_version])"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.add_nonmatching_meshes_contact_brick:3
-msgid ""
-"DEPRECATED FUNCTION. Use 'add nodal contact between nonmatching meshes "
-"brick' instead."
-msgstr ""
-"非推奨機能です．代わりに 'add nodal contact between nonmatching meshes brick' を使用してください．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.add_normal_Dirichlet_condition_with_Nitsche_method:1
@@ -2637,17 +2553,12 @@ msgstr "モデルのブリックのリストを出力に出力します．"
 #: of getfem.getfem.Model.brick_term_rhs:1
 msgid ""
 "Gives the access to the part of the right hand side of a term of a "
-"particular nonlinear brick. Does not account of the eventual time "
-"dispatcher. An assembly of the rhs has to be done first. `ind_brick` is the "
-"brick index. `ind_term` is the index of the term inside the brick (default "
-"value : 0). `sym` is to access to the second right hand side of for "
-"symmetric terms acting on two different variables (default is 0). `ind_iter`"
-" is the iteration number when time dispatchers are used (default is 0)."
+"particular nonlinear brick. An assembly of the rhs has to be done first. "
+"`ind_brick` is the brick index. `ind_term` is the index of the term inside "
+"the brick (default value : 0). `sym` is to access to the second right hand "
+"side of for symmetric terms acting on two different variables (default is "
+"0)."
 msgstr ""
-"特定の非線形ブリックの項の右側部分にアクセスします．最終的な時間ディスパッチャを考慮しません．まず，右辺のアセンブリを行う必要があります． "
-"`ind_brick` はブリックインデックスです． `ind_term` はブリック内部の項のインデックスです(デフォルト値は0)． `sym` "
-"は2つの異なる変数に作用する対称項のためにの右辺の2番目にアクセスすることです(デフォルトは0です)． `ind_iter` "
-"は時間ディスパッチャを使用した場合の反復番号です(デフォルトは0です)．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.change_penalization_coeff:1
@@ -2697,18 +2608,6 @@ msgstr ""
 "Geymonat' だ． `dataname` "
 "は構成則のパラメータのベクトルです．長さは法則によります．これは，定数値の短いベクトル，または可変係数の有限要素法で記述されたベクトルフィールドです． "
 "`version` は 'Von_Mises' または 'Tresca' のいずれかです( 'Von_Mises' がデフォルトです)．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.compute_elastoplasticity_Von_Mises_or_Tresca:1
-msgid ""
-"Compute on `mf_vm` the Von-Mises or the Tresca stress of a field for "
-"plasticity and return it into the vector V. `datasigma` is a vector which "
-"contains the stress constraints values supported by the mesh. `version` "
-"should be 'Von_Mises' or 'Tresca' ('Von_Mises' is the default)."
-msgstr ""
-"塑性の場のVon-Mises応力またはTresca応力を `mf_vm` で計算し，ベクトルVに戻します． `datasigma` "
-"はメッシュによってサポートされる応力制約値を含むベクトルです． `version` は 'Von_Mises' または 'Tresca' "
-"('Von_Mises' がデフォルト)でなければなりません．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.compute_finite_strain_elasticity_Von_Mises:1
@@ -2774,15 +2673,6 @@ msgid ""
 msgstr ""
 "平面応力を仮定した3次元または2次元における等方性線形化弾性の変位場のVon-"
 "Mises応力を計算します．Young率とPoisson比によってパラメータ化されます．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.compute_plastic_part:1
-msgid ""
-"Compute on `mf_pl` the plastic part and return it into the vector V. "
-"`datasigma` is a vector which contains the stress constraints values "
-"supported by the mesh."
-msgstr ""
-"プラスチック成形品を `mf_pl` で計算し，ベクトルVに返します． `datasigma` はメッシュでサポートされる応力拘束値を含むベクトルです．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.compute_second_Piola_Kirchhoff_tensor:1
@@ -2884,25 +2774,6 @@ msgid "displays a short summary for a Model object."
 msgstr "Modelオブジェクトの概要が表示されます．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.elastoplasticity_next_iter:1
-msgid ""
-"Used with the old (obsolete) elastoplasticity brick to pass from an "
-"iteration to the next one. Compute and save the stress constraints sigma for"
-" the next iterations. 'mim' is the integration method to use for the "
-"computation. 'varname' is the main variable of the problem. "
-"'previous_dep_name' represents the displacement at the previous time step. "
-"'projname' is the type of projection to use. For the moment it could only be"
-" 'Von Mises' or 'VM'. 'datalambda' and 'datamu' are the Lame coefficients of"
-" the material. 'datasigma' is a vector which will contain the new stress "
-"constraints values."
-msgstr ""
-"古い(廃止された)弾塑性ブリックとともに使用して，イテレーションから次のイテレーションに渡します．次のイテレーションの応力拘束sigmaを計算して保存します．"
-" 'mim' は，計算に使用する積分法です． 'varname' がこの問題の主要な変数です． 'previous_dep_name' "
-"は前の時間ステップでの変位を表します． 'projname' は使用する投影のタイプです．現時点では 'Von Mises' または 'VM' "
-"でなければなりません． 'datalambda' および 'datamu' は，材料のLame係数です． 'datasigma' "
-"は新しい応力拘束値を格納するベクトルです．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.enable_bricks:1
 msgid "Enable a disabled brick."
 msgstr "無効なブリックを有効にします．"
@@ -2941,12 +2812,6 @@ msgstr ""
 "とまったく同じでなければなりません．説明については，この関数のドキュメントを参照してください．基本的に，このブリックは塑性歪みと塑性乗数を計算し，次のステップのために保存します．現在実装されている唯一のSimo-"
 "Mieheの法則に対して，この関数は `varnames` の最後の2つのエントリで定義されている状態変数を更新し，  `varnames` "
 "の2番目のエントリとして与えられる塑性乗数フィールドをリセットします．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.first_iter:1
-msgid ""
-"To be executed before the first iteration of a time integration scheme."
-msgstr "時間積分スキームの最初の反復の前に実行します．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.from_variables:1
@@ -3054,12 +2919,6 @@ msgstr ""
 #: of getfem.getfem.Model.nbdof:1
 msgid "Return the total number of degrees of freedom of the model."
 msgstr "モデルの自由度の総数を返します．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.next_iter:1
-msgid ""
-"To be executed at the end of each iteration of a time integration scheme."
-msgstr "時間積分スキームの各反復の終了時に実行されます．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.perform_init_time_derivative:1
@@ -3307,22 +3166,17 @@ msgid ""
 "Return the number of iterations, if an iterative method is used, and whether"
 " the solver converged. For a linear problem, `converged` is 0 when the "
 "linear solver failed: singular matrix detected by the solver (zero pivot), "
-"or computed solution whose normwise backward error |K U - F| / (|K| |U| + "
-"|F|) exceeds max(`max_res`, 1e-8) (for instance a solver leaving a zero "
-"solution). On a singular but compatible system, a solution may be found "
-"while `converged` is 0: it is then not unique. A numerically singular or "
-"very ill-conditioned matrix is not always detected, since the backward error"
-" of a stable direct solver remains small: check |K U - F| / |F| if needed."
+"or computed solution whose normwise backward error :math:`\\|K U - F\\| / "
+"(\\|K\\| \\|U\\| + \\|F\\|)` exceeds max(`max_res`, 1e-8) (for instance a "
+"solver leaving a zero solution). On a singular but compatible system, a "
+"solution may be found while `converged` is 0: it is then not unique. A "
+"numerically singular or very ill-conditioned matrix is not always detected, "
+"since the backward error of a stable direct solver remains small: check "
+":math:`\\|K U - F\\| / \\|F\\|` if needed."
 msgstr ""
-"反復法を使用した場合はその反復回数と、ソルバーが収束したかどうかを返します。線形問題では、線形ソルバーが失敗した場合(ソルバーによる特異行列の検出(ゼロピボット)、またはノルム"
-" backward error |K U - F| / (|K| |U| + |F|) が max(`max_res`, 1e-8) "
-"を超える計算解、例えばゼロ解を残すソルバー)に `converged` は 0 になります。特異だが両立可能なシステムでは、`converged` が "
-"0 のまま解が見つかることがあります。その場合、解は一意ではありません。安定な直接法の backward error "
-"は小さいままなので、数値的に特異または非常に悪条件の行列が常に検出されるわけではありません。必要に応じて |K U - F| / |F| "
-"を確認してください。"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.solve:42
+#: of getfem.getfem.Model.solve:43
 msgid ""
 "Note that it is possible to disable some variables (see "
 "Model.disable_variable() ) in order to solve the problem only with respect "

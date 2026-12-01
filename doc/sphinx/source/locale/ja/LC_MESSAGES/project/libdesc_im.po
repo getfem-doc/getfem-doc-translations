@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 06:18+0000\n"
+"POT-Creation-Date: 2026-12-01 15:20+0000\n"
 "PO-Revision-Date: 2018-07-16 07:03+0000\n"
 "Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/87607/ja/)\n"
@@ -32,11 +32,8 @@ msgstr "説明"
 #: ../source/project/libdesc_im.rst:16
 msgid ""
 "The CUBATURE module gives access to the numerical integration methods on "
-"reference elements. In fact it does not only contain some cubature formulas "
-"because it also give access to some exact integration methods. However, the "
-"exact integration methods are only usable for polynomial element and affine "
-"geometric transformations. This explain why exact integration methods are "
-"not widely used. The description of cubature formulas is done either "
+"reference elements (the exact integration methods of polynomials have been "
+"removed in |gf| 6.0). The description of cubature formulas is done either "
 "directly in the file :file:`getfem_integration.h` or via a description file "
 "in the directory ``cubature`` of |gf|. The addition of new cubature formulas"
 " is then very simple, it suffices to reference the element on which it is "
@@ -45,14 +42,8 @@ msgid ""
 "domain, the description should also contains the reference to a method of "
 "same order on each face of the element."
 msgstr ""
-"立体求積法モジュールでは，参照要素の数値積分法へのアクセスが可能です．実際には，いくつかの完全積分法へのアクセスが必要なため，いくつかの立体求積法式が含まれていません．完全積分法は多項式要素と"
-" affine 幾何変換に対してのみ使用できます．これが完全積分法が広く使用されない理由です．立体求積法式の記述は， "
-":file:`getfem_integration.h` または |gf| のディレクトリ ``cubature`` "
-"の説明ファイルを介してファイル内で直接実行されます．新しい立体求積法式の追加は非常に簡単であり，すでに定義されている要素を参照し，ファイル内の "
-"Gauss "
-"点のリストをこのディレクトリに追加するだけです．さらに，領域の境界に定義された項を積分するために，記述には要素の各面における同じ次数の手法への参照も含める必要があります．"
 
-#: ../source/project/libdesc_im.rst:30
+#: ../source/project/libdesc_im.rst:28
 msgid "Files"
 msgstr "ファイル"
 
@@ -86,11 +77,11 @@ msgid ""
 " file."
 msgstr ""
 
-#: ../source/project/libdesc_im.rst:41
+#: ../source/project/libdesc_im.rst:39
 msgid "State"
 msgstr "状態"
 
-#: ../source/project/libdesc_im.rst:43
+#: ../source/project/libdesc_im.rst:41
 msgid ""
 "This module meets the present needs for the project and is considered as "
 "stabilized. The list of available cubature formulas is given in :ref:`ud-"
@@ -99,11 +90,11 @@ msgstr ""
 "このモジュールは，プロジェクトの現在のニーズを満たしており，安定しています．使用可能な立体求積法式のリストは :ref:`ud-appendixb` "
 "を参照してください．"
 
-#: ../source/project/libdesc_im.rst:48
+#: ../source/project/libdesc_im.rst:46
 msgid "Perspectives"
 msgstr "展望"
 
-#: ../source/project/libdesc_im.rst:50
+#: ../source/project/libdesc_im.rst:48
 msgid ""
 "No change needed for the moment. An effort could be done on the "
 "documentation to describe completely how to add a new cubature formula "

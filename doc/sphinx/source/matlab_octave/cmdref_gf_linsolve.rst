@@ -17,6 +17,7 @@ gf_linsolve
   {U, cond} = gf_linsolve('lu', spmat M, vec b)
   {U, cond} = gf_linsolve('superlu', spmat M, vec b)
   {U, cond} = gf_linsolve('mumps', spmat M, vec b, ... ['sym'])
+  {lambda, PHI} = gf_linsolve('eigsh', spmat K[, spmat M][, int nev[, scalar sigma]])
 
 **Description :**
 
@@ -71,4 +72,18 @@ gf_linsolve
     
     If the option `sym` is provided, the symmetric version of the MUMPS
     solver will be used.
+
+
+  ``{lambda, PHI} = gf_linsolve('eigsh', spmat K[, spmat M][, int nev[, scalar sigma]])``
+
+    The `nev` eigenvalues (6 by default) nearest to `sigma` (0 by
+    default) of `K.phi = lambda M.phi`, and their modes, by ARPACK-ng.
+    
+    `K` should be symmetric and `M` symmetric positive semi-definite
+    (`M` omitted: the identity). The eigenvalues `lambda` are
+    ascending, the modes are the rows of `PHI` (nev x n), M-orthonormal.
+    The implicitly restarted Lanczos method of ARPACK in shift-invert
+    mode, `K - sigma M` factorized by MUMPS or SuperLU (the same method
+    and defaults as scipy.sparse.linalg.eigsh). Needs `nev < n`.
+    Available when GetFEM is built with ARPACK-ng.
 

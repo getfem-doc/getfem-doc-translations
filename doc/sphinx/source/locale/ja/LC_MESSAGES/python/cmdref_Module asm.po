@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 06:18+0000\n"
+"POT-Creation-Date: 2026-12-01 15:20+0000\n"
 "PO-Revision-Date: 2018-07-16 07:18+0000\n"
 "Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/87607/ja/)\n"
@@ -188,100 +188,6 @@ msgid ""
 msgstr ""
 ":math:`\\nabla\\cdot(C(x):\\nabla u)` ここで :math:`C` は `lambda_d` と `mu_d` "
 "によって定義されます．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_nonlinear_elasticity:1
-msgid ""
-"Synopsis: TRHS = asm_nonlinear_elasticity(MeshIm mim, MeshFem mf_u, vec U, "
-"string law, MeshFem mf_d, mat params, {'tangent "
-"matrix'|'rhs'|'incompressible tangent matrix', MeshFem mf_p, vec "
-"P|'incompressible rhs', MeshFem mf_p, vec P})"
-msgstr ""
-"概要: TRHS = asm_nonlinear_elasticity(MeshIm mim, MeshFem mf_u, vec U, string "
-"law, MeshFem mf_d, mat params, {'tangent matrix'|'rhs'|'incompressible "
-"tangent matrix', MeshFem mf_p, vec P|'incompressible rhs', MeshFem mf_p, vec"
-" P})"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_nonlinear_elasticity:3
-msgid ""
-"Assembles terms (tangent matrix and right hand side) for nonlinear "
-"elasticity."
-msgstr "非線形弾性の項(接線行列と右辺)をアセンブルします．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_nonlinear_elasticity:5
-msgid ""
-"The solution `U` is required at the current time-step. The `law` may be "
-"choosen among:"
-msgstr "現在の時間ステップでは解 `U` が必要です． `law` は次の中から選択することができます．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_nonlinear_elasticity:8
-msgid ""
-"'SaintVenant Kirchhoff': Linearized law, should be avoided. This law has the"
-" two usual Lame coefficients as parameters, called lambda and mu."
-msgstr ""
-"'SaintVenant Kirchhoff': "
-"線形則，避けるべきです．この法則には，パラメータとして，lambdaおよびmuと呼ばれる2つの通常のLame係数があります．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_nonlinear_elasticity:11
-msgid ""
-"'Mooney Rivlin': This law has three parameters, called C1, C2 and D1. Can be"
-" preceded with the words 'compressible' or 'incompressible' to force a "
-"specific version. By default, the incompressible version is considered which"
-" requires only the first two material coefficients."
-msgstr ""
-"'Mooney Rivlin': この法則にはC1，C2，D1という3つのパラメータがあります．前に 'compressible' または "
-"'incompressible' "
-"を付けることで，特定のバージョンを強制するころができます．デフォルトでは，最初の2つの材料係数のみを必要とする非圧縮性バージョンが考慮されます．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_nonlinear_elasticity:16
-msgid ""
-"'neo Hookean': A special case of the 'Mooney Rivlin' law that requires one "
-"material coefficient less (C2 = 0). By default, its compressible version is "
-"used."
-msgstr ""
-"'neo Hookean':  'Mooney Rivlin' 法の特殊なケースです．材料係数がひとつ少なくなります (C2 = "
-"0)．デフォルトでは圧縮性のバージョンが使用されます．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_nonlinear_elasticity:19
-msgid ""
-"'Ciarlet Geymonat': This law has 3 parameters, called lambda, mu and gamma, "
-"with gamma chosen such that gamma is in ]-lambda/2-mu, -mu[."
-msgstr ""
-"'Ciarlet Geymonat': この法則にはlambda，mu と gammaと呼ばれる3つのパラメータがあります．ここでgammaは "
-"]-lambda/2-mu, -mu[ になるように選択されます．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_nonlinear_elasticity:23
-msgid ""
-"The parameters of the material law are described on the MeshFem `mf_d`. The "
-"matrix `params` should have `nbdof(mf_d)` columns, each row correspounds to "
-"a parameter."
-msgstr ""
-"材料法則のパラメータは，MeshFem `mf_d` で記述します．行列 `params` では，行はパラメータに対応し列は `nbdof(mf_d)`"
-" に対応します．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_nonlinear_elasticity:27
-msgid ""
-"The last argument selects what is to be built: either the tangent matrix, or"
-" the right hand side. If the incompressibility is considered, it should be "
-"followed by a MeshFem `mf_p`, for the pression."
-msgstr "最後の引数は作成するもの，接線行列またはRHS，を選択します．非圧縮性を考慮する場合，圧縮にはMeshFem `mf_p` が必要です．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_nonlinear_elasticity:32
-msgid ""
-"Return a SpMat object (tangent matrix), vec object (right hand side), tuple "
-"of SpMat objects (incompressible tangent matrix), or tuple of vec objects "
-"(incompressible right hand side)."
-msgstr ""
-"SpMatオブジェクト(接線行列)，vecオブジェクト(右辺)，SpMatオブジェクトのタプル(非圧縮接線行列)，またはvecオブジェクトのタプル(非圧縮性右辺)を返します．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.asm_helmholtz:1
@@ -517,61 +423,6 @@ msgid ""
 "Analyse a high-level generic assembly expression and print information about"
 " the provided expression."
 msgstr "高水準汎用アセンブリ表現を解析し，指定された表現に関する情報を出力します．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_volumic:1
-msgid ""
-"Synopsis: (...) = asm_volumic(,CVLST], expr [, mesh_ims, mesh_fems, "
-"data...])"
-msgstr ""
-"概要: (...) = asm_volumic(,CVLST], expr [, mesh_ims, mesh_fems, data...])"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_volumic:3
-msgid "Low-level generic assembly procedure for volumic assembly."
-msgstr "体積構築の低水準汎用アセンブリ手順．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_volumic:5
-msgid ""
-"The expression `expr` is evaluated over the MeshFem's listed in the "
-"arguments (with optional data) and assigned to the output arguments. For "
-"details about the syntax of assembly expressions, please refer to the getfem"
-" user manual (or look at the file getfem_assembling.h in the GetFEM "
-"sources)."
-msgstr ""
-"式 `expr` "
-"は引数(オプションのデータ)にリストされたMeshFemに対して評価され，出力引数に割り当てられます．アセンブリ式の構文の詳細については，getfemユーザマニュアル(か"
-" GetFEM のソースファイル getfem_assembling.h )を参照してください．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_volumic:11
-msgid "For example, the L2 norm of a field can be computed with::"
-msgstr "たとえば，フィールドのL2ノルムは次のように計算できます．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_volumic:17
-msgid "The Laplacian stiffness matrix can be evaluated with::"
-msgstr "Laplacian剛性マトリックスは，次の式で評価できます．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_boundary:1
-msgid ""
-"Synopsis: (...) = asm_boundary(int bnum, string expr [, MeshIm mim, MeshFem "
-"mf, data...])"
-msgstr ""
-"概要: (...) = asm_boundary(int bnum, string expr [, MeshIm mim, MeshFem mf, "
-"data...])"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_boundary:3
-msgid "Low-level generic boundary assembly."
-msgstr "低水準の汎用境界のアセンブリです．"
-
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.asm_boundary:5
-msgid "See the help for gf_asm('volumic')."
-msgstr "gf_asm('volumic') のヘルプを参照してください．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.asm_interpolation_matrix:1

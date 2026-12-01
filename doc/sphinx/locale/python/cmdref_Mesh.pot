@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 06:58+0000\n"
+"POT-Creation-Date: 2026-12-01 15:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -153,11 +153,27 @@ msgid "'structured_ball_shell' for a structured mesh of a ball shell (a ring in 
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.Mesh:111
+msgid "``M = Mesh('faces', Mesh m2[, imat CVFIDs])`` Create the mesh of faces of `m2`: one element per face listed in `CVFIDs` (a two-rows matrix: convex #ids, face numbers), by default the outer faces of `m2`. Each element has the nodes of its face and the geometric transformation of the face (of the same degree as that of its convex: the faces of a curved mesh are curved), in the space of `m2`; the points are shared. The elements are numbered in the order of `CVFIDs` (for instance, the boundary of a 3D mesh as a surface mesh)."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.Mesh:120
 msgid "``M = Mesh('clone', Mesh m2)`` Create a copy of a mesh."
 msgstr ""
 
-#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.Mesh:114
-msgid "``M = Mesh('generate', MesherObject mo, scalar h[, int K = 1[, mat vertices]])`` Call the experimental mesher of GetFEM on the geometry represented by `mo`. Please control the conformity of the produced mesh. You can help the mesher by adding a priori vertices in the array `vertices` which should be of size ``n x m`` where ``n`` n is the dimension of the mesh and ``m`` the number of points. `h` is approximate diameter of the elements. `K` is the degree of the mesh (>1 for curved boundaries). The mesher will try to optimize the quality of the elements. This operation may be time consuming. Note that if the mesh generation fails, because of some random procedure used, it can be run again since it will not give necessarily the same result due to random procedures used. The messages send to the console by the mesh generation can be deactivated using `gf_util('trace level', 2)`. More information can be obtained by `gf_util('trace level', 4)`. See ``MesherObject`` to manipulate geometric primitives in order to describe the geometry."
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.Mesh:123
+msgid "``M = Mesh('parallelepipeds', Mesh m2)`` Create a mesh of quadrilaterals (2D) or hexahedra (3D) by splitting each simplex of `m2` (a mesh of triangles or tetrahedra, possibly curved) into parallelepipeds, one per vertex: the cell of a vertex has for vertices the centers of gravity of the faces (of all dimensions) of the simplex containing it. The geometric transformations are GT_QK of the degree of those of `m2`, whose curved boundary is then followed. The regions of `m2` are transferred. With the meshes of ``Mesh('generate')``, any domain can thus be meshed with quadrilaterals or hexahedra (of fair, not optimal, shape: angles of about 120 degrees at the centers of gravity)."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.Mesh:135
+msgid "``M = Mesh('quadrangles', Mesh m2[, scalar qmin = 0.4])`` Create a mesh of quadrilaterals from a mesh `m2` of triangles (possibly curved): the pairs of adjacent triangles making a convex quadrilateral of quality at least `qmin` (1 - the largest deviation of its angles from the right angle, relative to it) are recombined, the best first, then each quadrilateral is split into four and each remaining triangle into three. The quadrilaterals are about half the size of the triangles (mesh with twice the size wanted); they follow a curved boundary of `m2`, but the new nodes on a straight boundary of a curved domain are on the chords (project them on the domain). The regions of `m2` are transferred (two triangles are recombined only if they are in the same regions and their common edge is in no region)."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.Mesh:148
+msgid "``M = Mesh('generate', MesherObject mo, scalar h[, int K = 1[, mat vertices[, mat size_points, vec sizes[, scalar growth = 1.3]]]])`` Call the experimental mesher of GetFEM on the geometry represented by `mo`. Please control the conformity of the produced mesh. You can help the mesher by adding a priori vertices in the array `vertices` which should be of size ``n x m`` where ``n`` n is the dimension of the mesh and ``m`` the number of points (possibly none). `h` is approximate diameter of the elements. `K` is the degree of the mesh (>1 for curved boundaries). Local sizes may be given at points: the columns of `size_points` (``n x p``), of sizes `sizes` (``p`` values, smaller than `h`); the size of the elements at a point is then min(h, s + (growth - 1) d) over the sizes s given, d being the distance to the points of size s (`growth`: the rate at which the elements grow away from them). Local sizes are given on parts of the domain (an edge, a face, a region) by points sampled on them, about s apart. The mesher will try to optimize the quality of the elements. This operation may be time consuming. Note that if the mesh generation fails, because of some random procedure used, it can be run again since it will not give necessarily the same result due to random procedures used. The messages send to the console by the mesh generation can be deactivated using `gf_util('trace level', 2)`. More information can be obtained by `gf_util('trace level', 4)`. See ``MesherObject`` to manipulate geometric primitives in order to describe the geometry."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.Mesh:171
+msgid "``M = Mesh('generate surface', MesherObject mo, scalar h[, int K = 1[, mat vertices[, mat size_points, vec sizes[, scalar growth = 1.3]]]])`` Mesh of the boundary only of the geometry represented by `mo`, with the experimental mesher of GetFEM (the arguments are the ones of ``Mesh('generate')``): triangles in 3D (segments in 2D), curved for `K` > 1. The boundary is sampled with the size `h` (its edges and corners first, in 3D), the volume is meshed with elements growing away from it, and the outer faces of this mesh are kept and improved (edge flips and smoothing on the boundary). Faster than meshing the volume with the size `h` when `h` is small, the surface mesh is closed (each edge in two triangles) and conforming at the sharp edges."
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.py:docstring of getfem.getfem.Mesh.add_convex:1

@@ -15,7 +15,6 @@ gf_asm
   M = gf_asm('mass matrix', mesh_im mim, mesh_fem mf1[, mesh_fem mf2[, int region]])
   L = gf_asm('laplacian', mesh_im mim, mesh_fem mf_u, mesh_fem mf_d, vec a[, int region])
   Le = gf_asm('linear elasticity', mesh_im mim, mesh_fem mf_u, mesh_fem mf_d, vec lambda_d, vec mu_d[, int region])
-  TRHS = gf_asm('nonlinear elasticity', mesh_im mim, mesh_fem mf_u, vec U, string law, mesh_fem mf_d, mat params, {'tangent matrix'|'rhs'|'incompressible tangent matrix', mesh_fem mf_p, vec P|'incompressible rhs', mesh_fem mf_p, vec P})
   A = gf_asm('helmholtz', mesh_im mim, mesh_fem mf_u, mesh_fem mf_d, vec k[, int region])
   A = gf_asm('bilaplacian', mesh_im mim, mesh_fem mf_u, mesh_fem mf_d, vec a[, int region])
   A = gf_asm('bilaplacian KL', mesh_im mim, mesh_fem mf_u, mesh_fem mf_d, vec a, vec nu[, int region])
@@ -28,8 +27,6 @@ gf_asm
   gf_asm('define linear hardening function', string name, scalar sigma_y0, scalar H, ... [string 'Frobenius'])
   gf_asm('define Ramberg Osgood hardening function', string name, scalar sigma_ref, {scalar eps_ref | scalar E, scalar alpha}, scalar n[, string 'Frobenius'])
   gf_asm('expression analysis', string expression [, {mesh mesh | mesh_im mim}] [, der_order] [, model model] [, string varname, int is_variable[, {mesh_fem mf | mesh_imd mimd}], ...])
-  {...} = gf_asm('volumic' [,CVLST], expr [, mesh_ims, mesh_fems, data...])
-  {...} = gf_asm('boundary', int bnum, string expr [, mesh_im mim, mesh_fem mf, data...])
   Mi = gf_asm('interpolation matrix', mesh_fem mf, {mesh_fem mfi | vec pts})
   Me = gf_asm('extrapolation matrix',mesh_fem mf,  {mesh_fem mfe | vec pts})
   B = gf_asm('integral contact Uzawa projection', int bnum, mesh_im mim, mesh_fem mf_u, vec U, mesh_fem mf_lambda, vec vec_lambda, mesh_fem mf_obstacle, vec obstacle, scalar r [, {scalar coeff | mesh_fem mf_coeff, vec coeff} [, int option[, scalar alpha, vec W]]])
@@ -139,42 +136,6 @@ gf_asm
     with <latex style="text"><![CDATA[C]]></latex> defined via <literal>lambda_d</literal> and <literal>mu_d</literal>.
     
     Return a spmat object.
-
-
-  ``TRHS = gf_asm('nonlinear elasticity', mesh_im mim, mesh_fem mf_u, vec U, string law, mesh_fem mf_d, mat params, {'tangent matrix'|'rhs'|'incompressible tangent matrix', mesh_fem mf_p, vec P|'incompressible rhs', mesh_fem mf_p, vec P})``
-
-    Assembles terms (tangent matrix and right hand side) for nonlinear elasticity.
-    
-    The solution <literal>U</literal> is required at the current time-step. The <literal>law</literal>
-    may be choosen among:
-    
-    - 'SaintVenant Kirchhoff':
-      Linearized law, should be avoided. This law has the two usual
-      Lame coefficients as parameters, called lambda and mu.
-    - 'Mooney Rivlin':
-      This law has three parameters, called C1, C2 and D1.
-      Can be preceded with the words 'compressible' or 'incompressible' to force
-      a specific version. By default, the incompressible version is considered
-      which requires only the first two material coefficients.
-    - 'neo Hookean':
-      A special case of the 'Mooney Rivlin' law that requires one material
-      coefficient less (C2 = 0). By default, its compressible version is used.
-    - 'Ciarlet Geymonat':
-      This law has 3 parameters, called lambda, mu and gamma, with
-      gamma chosen such that gamma is in ]-lambda/2-mu, -mu[.
-    
-    The parameters of the material law are described on the mesh_fem <literal>mf_d</literal>.
-    The matrix <literal>params</literal> should have <literal>nbdof(mf_d)</literal> columns, each row
-    correspounds to a parameter.
-    
-    The last argument selects what is to be built: either the tangent
-    matrix, or the right hand side. If the incompressibility is
-    considered, it should be followed by a mesh_fem <literal>mf_p</literal>, for the
-    pression.
-    
-    Return a spmat object (tangent matrix), vec object (right hand
-    side), tuple of spmat objects (incompressible tangent matrix), or
-    tuple of vec objects (incompressible right hand side).
 
 
   ``A = gf_asm('helmholtz', mesh_im mim, mesh_fem mf_u, mesh_fem mf_d, vec k[, int region])``
@@ -308,36 +269,6 @@ gf_asm
 
     Analyse a high-level generic assembly expression and print
     information about the provided expression.
-
-
-  ``{...} = gf_asm('volumic' [,CVLST], expr [, mesh_ims, mesh_fems, data...])``
-
-    Low-level generic assembly procedure for volumic assembly.
-    
-    The expression <literal>expr</literal> is evaluated over the mesh_fem's listed in the
-    arguments (with optional data) and assigned to the output arguments.
-    For details about the syntax of assembly expressions, please refer
-    to the getfem user manual (or look at the file getfem_assembling.h
-    in the GetFEM sources).
-    
-    For example, the L2 norm of a field can be computed with::
-    
-      gf_compute('L2 norm') or with the square root of:
-    
-      gf_asm('volumic','u=data(#1); V()+=u(i).u(j).comp(Base(#1).Base(#1))(i,j)',mim,mf,U)
-    
-    The Laplacian stiffness matrix can be evaluated with::
-    
-      gf_asm('laplacian',mim, mf, mf_data, A) or equivalently with:
-    
-      gf_asm('volumic','a=data(#2);M(#1,#1)+=sym(comp(Grad(#1).Grad(#1).Base(#2))(:,i,:,i,j).a(j))', mim,mf,mf_data,A);
-
-
-  ``{...} = gf_asm('boundary', int bnum, string expr [, mesh_im mim, mesh_fem mf, data...])``
-
-    Low-level generic boundary assembly.
-    
-    See the help for gf_asm('volumic').
 
 
   ``Mi = gf_asm('interpolation matrix', mesh_fem mf, {mesh_fem mfi | vec pts})``

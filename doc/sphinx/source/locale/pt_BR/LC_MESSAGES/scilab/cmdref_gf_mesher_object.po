@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 06:18+0000\n"
+"POT-Creation-Date: 2026-11-30 18:48+0000\n"
 "PO-Revision-Date: 2018-07-16 07:01+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -25,37 +25,37 @@ msgstr ""
 msgid "**Synopsis**"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:24
+#: ../source/scilab/cmdref_gf_mesher_object.rst:30
 msgid "**Description :**"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:27
+#: ../source/scilab/cmdref_gf_mesher_object.rst:33
 msgid "General constructor for mesher_object objects."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:29
+#: ../source/scilab/cmdref_gf_mesher_object.rst:35
 msgid ""
 "This object represents a geometric object to be meshed by the experimental "
 "meshing procedure of Getfem."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:33
+#: ../source/scilab/cmdref_gf_mesher_object.rst:39
 msgid "**Command list :**"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:37
+#: ../source/scilab/cmdref_gf_mesher_object.rst:43
 msgid "``MF = gf_mesher_object('ball', vec center, scalar radius)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:39
+#: ../source/scilab/cmdref_gf_mesher_object.rst:45
 msgid "Represents a ball of corresponding center and radius."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:42
+#: ../source/scilab/cmdref_gf_mesher_object.rst:48
 msgid "``MF = gf_mesher_object('half space', vec origin, vec normal_vector)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:44
+#: ../source/scilab/cmdref_gf_mesher_object.rst:50
 msgid ""
 "Represents an half space delimited by the plane which contains the origin "
 "and normal to <literal>normal_vector</literal>. The selected part is the "
@@ -63,77 +63,159 @@ msgid ""
 "with a plane for instance to build a polygon or a polyhedron."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:50
+#: ../source/scilab/cmdref_gf_mesher_object.rst:56
 msgid ""
 "``MF = gf_mesher_object('cylinder', vec origin, vec n, scalar length, scalar"
 " radius)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:52
+#: ../source/scilab/cmdref_gf_mesher_object.rst:58
 msgid ""
 "Represents a cylinder (in any dimension) of a certain radius whose axis is "
 "determined by the origin, a vector <literal>n</literal> and a certain "
 "length."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:56
+#: ../source/scilab/cmdref_gf_mesher_object.rst:62
 msgid ""
 "``MF = gf_mesher_object('cone', vec origin, vec n, scalar length, scalar "
 "half_angle)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:58
+#: ../source/scilab/cmdref_gf_mesher_object.rst:64
 msgid ""
 "Represents a cone (in any dimension) of a certain half-angle (in radians) "
 "whose axis is determined by the origin, a vector <literal>n</literal> and a "
 "certain length."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:62
+#: ../source/scilab/cmdref_gf_mesher_object.rst:68
 msgid "``MF = gf_mesher_object('torus', scalar R, scalar r)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:64
+#: ../source/scilab/cmdref_gf_mesher_object.rst:70
 msgid ""
 "Represents a torus in 3d of axis along the z axis with a great radius equal "
 "to <literal>R</literal> and small radius equal to <literal>r</literal>. For "
 "the moment, the possibility to change the axis is not given."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:69
+#: ../source/scilab/cmdref_gf_mesher_object.rst:75
 msgid "``MF = gf_mesher_object('rectangle', vec rmin, vec rmax)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:71
+#: ../source/scilab/cmdref_gf_mesher_object.rst:77
 msgid "Represents a rectangle (or parallelepiped in 3D) parallel to the axes."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:74
+#: ../source/scilab/cmdref_gf_mesher_object.rst:80
+msgid ""
+"``MF = gf_mesher_object('ellipse', vec center, scalar r1, scalar r2[, scalar"
+" angle])``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object.rst:82
+msgid ""
+"Represents an ellipse in 2D of semi-axes <literal>r1</literal> and "
+"<literal>r2</literal>, the first one along the direction of angle "
+"<literal>angle</literal> (in radians, 0 by default) with the x axis."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object.rst:87
+msgid ""
+"``MF = gf_mesher_object('ellipsoid', vec center, vec radii[, mat axes])``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object.rst:89
+msgid ""
+"Represents an ellipsoid in 3D of semi-axes <literal>radii</literal> (3 "
+"values), along the x, y and z axes, or along the columns of the 3 x 3 matrix"
+" <literal>axes</literal> (orthonormalized)."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object.rst:94
+msgid "``MF = gf_mesher_object('polygon', mat vertices[, mat controls])``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object.rst:96
+msgid ""
+"Represents a simple polygon in 2D (not necessarily convex), the columns of "
+"<literal>vertices</literal> (2 x n) being its vertices, in either order. "
+"With <literal>controls</literal> (4 x n), its sides may be curved: the side "
+"j, from the vertex j to the vertex j+1 (the last one to the first one), is "
+"the cubic Bezier curve of control points the vertex j, (controls[0, j], "
+"controls[1, j]), (controls[2, j], controls[3, j]) and the vertex j+1, or a "
+"segment if its column of <literal>controls</literal> is NaN."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object.rst:105
 msgid ""
 "``MF = gf_mesher_object('intersect', mesher_object object1 , mesher_object "
 "object2, ...)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:76
+#: ../source/scilab/cmdref_gf_mesher_object.rst:107
 msgid "Intersection of several objects."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:79
+#: ../source/scilab/cmdref_gf_mesher_object.rst:110
 msgid ""
 "``MF = gf_mesher_object('union', mesher_object object1 , mesher_object "
 "object2, ...)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:81
+#: ../source/scilab/cmdref_gf_mesher_object.rst:112
 msgid "Union of several objects."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:84
+#: ../source/scilab/cmdref_gf_mesher_object.rst:115
 msgid ""
 "``MF = gf_mesher_object('set minus', mesher_object object1 , mesher_object "
-"object2)``"
+"object2, ...)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesher_object.rst:86
-msgid "Geometric object being object1 minus object2."
+#: ../source/scilab/cmdref_gf_mesher_object.rst:117
+msgid ""
+"Geometric object being object1 minus object2 (minus the union of object2, "
+"object3, ... when more objects are given)."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object.rst:121
+msgid ""
+"``MF = gf_mesher_object('extrusion', mesher_object object2d, scalar z0, "
+"scalar z1)``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object.rst:123
+msgid ""
+"3D object obtained by extruding the 2D object <literal>object2d</literal> "
+"along the z axis, between z = <literal>z0</literal> and z = "
+"<literal>z1</literal>."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object.rst:127
+msgid "``MF = gf_mesher_object('revolution', mesher_object object2d)``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object.rst:129
+msgid ""
+"3D object obtained by the revolution about the z axis of the 2D object "
+"<literal>object2d</literal>, given in the (r, z) half plane (r >= 0). The "
+"parts of <literal>object2d</literal> with r < 0 are ignored."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object.rst:134
+msgid ""
+"``MF = gf_mesher_object('placed', mesher_object object, vec origin, vec "
+"axis1[, vec axis2])``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesher_object.rst:136
+msgid ""
+"The object <literal>object</literal>, given in a local frame, placed with "
+"the origin of its frame at <literal>origin</literal> and its first axes "
+"along <literal>axis1</literal> (and <literal>axis2</literal> in 3D; the "
+"third one is axis1 x axis2): a rigid motion. The axes are orthonormalized "
+"(<literal>axis2</literal> is made orthogonal to <literal>axis1</literal>). "
+"For instance, an extrusion of a 2D object in any plane."
 msgstr ""

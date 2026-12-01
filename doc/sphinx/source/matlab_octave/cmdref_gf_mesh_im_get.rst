@@ -13,7 +13,6 @@ gf_mesh_im_get
 
   {I, CV2I} = gf_mesh_im_get(mesh_im MI, 'integ'[, mat CVids])
   CVids = gf_mesh_im_get(mesh_im MI, 'convex_index')
-  M = gf_mesh_im_get(mesh_im MI, 'eltm', eltm em, int cv [, int f])
   Ip = gf_mesh_im_get(mesh_im MI, 'im_nodes'[, mat CVids])
   gf_mesh_im_get(mesh_im MI, 'save',string filename[, 'with mesh'])
   gf_mesh_im_get(mesh_im MI, 'char'[,'with mesh'])
@@ -62,18 +61,6 @@ gf_mesh_im_get
     Return the list of convexes who have a integration method.
     
     Convexes who have the dummy IM_NONE method are not listed.
-
-
-  ``M = gf_mesh_im_get(mesh_im MI, 'eltm', eltm em, int cv [, int f])``
-
-    Return the elementary matrix (or tensor) integrated on the convex `cv`.
-    
-    **WARNING**
-    
-    Be sure that the fem used for the construction of `em` is compatible
-    with the fem assigned to element `cv` ! This is not checked by the
-    function ! If the argument `f` is given, then the elementary tensor
-    is integrated on the face `f` of `cv` instead of the whole convex.
 
 
   ``Ip = gf_mesh_im_get(mesh_im MI, 'im_nodes'[, mat CVids])``

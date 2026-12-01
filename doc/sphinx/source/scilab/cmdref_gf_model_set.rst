@@ -95,7 +95,6 @@ gf_model_set
   ind = gf_model_set(model M, 'add nonlinear elasticity brick', mesh_im mim, string varname, string constitutive_law, string dataname[, int region])
   ind = gf_model_set(model M, 'add finite strain elasticity brick', mesh_im mim, string constitutive_law, string varname, string params[, int region])
   ind = gf_model_set(model M, 'add small strain elastoplasticity brick', mesh_im mim,  string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, string theta = '1' [, string dt = 'timestep']] [, int region = -1])
-  ind = gf_model_set(model M, 'add elastoplasticity brick', mesh_im mim ,string projname, string varname, string previous_dep_name, string datalambda, string datamu, string datathreshold, string datasigma[, int region])
   ind = gf_model_set(model M, 'add finite strain elastoplasticity brick', mesh_im mim , string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, int region = -1])
   ind = gf_model_set(model M, 'add nonlinear incompressibility brick', mesh_im mim, string varname, string multname_pressure[, int region])
   ind = gf_model_set(model M, 'add finite strain incompressibility brick', mesh_im mim, string varname, string multname_pressure[, int region])
@@ -121,21 +120,17 @@ gf_model_set
   gf_model_set(model M, 'enable bricks', ivec bricks_indices)
   gf_model_set(model M, 'disable variable', string varname)
   gf_model_set(model M, 'enable variable', string varname)
-  gf_model_set(model M, 'first iter')
-  gf_model_set(model M, 'next iter')
   ind = gf_model_set(model M, 'add basic contact brick', string varname_u, string multname_n[, string multname_t], string dataname_r, spmat BN[, spmat BT, string dataname_friction_coeff][, string dataname_gap[, string dataname_alpha[, int augmented_version[, string dataname_gamma, string dataname_wt]]])
   ind = gf_model_set(model M, 'add basic contact brick two deformable bodies', string varname_u1, string varname_u2, string multname_n, string dataname_r, spmat BN1, spmat BN2[, string dataname_gap[, string dataname_alpha[, int augmented_version]]])
   gf_model_set(model M, 'contact brick set BN', int indbrick, spmat BN)
   gf_model_set(model M, 'contact brick set BT', int indbrick, spmat BT)
   ind = gf_model_set(model M, 'add nodal contact with rigid obstacle brick',  mesh_im mim, string varname_u, string multname_n[, string multname_t], string dataname_r[, string dataname_friction_coeff], int region, string obstacle[,  int augmented_version])
-  ind = gf_model_set(model M, 'add contact with rigid obstacle brick',  mesh_im mim, string varname_u, string multname_n[, string multname_t], string dataname_r[, string dataname_friction_coeff], int region, string obstacle[,  int augmented_version])
   ind = gf_model_set(model M, 'add integral contact with rigid obstacle brick',  mesh_im mim, string varname_u, string multname, string dataname_obstacle, string dataname_r [, string dataname_friction_coeff], int region [, int option [, string dataname_alpha [, string dataname_wt [, string dataname_gamma [, string dataname_vt]]]]])
   ind = gf_model_set(model M, 'add penalized contact with rigid obstacle brick',  mesh_im mim, string varname_u, string dataname_obstacle, string dataname_r [, string dataname_coeff], int region [, int option, string dataname_lambda, [, string dataname_alpha [, string dataname_wt]]])
   ind = gf_model_set(model M, 'add Nitsche contact with rigid obstacle brick', mesh_im mim, string varname, string Neumannterm, string dataname_obstacle, string gamma0name,  int region[, scalar theta[, string dataname_friction_coeff[, string dataname_alpha, string dataname_wt]]])
   ind = gf_model_set(model M, 'add Nitsche midpoint contact with rigid obstacle brick', mesh_im mim, string varname, string Neumannterm, string Neumannterm_wt, string dataname_obstacle, string gamma0name,  int region, scalar theta, string dataname_friction_coeff, string dataname_alpha, string dataname_wt)
   ind = gf_model_set(model M, 'add Nitsche fictitious domain contact brick', mesh_im mim, string varname1, string varname2, string dataname_d1, string dataname_d2, string gamma0name [, scalar theta[, string dataname_friction_coeff[, string dataname_alpha, string dataname_wt1,string dataname_wt2]]])
   ind = gf_model_set(model M, 'add nodal contact between nonmatching meshes brick',  mesh_im mim1[, mesh_im mim2], string varname_u1[, string varname_u2], string multname_n[, string multname_t], string dataname_r[, string dataname_fr], int rg1, int rg2[, int slave1, int slave2,  int augmented_version])
-  ind = gf_model_set(model M, 'add nonmatching meshes contact brick',  mesh_im mim1[, mesh_im mim2], string varname_u1[, string varname_u2], string multname_n[, string multname_t], string dataname_r[, string dataname_fr], int rg1, int rg2[, int slave1, int slave2,  int augmented_version])
   ind = gf_model_set(model M, 'add integral contact between nonmatching meshes brick',  mesh_im mim, string varname_u1, string varname_u2, string multname, string dataname_r [, string dataname_friction_coeff], int region1, int region2 [, int option [, string dataname_alpha [, string dataname_wt1 , string dataname_wt2]]])
   ind = gf_model_set(model M, 'add penalized contact between nonmatching meshes brick',  mesh_im mim, string varname_u1, string varname_u2, string dataname_r [, string dataname_coeff], int region1, int region2 [, int option [, string dataname_lambda, [, string dataname_alpha [, string dataname_wt1, string dataname_wt2]]]])
   ind = gf_model_set(model M, 'add integral large sliding contact brick raytracing', string dataname_r, scalar release_distance, [, string dataname_fr[, string dataname_alpha[, int version]]])
@@ -1065,7 +1060,8 @@ gf_model_set
     vector field described on a finite element method for variable
     coefficients. <literal>region</literal> is an optional mesh region on which the term
     is added. If it is not specified, it is added on the whole mesh.
-    This brick use the low-level generic assembly.
+    Since GetFEM 6.0, this brick is a GWFL term (the variable should have
+    the same dimension as the mesh).
     Returns the brick index in the model.
 
 
@@ -1171,29 +1167,6 @@ gf_model_set
     strain and plastic multiplier).
 
 
-  ``ind = gf_model_set(model M, 'add elastoplasticity brick', mesh_im mim ,string projname, string varname, string previous_dep_name, string datalambda, string datamu, string datathreshold, string datasigma[, int region])``
-
-    Old (obsolete) brick which do not use the high level generic
-    assembly. Add a nonlinear elastoplastic term to the model relatively
-    to the variable <literal>varname</literal>, in small deformations, for an isotropic
-    material and for a quasistatic model. <literal>projname</literal> is the type of
-    projection that used: only the Von Mises projection is
-    available with 'VM' or 'Von Mises'.
-    <literal>datasigma</literal> is the variable representing the constraints on the material.
-    <literal>previous_dep_name</literal> represents the displacement at the previous time step.
-    Moreover, the finite element method on which <literal>varname</literal> is described
-    is an K ordered mesh_fem, the <literal>datasigma</literal> one have to be at least
-    an K-1 ordered mesh_fem.
-    <literal>datalambda</literal> and <literal>datamu</literal> are the Lame coefficients of the studied
-    material.
-    <literal>datathreshold</literal> is the plasticity threshold of the material.
-    The three last variables could be constants or described on the
-    same finite element method.
-    <literal>region</literal> is an optional mesh region on which the term is added.
-    If it is not specified, it is added on the whole mesh.
-    Return the brick index in the model.
-
-
   ``ind = gf_model_set(model M, 'add finite strain elastoplasticity brick', mesh_im mim , string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, int region = -1])``
 
     Add a finite strain elastoplasticity brick to the model.
@@ -1243,7 +1216,8 @@ gf_model_set
     condition between the finite element method describing the pressure and the
     primal variable has to be satisfied. <literal>region</literal> is an optional mesh region on
     which the term is added. If it is not specified, it is added on the
-    whole mesh. Return the brick index in the model.
+    whole mesh. Deprecated: identical to 'add finite strain
+    incompressibility brick'. Return the brick index in the model.
 
 
   ``ind = gf_model_set(model M, 'add finite strain incompressibility brick', mesh_im mim, string varname, string multname_pressure[, int region])``
@@ -1513,18 +1487,6 @@ gf_model_set
     Enable a disabled variable (and its attached multipliers).
 
 
-  ``gf_model_set(model M, 'first iter')``
-
-    To be executed before the first iteration of a time integration
-    scheme.
-
-
-  ``gf_model_set(model M, 'next iter')``
-
-    To be executed at the end of each iteration of a time
-    integration scheme.
-
-
   ``ind = gf_model_set(model M, 'add basic contact brick', string varname_u, string multname_n[, string multname_t], string dataname_r, spmat BN[, spmat BT, string dataname_friction_coeff][, string dataname_gap[, string dataname_alpha[, int augmented_version[, string dataname_gamma, string dataname_wt]]])``
 
     Add a contact with or without friction brick to the model.
@@ -1618,11 +1580,6 @@ gf_model_set
     3 for the new unsymmetric method.
     Basically, this brick compute the matrix BN
     and the vectors gap and alpha and calls the basic contact brick.
-
-
-  ``ind = gf_model_set(model M, 'add contact with rigid obstacle brick',  mesh_im mim, string varname_u, string multname_n[, string multname_t], string dataname_r[, string dataname_friction_coeff], int region, string obstacle[,  int augmented_version])``
-
-    DEPRECATED FUNCTION. Use 'add nodal contact with rigid obstacle brick' instead.
 
 
   ``ind = gf_model_set(model M, 'add integral contact with rigid obstacle brick',  mesh_im mim, string varname_u, string multname, string dataname_obstacle, string dataname_r [, string dataname_friction_coeff], int region [, int option [, string dataname_alpha [, string dataname_wt [, string dataname_gamma [, string dataname_vt]]]]])``
@@ -1771,11 +1728,6 @@ gf_model_set
     3 for the new unsymmetric method.
     Basically, this brick computes the matrices BN and BT and the vectors
     gap and alpha and calls the basic contact brick.
-
-
-  ``ind = gf_model_set(model M, 'add nonmatching meshes contact brick',  mesh_im mim1[, mesh_im mim2], string varname_u1[, string varname_u2], string multname_n[, string multname_t], string dataname_r[, string dataname_fr], int rg1, int rg2[, int slave1, int slave2,  int augmented_version])``
-
-    DEPRECATED FUNCTION. Use 'add nodal contact between nonmatching meshes brick' instead.
 
 
   ``ind = gf_model_set(model M, 'add integral contact between nonmatching meshes brick',  mesh_im mim, string varname_u1, string varname_u2, string multname, string dataname_r [, string dataname_friction_coeff], int region1, int region2 [, int option [, string dataname_alpha [, string dataname_wt1 , string dataname_wt2]]])``

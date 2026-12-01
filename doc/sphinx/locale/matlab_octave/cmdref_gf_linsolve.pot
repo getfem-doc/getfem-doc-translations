@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 06:58+0000\n"
+"POT-Creation-Date: 2026-12-01 15:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,86 +24,98 @@ msgstr ""
 msgid "**Synopsis**"
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:21
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:22
 msgid "**Description :**"
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:24
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:25
 msgid "Various linear system solvers."
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:27
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:28
 msgid "**Command list :**"
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:31
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:32
 msgid "``X = gf_linsolve('gmres', spmat M, vec b[, int restart][, precond P][,'noisy'][,'res', r][,'maxiter', n])``"
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:33
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:34
 msgid "Solve `M.X = b` with the generalized minimum residuals method."
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:35
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:36
 msgid "Optionally using `P` as preconditioner. The default value of the restart parameter is 50."
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:39
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:40
 msgid "``X = gf_linsolve('cg', spmat M, vec b [, precond P][,'noisy'][,'res', r][,'maxiter', n])``"
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:41
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:42
 msgid "Solve `M.X = b` with the conjugated gradient method."
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:43
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:44
 msgid "Optionally using `P` as preconditioner."
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:46
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:47
 msgid "``X = gf_linsolve('bicgstab', spmat M, vec b [, precond P][,'noisy'][,'res', r][,'maxiter', n])``"
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:48
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:49
 msgid "Solve `M.X = b` with the bi-conjugated gradient stabilized method."
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:50
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:51
 msgid "Optionally using `P` as a preconditioner."
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:53
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:54
 msgid "``{U, cond} = gf_linsolve('lu', spmat M, vec b)``"
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:55
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:56
 msgid "Alias for gf_linsolve('superlu',...)"
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:58
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:59
 msgid "``{U, cond} = gf_linsolve('superlu', spmat M, vec b)``"
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:60
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:61
 msgid "Solve `M.U = b` apply the SuperLU solver (sparse LU factorization)."
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:62
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:63
 msgid "The condition number estimate `cond` is returned with the solution `U`."
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:65
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:66
 msgid "``{U, cond} = gf_linsolve('mumps', spmat M, vec b, ... ['sym'])``"
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:67
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:68
 msgid "Solve `M.U = b` using the MUMPS solver."
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:69
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:70
 msgid "The right hand side `b` can optionally by a matrix with several columns in order to solve multiple right hand sides at once."
 msgstr ""
 
-#: ../source/matlab_octave/cmdref_gf_linsolve.rst:72
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:73
 msgid "If the option `sym` is provided, the symmetric version of the MUMPS solver will be used."
+msgstr ""
+
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:77
+msgid "``{lambda, PHI} = gf_linsolve('eigsh', spmat K[, spmat M][, int nev[, scalar sigma]])``"
+msgstr ""
+
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:79
+msgid "The `nev` eigenvalues (6 by default) nearest to `sigma` (0 by default) of `K.phi = lambda M.phi`, and their modes, by ARPACK-ng."
+msgstr ""
+
+#: ../source/matlab_octave/cmdref_gf_linsolve.rst:82
+msgid "`K` should be symmetric and `M` symmetric positive semi-definite (`M` omitted: the identity). The eigenvalues `lambda` are ascending, the modes are the rows of `PHI` (nev x n), M-orthonormal. The implicitly restarted Lanczos method of ARPACK in shift-invert mode, `K - sigma M` factorized by MUMPS or SuperLU (the same method and defaults as scipy.sparse.linalg.eigsh). Needs `nev < n`. Available when GetFEM is built with ARPACK-ng."
 msgstr ""

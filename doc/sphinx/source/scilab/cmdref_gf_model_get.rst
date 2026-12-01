@@ -17,7 +17,7 @@ gf_model_get
   t = gf_model_get(model M, 'get time')
   T = gf_model_get(model M, 'tangent_matrix')
   gf_model_get(model M, 'rhs')
-  gf_model_get(model M, 'brick term rhs', int ind_brick[, int ind_term, int sym, int ind_iter])
+  gf_model_get(model M, 'brick term rhs', int ind_brick[, int ind_term, int sym])
   z = gf_model_get(model M, 'memsize')
   gf_model_get(model M, 'variable list')
   gf_model_get(model M, 'brick list')
@@ -40,11 +40,8 @@ gf_model_get
   V = gf_model_get(model M, 'compute Von Mises or Tresca', string varname, string lawname, string dataname, mesh_fem mf_vm[, string version])
   V = gf_model_get(model M, 'compute finite strain elasticity Von Mises',  string lawname, string varname, string params, mesh_fem mf_vm[, int region])
   V = gf_model_get(model M, 'compute second Piola Kirchhoff tensor', string varname, string lawname, string dataname, mesh_fem mf_sigma)
-  gf_model_get(model M, 'elastoplasticity next iter', mesh_im mim, string varname, string previous_dep_name, string projname, string datalambda, string datamu, string datathreshold, string datasigma)
   gf_model_get(model M, 'small strain elastoplasticity next iter', mesh_im mim,  string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, string theta = '1' [, string dt = 'timestep']] [, int region = -1])
   V = gf_model_get(model M, 'small strain elastoplasticity Von Mises', mesh_im mim, mesh_fem mf_vm, string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, string theta = '1' [, string dt = 'timestep']] [, int region])
-  V = gf_model_get(model M, 'compute elastoplasticity Von Mises or Tresca', string datasigma, mesh_fem mf_vm[, string version])
-  V = gf_model_get(model M, 'compute plastic part', mesh_im mim, mesh_fem mf_pl, string varname, string previous_dep_name, string projname, string datalambda, string datamu, string datathreshold, string datasigma)
   gf_model_get(model M, 'finite strain elastoplasticity next iter', mesh_im mim, string lawname, string unknowns_type, [, string varnames, ...] [, string params, ...] [, int region = -1])
   V = gf_model_get(model M, 'compute finite strain elastoplasticity Von Mises', mesh_im mim, mesh_fem mf_vm, string lawname, string unknowns_type, [, string varnames, ...] [, string params, ...] [, int region = -1])
   V = gf_model_get(model M, 'sliding data group name of large sliding contact brick', int indbrick)
@@ -97,17 +94,15 @@ gf_model_get
     Return the right hand side of the tangent problem.
 
 
-  ``gf_model_get(model M, 'brick term rhs', int ind_brick[, int ind_term, int sym, int ind_iter])``
+  ``gf_model_get(model M, 'brick term rhs', int ind_brick[, int ind_term, int sym])``
 
     Gives the access to the part of the right hand side of a term
-    of a particular nonlinear brick. Does not account of the eventual
-    time dispatcher. An assembly of the rhs has to be done first.
-    <literal>ind_brick</literal> is the brick index. <literal>ind_term</literal> is the index of the
-    term inside the brick (default value : 1).
-    <literal>sym</literal> is to access to the second right hand side of for symmetric
-    terms acting on two different variables (default is 0).
-    <literal>ind_iter</literal> is the iteration number when time dispatchers are
-    used (default is 1).
+    of a particular nonlinear brick. An assembly of the rhs has to be
+    done first. <literal>ind_brick</literal> is the brick index. <literal>ind_term</literal> is the index
+    of the term inside the brick (default value :
+    1). <literal>sym</literal> is to access to the second
+    right hand side of for symmetric terms acting on two different
+    variables (default is 0).
 
 
   ``z = gf_model_get(model M, 'memsize')``
@@ -228,12 +223,13 @@ gf_model_get
       whether the solver converged. For a linear problem, <literal>converged</literal> is 0
       when the linear solver failed: singular matrix detected by the solver
       (zero pivot), or computed solution whose normwise backward error
-      |K U - F| / (|K| |U| + |F|) exceeds max(<literal>max_res</literal>, 1e-8) (for instance
+      <latex style="text"><![CDATA[\|K U - F\| / (\|K\| \|U\| + \|F\|)]]></latex>
+      exceeds max(<literal>max_res</literal>, 1e-8) (for instance
       a solver leaving a zero solution). On a singular but compatible
       system, a solution may be found while <literal>converged</literal> is 0: it is then not
       unique. A numerically singular or very ill-conditioned matrix is not
       always detected, since the backward error of a stable direct solver
-      remains small: check |K U - F| / |F| if needed.
+      remains small: check <latex style="text"><![CDATA[\|K U - F\| / \|F\|]]></latex> if needed.
     
       Note that it is possible to disable some variables
       (see gf_model_set(model M, 'disable variable') ) in order to
@@ -339,19 +335,6 @@ gf_model_get
     coefficients.
 
 
-  ``gf_model_get(model M, 'elastoplasticity next iter', mesh_im mim, string varname, string previous_dep_name, string projname, string datalambda, string datamu, string datathreshold, string datasigma)``
-
-    Used with the old (obsolete) elastoplasticity brick to pass from an
-    iteration to the next one.
-    Compute and save the stress constraints sigma for the next iterations.
-    'mim' is the integration method to use for the computation.
-    'varname' is the main variable of the problem.
-    'previous_dep_name' represents the displacement at the previous time step.
-    'projname' is the type of projection to use. For the moment it could only be 'Von Mises' or 'VM'.
-    'datalambda' and 'datamu' are the Lame coefficients of the material.
-    'datasigma' is a vector which will contain the new stress constraints values.
-
-
   ``gf_model_get(model M, 'small strain elastoplasticity next iter', mesh_im mim,  string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, string theta = '1' [, string dt = 'timestep']] [, int region = -1])``
 
     Function that allows to pass from a time step to another for the
@@ -374,21 +357,6 @@ gf_model_get
     exactly the same as for <literal>add_small_strain_elastoplasticity_brick</literal>.
     Remember that <literal>small_strain_elastoplasticity_next_iter</literal> has to be called
     before any call of this function.
-
-
-  ``V = gf_model_get(model M, 'compute elastoplasticity Von Mises or Tresca', string datasigma, mesh_fem mf_vm[, string version])``
-
-    Compute on <literal>mf_vm</literal> the Von-Mises or the Tresca stress of a field for plasticity and return it into the vector V.
-    <literal>datasigma</literal> is a vector which contains the stress constraints values
-    supported by the mesh. <literal>version</literal> should be 'Von_Mises' or 'Tresca'
-    ('Von_Mises' is the default).
-
-
-  ``V = gf_model_get(model M, 'compute plastic part', mesh_im mim, mesh_fem mf_pl, string varname, string previous_dep_name, string projname, string datalambda, string datamu, string datathreshold, string datasigma)``
-
-    Compute on <literal>mf_pl</literal> the plastic part and return it into the vector V.
-    <literal>datasigma</literal> is a vector which contains the stress constraints values
-    supported by the mesh.
 
 
   ``gf_model_get(model M, 'finite strain elastoplasticity next iter', mesh_im mim, string lawname, string unknowns_type, [, string varnames, ...] [, string params, ...] [, int region = -1])``

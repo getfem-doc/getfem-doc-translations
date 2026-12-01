@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 06:58+0000\n"
+"POT-Creation-Date: 2026-12-01 15:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,123 +24,110 @@ msgstr ""
 msgid "**Synopsis**"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:24
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:23
 msgid "**Description :**"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:27
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:26
 msgid "General function extracting information from mesh_im objects."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:30
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:29
 msgid "**Command list :**"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:34
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:33
 msgid "``{I, CV2I} = gf_mesh_im_get(mesh_im MI, 'integ'[, mat CVids])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:36
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:35
 msgid "Return a list of integration methods used by the mesh_im."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:38
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:37
 msgid "<literal>I</literal> is an array of all integ objects found in the convexes given in <literal>CVids</literal>. If <literal>CV2I</literal> was supplied as an output argument, it contains, for each convex listed in <literal>CVids</literal>, the index of its correspounding integration method in <literal>I</literal>."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:43
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:42
 msgid "Convexes which are not part of the mesh, or convexes which do not have any integration method have their correspounding entry in <literal>CV2I</literal> set to -1."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:50
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:49
 msgid "``CVids = gf_mesh_im_get(mesh_im MI, 'convex_index')``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:52
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:51
 msgid "Return the list of convexes who have a integration method."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:54
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:53
 msgid "Convexes who have the dummy IM_NONE method are not listed."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:57
-msgid "``M = gf_mesh_im_get(mesh_im MI, 'eltm', eltm em, int cv [, int f])``"
-msgstr ""
-
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:59
-msgid "Return the elementary matrix (or tensor) integrated on the convex <literal>cv</literal>."
-msgstr ""
-
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:61
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:76
-msgid "**WARNING**"
-msgstr ""
-
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:63
-msgid "Be sure that the fem used for the construction of <literal>em</literal> is compatible with the fem assigned to element <literal>cv</literal> ! This is not checked by the function ! If the argument <literal>f</literal> is given, then the elementary tensor is integrated on the face <literal>f</literal> of <literal>cv</literal> instead of the whole convex."
-msgstr ""
-
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:69
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:56
 msgid "``Ip = gf_mesh_im_get(mesh_im MI, 'im_nodes'[, mat CVids])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:71
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:58
 msgid "Return the coordinates of the integration points, with their weights."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:73
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:60
 msgid "<literal>CVids</literal> may be a list of convexes, or a list of convex faces, such as returned by gf_mesh_get(mesh M, 'region')"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:78
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:63
+msgid "**WARNING**"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:65
 msgid "Convexes which are not part of the mesh, or convexes which do not have an approximate integration method do not have their corresponding entry (this has no meaning for exact integration methods!)."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:84
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:71
 msgid "``gf_mesh_im_get(mesh_im MI, 'save',string filename[, 'with mesh'])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:86
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:73
 msgid "Saves a mesh_im in a text file (and optionally its linked mesh object)."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:89
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:76
 msgid "``gf_mesh_im_get(mesh_im MI, 'char'[,'with mesh'])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:91
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:78
 msgid "Output a string description of the mesh_im."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:93
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:80
 msgid "By default, it does not include the description of the linked mesh object."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:97
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:84
 msgid "``gf_mesh_im_get(mesh_im MI, 'display')``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:99
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:86
 msgid "displays a short summary for a mesh_im object."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:102
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:89
 msgid "``m = gf_mesh_im_get(mesh_im MI, 'linked mesh')``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:104
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:91
 msgid "Returns a reference to the mesh object linked to <literal>mim</literal>."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:107
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:94
 msgid "``z = gf_mesh_im_get(mesh_im MI, 'memsize')``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:109
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:96
 msgid "Return the amount of memory (in bytes) used by the mesh_im object."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh_im_get.rst:111
+#: ../source/scilab/cmdref_gf_mesh_im_get.rst:98
 msgid "The result does not take into account the linked mesh object."
 msgstr ""

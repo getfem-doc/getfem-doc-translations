@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 06:18+0000\n"
+"POT-Creation-Date: 2026-12-01 15:20+0000\n"
 "PO-Revision-Date: 2020-04-23 00:22+0000\n"
 "Last-Translator: Felipe Rodrigues <bidu.pub@gmail.com>, 2026\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
@@ -111,23 +111,12 @@ msgstr ""
 #: ../source/matlab_octave/examples.rst:104
 msgid ""
 "The integration method will be used to compute the various integrals on each"
-" element: here we choose to perform exact computations (no "
-":envvar:`quadrature formula`), which is possible since the geometric "
-"transformation of these convexes from the reference convex is linear (this "
-"is true for all simplices, and this is also true for the parallelepipeds of "
-"our regular mesh, but it is not true for general quadrangles), and the "
-"chosen FEM is polynomial. Hence it is possible to analytically integrate "
-"every basis function/product of basis functions/gradients/etc. There are "
-"many alternative FEM methods and integration methods (see :ref:`ud`)."
+" element: here we choose a Gauss cubature formula (product of one-"
+"dimensional Gauss formulas of order 4). There are many alternative FEM "
+"methods and integration methods (see :ref:`ud`)."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:114
-msgid ""
-"Note however that in the general case, approximate integration methods are a"
-" better choice than exact integration methods."
-msgstr ""
-
-#: ../source/matlab_octave/examples.rst:117
+#: ../source/matlab_octave/examples.rst:109
 msgid ""
 "Now we have to **find the** \":envvar:`boundary`\" **of the domain**, in "
 "order to set a Dirichlet condition. A mesh object has the ability to store "
@@ -135,24 +124,24 @@ msgid ""
 "accessed via an integer #id::"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:128
+#: ../source/matlab_octave/examples.rst:120
 msgid ""
 "Here we find the faces of the convexes which are on the boundary of the mesh"
 " (i.e. the faces which are not shared by two convexes)."
 msgstr ""
 
 #: ../source/matlab_octave/examples.rst-1
-#: ../source/matlab_octave/examples.rst:131
+#: ../source/matlab_octave/examples.rst:123
 msgid "Remark:"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:133
+#: ../source/matlab_octave/examples.rst:125
 msgid ""
 "we could have used ``gf_mesh_get(m, 'OuTEr_faCes')``, as the interface is "
 "case-insensitive, and whitespaces can be replaced by underscores."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:136
+#: ../source/matlab_octave/examples.rst:128
 msgid ""
 "The array ``border`` has two rows, on the first row is a convex number, on "
 "the second row is a face number (which is local to the convex, there is no "
@@ -160,7 +149,7 @@ msgid ""
 " number 42."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:140
+#: ../source/matlab_octave/examples.rst:132
 msgid ""
 "At this point, we just have to describe the model and run the solver to get "
 "the solution! The \":envvar:`model`\" is created with the ``gf_model`` (or "
@@ -173,24 +162,24 @@ msgid ""
 "right hand side are stored in the \":envvar:`model`\" structure."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:150
+#: ../source/matlab_octave/examples.rst:142
 msgid ""
 "Let us build a problem with an easy solution: :math:`u=x(x-1)y(y-1)+x^5`, "
 "then we have :math:`\\Delta u=2(x^2+y^2)-2(x+y)+20x^3` (the FEM won't be "
 "able to catch the exact solution since we use a :math:`Q^2` method)."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:154
+#: ../source/matlab_octave/examples.rst:146
 msgid "We start with an empty real model::"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:159
+#: ../source/matlab_octave/examples.rst:151
 msgid ""
 "(a model is either ``'real'`` or ``'complex'``). And we declare that ``u`` "
 "is an unknown of the system on the finite element method `mf` by::"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:166
+#: ../source/matlab_octave/examples.rst:158
 msgid ""
 "Now, we add a \"generic elliptic\" brick, which handles "
 ":math:`-\\nabla\\cdot(A:\\nabla u) = \\ldots` problems, where :math:`A` can "
@@ -198,11 +187,11 @@ msgid ""
 ":math:`A=1`. We add it on our main variable ``u`` with::"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:175
+#: ../source/matlab_octave/examples.rst:167
 msgid "Next we add a Dirichlet condition on the domain boundary::"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:183
+#: ../source/matlab_octave/examples.rst:175
 msgid ""
 "The two first lines defines a data of the model which represents the value "
 "of the Dirichlet condition. The third one add a Dirichlet condition to the "
@@ -214,7 +203,7 @@ msgid ""
 "the space of multipliers given by here by ``mf``."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:194
+#: ../source/matlab_octave/examples.rst:186
 msgid ""
 "the polynomial expression was interpolated on ``mf``. It is possible only if"
 " ``mf`` is of Lagrange type. In this first example we use the same |mlab_mf|"
@@ -223,36 +212,36 @@ msgid ""
 "the description of Dirichlet conditions, source terms etc."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:200
+#: ../source/matlab_octave/examples.rst:192
 msgid "A source term can be added with the following lines::"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:207
+#: ../source/matlab_octave/examples.rst:199
 msgid ""
 "It only remains now to launch the solver. The linear system is assembled and"
 " solve with the instruction::"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:213
+#: ../source/matlab_octave/examples.rst:205
 msgid ""
 "The model now contains the solution (as well as other things, such as the "
 "linear system which was solved). It is extracted, a display into a |octv| or"
 " |mlab| figure::"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:223
+#: ../source/matlab_octave/examples.rst:215
 msgid "Another Laplacian with exact solution"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:225
+#: ../source/matlab_octave/examples.rst:217
 msgid "This is the :file:`tests/matlab-octave/demo_laplacian.m` example."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:231
+#: ../source/matlab_octave/examples.rst:223
 msgid "Linear and non-linear elasticity"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:233
+#: ../source/matlab_octave/examples.rst:225
 msgid ""
 "This example uses a mesh that was generated with `GiD`_. The object is "
 "meshed with quadratic tetrahedrons. You can find the ``m-file`` of this "
@@ -260,19 +249,19 @@ msgid ""
 ":file:`tests/matlab-octave` of the toolbox distribution."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:240
+#: ../source/matlab_octave/examples.rst:232
 msgid "Here is the final figure, displaying the :envvar:`Von Mises` stress:"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:247
+#: ../source/matlab_octave/examples.rst:239
 msgid "deformed tripod"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:251
+#: ../source/matlab_octave/examples.rst:243
 msgid "Avoiding the bricks framework"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:253
+#: ../source/matlab_octave/examples.rst:245
 msgid ""
 "The model bricks are very convenient, as they hide most of the details of "
 "the assembly of the final linear systems. However it is also possible to "
@@ -282,7 +271,7 @@ msgid ""
 "except that the assembly is explicit::"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:283
+#: ../source/matlab_octave/examples.rst:275
 msgid ""
 "In |gfi|, the assembly of vectors, and matrices is done via the ``gf_asm`` "
 "function. The Dirichlet condition :math:`u(x) = r(x)` is handled in the weak"
@@ -294,11 +283,11 @@ msgid ""
 "Dirichlet condition via a penalization technique."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:294
+#: ../source/matlab_octave/examples.rst:286
 msgid "Other examples"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:296
+#: ../source/matlab_octave/examples.rst:288
 msgid ""
 "the :file:`demo_refine.m` script shows a simple 2D or 3D bar whose extremity"
 " is clamped. An adaptative refinement is used to obtain a better "
@@ -306,7 +295,7 @@ msgid ""
 "between the clamped area and the neumann boundary)."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:301
+#: ../source/matlab_octave/examples.rst:293
 msgid ""
 "the :file:`demo_nonlinear_elasticity.m` script shows a 3D bar which is "
 "bended and twisted. This is a quasi-static problem as the deformation is "
@@ -314,7 +303,7 @@ msgid ""
 "elasticity problem is solved."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:306
+#: ../source/matlab_octave/examples.rst:298
 msgid ""
 "the :file:`demo_stokes_3D_tank.m` script shows a Stokes (viscous fluid) "
 "problem in a tank. The :file:`demo_stokes_3D_tank_draw.m` shows how to draw "
@@ -323,14 +312,14 @@ msgid ""
 "deprecated ``gf_solve`` function."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:312
+#: ../source/matlab_octave/examples.rst:304
 msgid ""
 "the :file:`demo_bilaplacian.m` script is just an adaption of the |gf| "
 "example :file:`tests/bilaplacian.cc`. Solve the bilaplacian (or a Kirchhoff-"
 "Love plate model) on a square."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:316
+#: ../source/matlab_octave/examples.rst:308
 msgid ""
 "the :file:`demo_plasticity.m` script is an adaptation of the |gf| example "
 ":file:`tests/plasticity.cc`: a 2D or 3D bar is bended in many steps, and the"
@@ -338,18 +327,18 @@ msgid ""
 "when the material's Von Mises exceeds a given threshold)."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:321
+#: ../source/matlab_octave/examples.rst:313
 msgid ""
 "the :file:`demo_wave2D.m` is a 2D scalar wave equation example (diffraction "
 "of a plane wave by a cylinder), with high order geometric transformations "
 "and high order FEMs."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:327
+#: ../source/matlab_octave/examples.rst:319
 msgid "Using Octave/Matlab Object-Oriented features"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:329
+#: ../source/matlab_octave/examples.rst:321
 msgid ""
 "The basic functions of the |gf| toolbox do not use any advanced |octv| or "
 "|mlab| features (except that the handles to getfem objects are stored in a "
@@ -359,10 +348,10 @@ msgid ""
 "integration of the toolbox."
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:334
+#: ../source/matlab_octave/examples.rst:326
 msgid "Here is an example of its use::"
 msgstr ""
 
-#: ../source/matlab_octave/examples.rst:355
+#: ../source/matlab_octave/examples.rst:347
 msgid "Refer to the OO-commands reference :ref:`mlab-oocmd` for more details."
 msgstr ""
