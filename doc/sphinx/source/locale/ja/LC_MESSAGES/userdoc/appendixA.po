@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 06:29+0000\n"
+"POT-Creation-Date: 2026-12-08 10:20+0000\n"
 "PO-Revision-Date: 2018-07-16 07:06+0000\n"
 "Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/87607/ja/)\n"
@@ -34,16 +34,18 @@ msgid "Value of the function at the node."
 msgstr "節点での関数の値．"
 
 #: ../source/userdoc/appendixA.rst:29
-msgid "Value of the gradient along of the first coordinate."
-msgstr "第1座標に沿った勾配の値．"
+msgid "Value of the derivative with respect to the first coordinate."
+msgstr ""
 
 #: ../source/userdoc/appendixA.rst:30
-msgid "Value of the gradient along of the second coordinate."
-msgstr "第2座標に沿った勾配の値．"
+msgid "Value of the derivative with respect to the second coordinate."
+msgstr ""
 
 #: ../source/userdoc/appendixA.rst:40
-msgid "Value of the gradient along of the third coordinate for 3D elements."
-msgstr "3次元要素の第3座標に沿った勾配の値．"
+msgid ""
+"Value of the derivative with respect to the third coordinate for 3D "
+"elements."
+msgstr ""
 
 #: ../source/userdoc/appendixA.rst:41
 msgid "Value of the whole gradient at the node."
@@ -68,18 +70,18 @@ msgid ""
 msgstr "3次元で第3座標（2倍）に沿った2次元または2次導関数の2次交差導関数の値．"
 
 #: ../source/userdoc/appendixA.rst:65
-msgid "Value of the whole second derivative (hessian) at the node."
-msgstr "節点での2次導関数（hessian）全体の値．"
+msgid "Value of the whole second derivative (Hessian) at the node."
+msgstr ""
 
 #: ../source/userdoc/appendixA.rst:66
 msgid ""
-"Scalar product with a certain vector (for instance an edge) for a vector "
+"Scalar product with a certain vector (for instance an edge) for vector "
 "elements."
-msgstr "ベクトル要素のあるベクトル（たとえば，エッジ）を持つスカラ積．"
+msgstr ""
 
 #: ../source/userdoc/appendixA.rst:68
-msgid "Scalar product with the normal to a face for a vector elements."
-msgstr "ベクトル要素の面に垂直なスカラー積．"
+msgid "Scalar product with the normal to a face for vector elements."
+msgstr ""
 
 #: ../source/userdoc/appendixA.rst:76
 msgid "Bubble function on an element or a face, to be specified."
@@ -92,10 +94,9 @@ msgstr "詳細空間内のLagrangeハイアラーキ自由度節点での値．"
 #: ../source/userdoc/appendixA.rst:80
 msgid ""
 "Let us recall that all finite element methods defined in |gf| are declared "
-"in the file ``getfem_fem.h`` and that a descriptor on a finite element "
-"method is obtained thanks to the function::"
+"in the file ``getfem_fem.h`` and that a descriptor of a finite element "
+"method is obtained with the function::"
 msgstr ""
-"|gf| で定義されているすべての有限要素法は， ``getfem_fem.h`` ファイルで宣言され，有限要素法記述子は次の関数に含まれます．"
 
 #: ../source/userdoc/appendixA.rst:86
 msgid ""
@@ -116,12 +117,9 @@ msgid ""
 "It is possible to define a classical :math:`P_K` Lagrange element of "
 "arbitrary dimension and arbitrary degree. Each degree of freedom of such an "
 "element corresponds to the value of the function on a corresponding node. "
-"The grid of node is the so-called Lagrange grid. Figures :ref:`ud-fig-"
-"segmentpk`."
+"The grid of nodes is the so-called Lagrange grid (see figure :ref:`ud-fig-"
+"segmentpk`)."
 msgstr ""
-"任意の次元と任意の次数の古典的なLagrange要素 :math:`P_K` "
-"を定義することが可能です．このような要素の各自由度は，対応する節点上の関数の値に対応します．節点のグリッドは，いわゆるLagrangeグリッドです(図 "
-":ref:`ud-fig-segmentpk` )．"
 
 #: ../source/userdoc/appendixA.rst:105
 msgid "Examples of classical :math:`P_K` Lagrange elements on a triangle."
@@ -174,13 +172,10 @@ msgstr ":math:`P_4` 要素, 35 自由度, :math:`C^0`"
 
 #: ../source/userdoc/appendixA.rst:154
 msgid ""
-"The particular way used in |gf| to numerate the nodes are also shown in "
-"figures :ref:`segment<ud-fig-segmentpk>`, :ref:`triangle<ud-fig-trianglepk>`"
-" and :ref:`tetrahedron<ud-fig-tetrahedronpk>`. Using another numeration, let"
+"The particular way used in |gf| to number the nodes is also shown in figures"
+" :ref:`segment<ud-fig-segmentpk>`, :ref:`triangle<ud-fig-trianglepk>` and "
+":ref:`tetrahedron<ud-fig-tetrahedronpk>`. Using another numbering, let"
 msgstr ""
-"|gf| で使われる節点を数値化するための具体的例として，図 :ref:`セグメント<ud-fig-segmentpk>` ，図 "
-":ref:`3角形<ud-fig-trianglepk>` と図 :ref:`4面体<ud-fig-tetrahedronpk>` "
-"があります．数値表現をすると，"
 
 #: ../source/userdoc/appendixA.rst:158
 msgid "i_0, i_1, ... i_P,"
@@ -195,8 +190,8 @@ msgid "0 \\leq i_0, i_1, ... i_P \\leq K, \\ \\mbox{ and } \\ \\sum_{n = 0}^{P} 
 msgstr "0 \\leq i_0, i_1, ... i_P \\leq K, \\ \\mbox{ and } \\ \\sum_{n = 0}^{P} i_n = K."
 
 #: ../source/userdoc/appendixA.rst:168
-msgid "Then, the coordinate of a node can be computed as"
-msgstr "節点の座標は次のように計算されます．"
+msgid "Then, the coordinates of a node can be computed as"
+msgstr ""
 
 #: ../source/userdoc/appendixA.rst:170
 msgid ""
@@ -210,12 +205,9 @@ msgstr ""
 msgid ""
 "where :math:`S_0, S_1, ... S_N` are the vertices of the simplex (for "
 ":math:`K = 0` the particular choice :math:`a_{0, 0, ... 0} =  \\sum_{n = "
-"0}^{P} \\dfrac{1}{P+1}S_n` has been chosen). Then each base function, "
-"corresponding of each node :math:`a_{i_0, i_1, ... i_P}` is defined by"
+"0}^{P} \\dfrac{1}{P+1}S_n` has been made). Then the base function "
+"corresponding to each node :math:`a_{i_0, i_1, ... i_P}` is defined by"
 msgstr ""
-"ここで， :math:`S_0, S_1, ... S_N` は，単体の頂点です（ :math:`K = 0` の特定の場合 :math:`a_{0, "
-"0, ... 0} = \\sum_{n = 0}^{P} \\dfrac{1}{P+1}S_n` となります）．次に，各節点 "
-":math:`a_{i_0, i_1, ... i_P}` に対応する各基底関数は"
 
 #: ../source/userdoc/appendixA.rst:179
 msgid ""
@@ -245,16 +237,13 @@ msgstr "\\lambda_P = 1 - x_0 - x_1 - ... - x_{P-1}."
 
 #: ../source/userdoc/appendixA.rst:196
 msgid ""
-"When between two elements of the same degrees (even with different "
+"When, between two elements of the same degree (even with different "
 "dimensions), the d.o.f. of a common face are linked, the element is of class"
 " :math:`C^0`. This means that the global polynomial is continuous. If you "
 "try to link elements of different degrees, you will get some trouble with "
 "the unlinked d.o.f. This is not automatically supported by |gf|, so you will"
-" have to support it (add constraints on these d.o.f.)."
+" have to handle it (add constraints on these d.o.f.)."
 msgstr ""
-"同じ角度の2つの要素の間に（異なる次元であっても），自由度要素はクラス :math:`C^0` "
-"です．これは，グローバル多項式が連続的であることを意味します．異なる度合いの要素をリンクしようとすると，リンクされていない自由度の問題が発生します．これは"
-" |gf| によって自動的にサポートされるわけではないので，サポートする必要があります（これらに自由度の制約を追加してください）．"
 
 #: ../source/userdoc/appendixA.rst:203
 msgid ""
@@ -285,9 +274,9 @@ msgstr "古典的 :math:`P_K` Lagrange要素 ``\"FEM_PK(P, K)\"``"
 #: ../source/userdoc/appendixA.rst:1128 ../source/userdoc/appendixA.rst:1194
 #: ../source/userdoc/appendixA.rst:1235 ../source/userdoc/appendixA.rst:1268
 #: ../source/userdoc/appendixA.rst:1306 ../source/userdoc/appendixA.rst:1340
-#: ../source/userdoc/appendixA.rst:1430 ../source/userdoc/appendixA.rst:1468
-#: ../source/userdoc/appendixA.rst:1531 ../source/userdoc/appendixA.rst:1562
-#: ../source/userdoc/appendixA.rst:1626 ../source/userdoc/appendixA.rst:1662
+#: ../source/userdoc/appendixA.rst:1431 ../source/userdoc/appendixA.rst:1469
+#: ../source/userdoc/appendixA.rst:1532 ../source/userdoc/appendixA.rst:1563
+#: ../source/userdoc/appendixA.rst:1627 ../source/userdoc/appendixA.rst:1663
 msgid "degree"
 msgstr "度"
 
@@ -307,9 +296,9 @@ msgstr "度"
 #: ../source/userdoc/appendixA.rst:1129 ../source/userdoc/appendixA.rst:1195
 #: ../source/userdoc/appendixA.rst:1236 ../source/userdoc/appendixA.rst:1269
 #: ../source/userdoc/appendixA.rst:1307 ../source/userdoc/appendixA.rst:1341
-#: ../source/userdoc/appendixA.rst:1431 ../source/userdoc/appendixA.rst:1469
-#: ../source/userdoc/appendixA.rst:1532 ../source/userdoc/appendixA.rst:1563
-#: ../source/userdoc/appendixA.rst:1627 ../source/userdoc/appendixA.rst:1663
+#: ../source/userdoc/appendixA.rst:1432 ../source/userdoc/appendixA.rst:1470
+#: ../source/userdoc/appendixA.rst:1533 ../source/userdoc/appendixA.rst:1564
+#: ../source/userdoc/appendixA.rst:1628 ../source/userdoc/appendixA.rst:1664
 msgid "dimension"
 msgstr "次元"
 
@@ -329,9 +318,9 @@ msgstr "次元"
 #: ../source/userdoc/appendixA.rst:1130 ../source/userdoc/appendixA.rst:1196
 #: ../source/userdoc/appendixA.rst:1237 ../source/userdoc/appendixA.rst:1270
 #: ../source/userdoc/appendixA.rst:1308 ../source/userdoc/appendixA.rst:1342
-#: ../source/userdoc/appendixA.rst:1432 ../source/userdoc/appendixA.rst:1470
-#: ../source/userdoc/appendixA.rst:1533 ../source/userdoc/appendixA.rst:1564
-#: ../source/userdoc/appendixA.rst:1628 ../source/userdoc/appendixA.rst:1664
+#: ../source/userdoc/appendixA.rst:1433 ../source/userdoc/appendixA.rst:1471
+#: ../source/userdoc/appendixA.rst:1534 ../source/userdoc/appendixA.rst:1565
+#: ../source/userdoc/appendixA.rst:1629 ../source/userdoc/appendixA.rst:1665
 msgid "d.o.f. number"
 msgstr "自由度数"
 
@@ -351,9 +340,9 @@ msgstr "自由度数"
 #: ../source/userdoc/appendixA.rst:1131 ../source/userdoc/appendixA.rst:1197
 #: ../source/userdoc/appendixA.rst:1238 ../source/userdoc/appendixA.rst:1271
 #: ../source/userdoc/appendixA.rst:1309 ../source/userdoc/appendixA.rst:1343
-#: ../source/userdoc/appendixA.rst:1433 ../source/userdoc/appendixA.rst:1471
-#: ../source/userdoc/appendixA.rst:1534 ../source/userdoc/appendixA.rst:1565
-#: ../source/userdoc/appendixA.rst:1629 ../source/userdoc/appendixA.rst:1665
+#: ../source/userdoc/appendixA.rst:1434 ../source/userdoc/appendixA.rst:1472
+#: ../source/userdoc/appendixA.rst:1535 ../source/userdoc/appendixA.rst:1566
+#: ../source/userdoc/appendixA.rst:1630 ../source/userdoc/appendixA.rst:1666
 msgid "class"
 msgstr "クラス"
 
@@ -373,9 +362,9 @@ msgstr "クラス"
 #: ../source/userdoc/appendixA.rst:1132 ../source/userdoc/appendixA.rst:1198
 #: ../source/userdoc/appendixA.rst:1239 ../source/userdoc/appendixA.rst:1272
 #: ../source/userdoc/appendixA.rst:1310 ../source/userdoc/appendixA.rst:1344
-#: ../source/userdoc/appendixA.rst:1434 ../source/userdoc/appendixA.rst:1472
-#: ../source/userdoc/appendixA.rst:1535 ../source/userdoc/appendixA.rst:1566
-#: ../source/userdoc/appendixA.rst:1630 ../source/userdoc/appendixA.rst:1666
+#: ../source/userdoc/appendixA.rst:1435 ../source/userdoc/appendixA.rst:1473
+#: ../source/userdoc/appendixA.rst:1536 ../source/userdoc/appendixA.rst:1567
+#: ../source/userdoc/appendixA.rst:1631 ../source/userdoc/appendixA.rst:1667
 msgid "vector"
 msgstr "ベクター"
 
@@ -395,9 +384,9 @@ msgstr "ベクター"
 #: ../source/userdoc/appendixA.rst:1133 ../source/userdoc/appendixA.rst:1199
 #: ../source/userdoc/appendixA.rst:1240 ../source/userdoc/appendixA.rst:1273
 #: ../source/userdoc/appendixA.rst:1311 ../source/userdoc/appendixA.rst:1345
-#: ../source/userdoc/appendixA.rst:1435 ../source/userdoc/appendixA.rst:1473
-#: ../source/userdoc/appendixA.rst:1536 ../source/userdoc/appendixA.rst:1567
-#: ../source/userdoc/appendixA.rst:1631 ../source/userdoc/appendixA.rst:1667
+#: ../source/userdoc/appendixA.rst:1436 ../source/userdoc/appendixA.rst:1474
+#: ../source/userdoc/appendixA.rst:1537 ../source/userdoc/appendixA.rst:1568
+#: ../source/userdoc/appendixA.rst:1632 ../source/userdoc/appendixA.rst:1668
 msgid ":math:`\\tau`-equivalent"
 msgstr ":math:`\\tau` 等価"
 
@@ -417,9 +406,9 @@ msgstr ":math:`\\tau` 等価"
 #: ../source/userdoc/appendixA.rst:1134 ../source/userdoc/appendixA.rst:1200
 #: ../source/userdoc/appendixA.rst:1241 ../source/userdoc/appendixA.rst:1274
 #: ../source/userdoc/appendixA.rst:1312 ../source/userdoc/appendixA.rst:1346
-#: ../source/userdoc/appendixA.rst:1436 ../source/userdoc/appendixA.rst:1474
-#: ../source/userdoc/appendixA.rst:1537 ../source/userdoc/appendixA.rst:1568
-#: ../source/userdoc/appendixA.rst:1632 ../source/userdoc/appendixA.rst:1668
+#: ../source/userdoc/appendixA.rst:1437 ../source/userdoc/appendixA.rst:1475
+#: ../source/userdoc/appendixA.rst:1538 ../source/userdoc/appendixA.rst:1569
+#: ../source/userdoc/appendixA.rst:1633 ../source/userdoc/appendixA.rst:1669
 msgid "Polynomial"
 msgstr "多項式"
 
@@ -446,9 +435,9 @@ msgstr ":math:`\\dfrac{(K+P)!}{K! P!}`"
 #: ../source/userdoc/appendixA.rst:800 ../source/userdoc/appendixA.rst:878
 #: ../source/userdoc/appendixA.rst:923 ../source/userdoc/appendixA.rst:954
 #: ../source/userdoc/appendixA.rst:985 ../source/userdoc/appendixA.rst:1016
-#: ../source/userdoc/appendixA.rst:1103 ../source/userdoc/appendixA.rst:1449
-#: ../source/userdoc/appendixA.rst:1457 ../source/userdoc/appendixA.rst:1542
-#: ../source/userdoc/appendixA.rst:1573 ../source/userdoc/appendixA.rst:1637
+#: ../source/userdoc/appendixA.rst:1103 ../source/userdoc/appendixA.rst:1450
+#: ../source/userdoc/appendixA.rst:1458 ../source/userdoc/appendixA.rst:1543
+#: ../source/userdoc/appendixA.rst:1574 ../source/userdoc/appendixA.rst:1638
 msgid ":math:`C^0`"
 msgstr ":math:`C^0`"
 
@@ -466,11 +455,11 @@ msgstr ":math:`C^0`"
 #: ../source/userdoc/appendixA.rst:1140 ../source/userdoc/appendixA.rst:1206
 #: ../source/userdoc/appendixA.rst:1247 ../source/userdoc/appendixA.rst:1280
 #: ../source/userdoc/appendixA.rst:1318 ../source/userdoc/appendixA.rst:1352
-#: ../source/userdoc/appendixA.rst:1442 ../source/userdoc/appendixA.rst:1450
-#: ../source/userdoc/appendixA.rst:1458 ../source/userdoc/appendixA.rst:1480
-#: ../source/userdoc/appendixA.rst:1488 ../source/userdoc/appendixA.rst:1496
-#: ../source/userdoc/appendixA.rst:1543 ../source/userdoc/appendixA.rst:1574
-#: ../source/userdoc/appendixA.rst:1638 ../source/userdoc/appendixA.rst:1674
+#: ../source/userdoc/appendixA.rst:1443 ../source/userdoc/appendixA.rst:1451
+#: ../source/userdoc/appendixA.rst:1459 ../source/userdoc/appendixA.rst:1481
+#: ../source/userdoc/appendixA.rst:1489 ../source/userdoc/appendixA.rst:1497
+#: ../source/userdoc/appendixA.rst:1544 ../source/userdoc/appendixA.rst:1575
+#: ../source/userdoc/appendixA.rst:1639 ../source/userdoc/appendixA.rst:1675
 msgid "No :math:`(Q = 1)`"
 msgstr "いいえ :math:`(Q = 1)`"
 
@@ -498,13 +487,13 @@ msgstr "はい :math:`(M = Id)`"
 #: ../source/userdoc/appendixA.rst:1018 ../source/userdoc/appendixA.rst:1019
 #: ../source/userdoc/appendixA.rst:1051 ../source/userdoc/appendixA.rst:1052
 #: ../source/userdoc/appendixA.rst:1106 ../source/userdoc/appendixA.rst:1142
-#: ../source/userdoc/appendixA.rst:1208 ../source/userdoc/appendixA.rst:1443
-#: ../source/userdoc/appendixA.rst:1451 ../source/userdoc/appendixA.rst:1459
-#: ../source/userdoc/appendixA.rst:1481 ../source/userdoc/appendixA.rst:1489
-#: ../source/userdoc/appendixA.rst:1497 ../source/userdoc/appendixA.rst:1544
-#: ../source/userdoc/appendixA.rst:1545 ../source/userdoc/appendixA.rst:1575
-#: ../source/userdoc/appendixA.rst:1576 ../source/userdoc/appendixA.rst:1640
-#: ../source/userdoc/appendixA.rst:1676
+#: ../source/userdoc/appendixA.rst:1208 ../source/userdoc/appendixA.rst:1444
+#: ../source/userdoc/appendixA.rst:1452 ../source/userdoc/appendixA.rst:1460
+#: ../source/userdoc/appendixA.rst:1482 ../source/userdoc/appendixA.rst:1490
+#: ../source/userdoc/appendixA.rst:1498 ../source/userdoc/appendixA.rst:1545
+#: ../source/userdoc/appendixA.rst:1546 ../source/userdoc/appendixA.rst:1576
+#: ../source/userdoc/appendixA.rst:1577 ../source/userdoc/appendixA.rst:1641
+#: ../source/userdoc/appendixA.rst:1677
 msgid "Yes"
 msgstr "はい"
 
@@ -522,8 +511,8 @@ msgstr "はい"
 #: ../source/userdoc/appendixA.rst:959 ../source/userdoc/appendixA.rst:968
 #: ../source/userdoc/appendixA.rst:990 ../source/userdoc/appendixA.rst:999
 #: ../source/userdoc/appendixA.rst:1032 ../source/userdoc/appendixA.rst:1251
-#: ../source/userdoc/appendixA.rst:1322 ../source/userdoc/appendixA.rst:1525
-#: ../source/userdoc/appendixA.rst:1547 ../source/userdoc/appendixA.rst:1556
+#: ../source/userdoc/appendixA.rst:1322 ../source/userdoc/appendixA.rst:1526
+#: ../source/userdoc/appendixA.rst:1548 ../source/userdoc/appendixA.rst:1557
 msgid ":math:`.\\\\`"
 msgstr ":math:`.\\\\`"
 
@@ -534,9 +523,9 @@ msgid ""
 msgstr "不連続 :math:`P_K` Lagrange要素 ``\"FEM_PK_DISCONTINUOUS(P, K)\"``"
 
 #: ../source/userdoc/appendixA.rst:244 ../source/userdoc/appendixA.rst:266
-#: ../source/userdoc/appendixA.rst:1139 ../source/userdoc/appendixA.rst:1441
-#: ../source/userdoc/appendixA.rst:1479 ../source/userdoc/appendixA.rst:1487
-#: ../source/userdoc/appendixA.rst:1495 ../source/userdoc/appendixA.rst:1673
+#: ../source/userdoc/appendixA.rst:1139 ../source/userdoc/appendixA.rst:1442
+#: ../source/userdoc/appendixA.rst:1480 ../source/userdoc/appendixA.rst:1488
+#: ../source/userdoc/appendixA.rst:1496 ../source/userdoc/appendixA.rst:1674
 msgid "discontinuous"
 msgstr "不連続な"
 
@@ -562,12 +551,10 @@ msgstr ""
 msgid ""
 "Even though Lagrange elements are defined for arbitrary degrees, choosing a "
 "high degree can be problematic for a large number of applications due to the"
-" \"noisy\" characteristic of the lagrange basis. These elements are "
-"recommended for the basic interpolation but for p.d.e. applications elements"
-" with hierarchical basis are preferable (see the corresponding section)."
+" \"noisy\" behavior of the Lagrange basis. These elements are recommended "
+"for basic interpolation, but for PDE applications, elements with a "
+"hierarchical basis are preferable (see the corresponding section)."
 msgstr ""
-"たとえLagrange要素が任意の次数に対して定義されていても，Lagrange基底の \"ノイズの多い\" "
-"特性のために，高い次数を選択することは，多数の適用例にとって問題となる可能性があります．これらの要素は，微分方程式の基本的な補間が推奨されており，ハイアラーキ基底の要素の適用が望ましいです（対応する節を参照）．"
 
 #: ../source/userdoc/appendixA.rst:278
 msgid "Classical Lagrange elements on other geometries"
@@ -576,13 +563,11 @@ msgstr "他のジオメトリ上の古典的なLagrange要素"
 #: ../source/userdoc/appendixA.rst:280
 msgid ""
 "Classical Lagrange elements on parallelepipeds or prisms are obtained as "
-"tensor product of Lagrange elements on simplices. When two elements are "
-"defined, one on a dimension :math:`P^1` and the other in dimension "
-":math:`P^2`, one obtains the base functions of the tensorial product (on the"
-" reference element) as"
+"tensor products of Lagrange elements on simplices. When two elements are "
+"defined, one in dimension :math:`P^1` and the other in dimension "
+":math:`P^2`, one obtains the base functions of the tensor product (on the "
+"reference element) as"
 msgstr ""
-"平行6面体またはプリズムの古典的なLagrange要素は，単体上のLagrange要素のテンソル積として得られます． "
-"2つの要素が定義されている場合，次元 :math:`P^1` と次元 :math:`P^2` の，（参照要素上の）テンソル積の基底関数は"
 
 #: ../source/userdoc/appendixA.rst:285
 msgid ""
@@ -617,33 +602,24 @@ msgstr ":math:`Q_3` 要素, 16 自由度, :math:`C^0`"
 #: ../source/userdoc/appendixA.rst:307
 msgid ""
 "The :math:`Q_K` element on a parallelepiped of dimension :math:`P` is "
-"obtained as the tensorial product of :math:`P` classical :math:`P_K` "
-"elements on the segment. Examples in dimension 2 are shown in figure "
-":ref:`dimension 2<ud-fig-prodpkdeux>` and in dimension 3 in figure "
-":ref:`dimension 3<ud-fig-prodpktrois>`."
+"obtained as the tensor product of :math:`P` classical :math:`P_K` elements "
+"on the segment. Examples in dimension 2 are shown in figure :ref:`dimension "
+"2<ud-fig-prodpkdeux>` and in dimension 3 in figure :ref:`dimension 3<ud-fig-"
+"prodpktrois>`."
 msgstr ""
-":math:`P` 次の次元の平行6面体上の :math:`Q_K` 要素は，はセグメント上の古典的 :math:`P_K` 要素のテンソル積 "
-":math:`P` として得られます．次数2の例は図 :ref:`次数2<ud-fig-prodpkdeux>` に，次数3は図 "
-":ref:`次数3<ud-fig-prodpktrois>` に示されています．"
 
 #: ../source/userdoc/appendixA.rst:312
 msgid ""
 "A prism in dimension :math:`P > 1` is the direct product of a simplex of "
 "dimension :math:`P-1` with a segment. The :math:`P_K \\otimes P_K` element "
-"on this prism is the tensorial product of the classical :math:`P_K` element "
-"on a simplex of dimension :math:`P-1` with the classical :math:`P_K` element"
-" on a segment. For :math:`P=2` this coincide with a parallelepiped. Examples"
-" in dimension :math:`3` are shown in figure :ref:`dimension 3<ud-fig-"
-"prodpktrois>`. This is also possible not to have the same degree on each "
-"dimension. An example is shown on figure :ref:`dimension 3, prism<ud-fig-"
+"on this prism is the tensor product of the classical :math:`P_K` element on "
+"a simplex of dimension :math:`P-1` with the classical :math:`P_K` element on"
+" a segment. For :math:`P=2` this coincides with a parallelepiped. Examples "
+"in dimension :math:`3` are shown in figure :ref:`dimension 3<ud-fig-"
+"prodpktrois>`. It is also possible to have different degrees in each "
+"dimension. An example is shown in figure :ref:`dimension 3, prism<ud-fig-"
 "prism_P2_p1>`."
 msgstr ""
-":math:`P > 1` 次元のプリズムは， :math:`P-1` 次元の単体とセグメントの直積です．このプリズム上の :math:`P_K "
-"\\otimes P_K` 要素は，古典的な :math:`P-1` 次元の単体式上の古典的な :math:`P_K` 要素とセグメント上の "
-":math:`P-1` 次元の古典的な :math:`P_K` 要素の単体のテンソル積です．:math:`P=2` の場合は平行6面体と一致します．次数"
-" :math:`3` の例を図 :ref:`次数 3<ud-fig-prodpktrois>` "
-"に示します．これは，各次元で同じ次数を持たないことも可能です．例を図 :ref:`次数 3, プリズム<ud-fig-prism_P2_p1>` "
-"に示します．"
 
 #: ../source/userdoc/appendixA.rst:322
 msgid "Examples of classical Lagrange elements in dimension 3."
@@ -749,23 +725,20 @@ msgstr "ハイアラーキ基底の要素"
 
 #: ../source/userdoc/appendixA.rst:453
 msgid ""
-"The idea behind hierarchical basis is the description of the solution at "
-"different level: a rough level, a more refined level ... In the same "
-"discretization some degrees of freedom represent the rough description, some"
-" other the more refined and so on. This corresponds to imbricated spaces of "
-"discretization. The hierarchical basis contains a basis of each of these "
-"spaces (this is not the case in classical Lagrange elements when the mesh is"
-" refined)."
+"The idea behind hierarchical bases is the description of the solution at "
+"different levels: a rough level, a more refined level ... In the same "
+"discretization, some degrees of freedom represent the rough description, "
+"others the more refined one, and so on. This corresponds to nested "
+"discretization spaces. The hierarchical basis contains a basis of each of "
+"these spaces (this is not the case in classical Lagrange elements when the "
+"mesh is refined)."
 msgstr ""
-"階層的基底の背後にある考え方は、異なるレベルでの解の記述です: 粗いレベル、より精密なレベル... "
-"同じ離散化の中で、いくつかの自由度は粗い記述を表し、他のものはより精密な記述を表します。これは、入れ子になった離散化空間に対応します。階層的基底はこれらの空間のそれぞれの基底を含みます(メッシュが精密化された場合の古典的なラグランジュ要素ではこれは成り立ちません)。"
 
 #: ../source/userdoc/appendixA.rst:460
 msgid ""
-"Among the advantages, the condition number of rigidity matrices can be "
-"greatly improved, it allows local refinement and a resolution with a "
-"multigrid approach."
-msgstr "利点としては、剛性行列の条件数を大幅に改善できること、局所的な精密化が可能なこと、マルチグリッド法による解法が可能なことが挙げられます。"
+"Among the advantages, the condition number of stiffness matrices can be "
+"greatly improved, and local refinement and multigrid solvers are possible."
+msgstr ""
 
 #: ../source/userdoc/appendixA.rst:464
 msgid "Hierarchical elements with respect to the degree"
@@ -808,24 +781,19 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:539
 msgid ""
-"some particular choices: :math:`P_4` will be built with the basis of the "
-":math:`P_1`, the additional basis of the :math:`P_2` then the additional "
-"basis of the :math:`P_4`."
+"The hierarchical bases are built with some particular choices: :math:`P_4` "
+"is built with the basis of :math:`P_1`, the additional basis of :math:`P_2` "
+"and then the additional basis of :math:`P_4`."
 msgstr ""
-"いくつかの特別な選択: :math:`P_4` は :math:`P_1` の基底をもとに構築されます，追加として :math:`P_2` と "
-":math:`P_4` の基底も使用されます．"
 
 #: ../source/userdoc/appendixA.rst:542
 msgid ""
-":math:`P_6` will be built with the basis of the :math:`P_1`, the additional "
-"basis :of the :math:`P_2` then the additional basis of the :math:`P_6` (not "
-"with the :basis of the :math:`P_1`, the additional basis of the :math:`P_3` "
-"then the :additional basis of the :math:`P_6`, it is possible to build the "
-"latter with :``\"FEM_GEN_HIERARCHICAL(a,b)\"``)"
+":math:`P_6` is built with the basis of :math:`P_1`, the additional basis of "
+":math:`P_3` and then the additional basis of :math:`P_6` (not with the basis"
+" of :math:`P_1`, the additional basis of :math:`P_2` and then the additional"
+" basis of :math:`P_6`; the latter can be built with "
+"``\"FEM_GEN_HIERARCHICAL(a,b)\"``)."
 msgstr ""
-":math:`P_6` は :math:`P_1` の基底をもとにして構築されます，追加の基底 :math:`P_2` と :math:`P_6` "
-"の基底も使用されます．（ :math:`P_1` は追加の基底ではありません，これは :math:`P_3` の追加基底で :math:`P_6` "
-"の追加基底です．次の文字で構築することができます :``\"FEM_GEN_HIERARCHICAL(a,b)\"``)"
 
 #: ../source/userdoc/appendixA.rst:549
 msgid "Composite elements"
@@ -833,10 +801,9 @@ msgstr "複合要素"
 
 #: ../source/userdoc/appendixA.rst:551
 msgid ""
-"The principal interest of the composite elements is to build hierarchical "
-"elements. But this tool can also be used to build piecewise polynomial "
-"elements."
-msgstr "複合要素の主な関心事は，ハイアラーキ要素を構築することです．しかし，このツールは，区分多項式要素を構築するためにも使用できます．"
+"The main interest of composite elements is to build hierarchical elements. "
+"But this tool can also be used to build piecewise polynomial elements."
+msgstr ""
 
 #: ../source/userdoc/appendixA.rst:559
 msgid "composite element ``\"FEM_STRUCTURED_COMPOSITE(FEM_PK(2,1), 3)\"``"
@@ -920,11 +887,9 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:640
 msgid ""
-"Other constructions are possible thanks to ``\"FEM_GEN_HIERARCHICAL(FEM1, "
+"Other constructions are possible with ``\"FEM_GEN_HIERARCHICAL(FEM1, "
 "FEM2)\"`` and ``\"FEM_STRUCTURED_COMPOSITE(FEM1, S)\"``."
 msgstr ""
-"``\"FEM_GEN_HIERARCHICAL(FEM1, FEM2)\"`` と "
-"``\"FEM_STRUCTURED_COMPOSITE(FEM1, S)\"`` により他の構造も可能です．"
 
 #: ../source/userdoc/appendixA.rst:647
 msgid "Classical vector elements"
@@ -940,21 +905,15 @@ msgid ""
 "simplex of dimension :math:`P` and degree :math:`K` has "
 ":math:`\\dfrac{(K+P-1)!}{K!(P-1)!}` normal component degrees of freedom on "
 "each face and :math:`\\dfrac{K(K+P-1)!}{K!(P-1)!}` internal Lagrange degrees"
-" of freedom. For the quadrilateral, only the lowest degree element is "
-"implemented yet."
+" of freedom. For quadrilaterals, only the lowest degree element is "
+"implemented so far."
 msgstr ""
-"次元と3次元のRT0要素の例．次元 :math:`P` で次数 :math:`K` の単体上の RTk 要素は，各面に "
-":math:`dfrac{(K+P-1)!}{K!(P-1)!}` 法線成分の自由度と "
-":math:`dfrac{K(K+P-1)!}{K!(P-1)!}` "
-"内部ラグランジュの自由度を持ちます．四辺形については，まだ最低次の要素しか実装されていません．"
 
 #: ../source/userdoc/appendixA.rst:663
 msgid ""
-"Raviart-Thomas element on simplices on dimension :math:`P \\ge 1` and degree"
+"Raviart-Thomas element on simplices of dimension :math:`P \\ge 1` and degree"
 " :math:`K \\ge 0`: ``\"FEM_RTK(P,K)\"``"
 msgstr ""
-"次元 :math:`P \\ge 1` ，次数 :math:`K \\ge 0` の次元単体上のRaviart-Thomas要素: "
-"``\"FEM_RTK(P,K)\"``"
 
 #: ../source/userdoc/appendixA.rst:677
 msgid ":math:`\\dfrac{(K+P+1)(K+P-1)!}{K!(P-1)!}`"
@@ -976,25 +935,25 @@ msgstr "はい :math:`(Q = P)`"
 #: ../source/userdoc/appendixA.rst:1141 ../source/userdoc/appendixA.rst:1207
 #: ../source/userdoc/appendixA.rst:1248 ../source/userdoc/appendixA.rst:1281
 #: ../source/userdoc/appendixA.rst:1319 ../source/userdoc/appendixA.rst:1353
-#: ../source/userdoc/appendixA.rst:1444 ../source/userdoc/appendixA.rst:1452
-#: ../source/userdoc/appendixA.rst:1460 ../source/userdoc/appendixA.rst:1482
-#: ../source/userdoc/appendixA.rst:1490 ../source/userdoc/appendixA.rst:1498
-#: ../source/userdoc/appendixA.rst:1639 ../source/userdoc/appendixA.rst:1675
+#: ../source/userdoc/appendixA.rst:1445 ../source/userdoc/appendixA.rst:1453
+#: ../source/userdoc/appendixA.rst:1461 ../source/userdoc/appendixA.rst:1483
+#: ../source/userdoc/appendixA.rst:1491 ../source/userdoc/appendixA.rst:1499
+#: ../source/userdoc/appendixA.rst:1640 ../source/userdoc/appendixA.rst:1676
 msgid "No"
 msgstr "いいえ"
 
 #: ../source/userdoc/appendixA.rst:685
 msgid ""
 "Raviart-Thomas of lowest order element on parallelepipeds (quadrilaterals, "
-"hexahedrals) ``\"FEM_RT0Q(P)\"``"
-msgstr "平行四辺形（4角形，6面体）上の最小次数要素のRaviart-Thomas ``\"FEM_RT0Q(P)\"``"
+"hexahedra) ``\"FEM_RT0Q(P)\"``"
+msgstr ""
 
 #: ../source/userdoc/appendixA.rst:697 ../source/userdoc/appendixA.rst:757
 #: ../source/userdoc/appendixA.rst:798 ../source/userdoc/appendixA.rst:843
 #: ../source/userdoc/appendixA.rst:876 ../source/userdoc/appendixA.rst:951
-#: ../source/userdoc/appendixA.rst:1046 ../source/userdoc/appendixA.rst:1440
-#: ../source/userdoc/appendixA.rst:1446 ../source/userdoc/appendixA.rst:1478
-#: ../source/userdoc/appendixA.rst:1484
+#: ../source/userdoc/appendixA.rst:1046 ../source/userdoc/appendixA.rst:1441
+#: ../source/userdoc/appendixA.rst:1447 ../source/userdoc/appendixA.rst:1479
+#: ../source/userdoc/appendixA.rst:1485
 msgid ":math:`1`"
 msgstr ":math:`1`"
 
@@ -1009,19 +968,17 @@ msgstr "単体のBrezzi-Douglas-Marini要素"
 #: ../source/userdoc/appendixA.rst:708
 msgid ""
 "BDM elements on simplices of dimension :math:`P \\ge 1` and degree :math:`K "
-"\\ge 1` has :math:`\\dfrac{(K+P-1)!}{K!(P-1)!}` normal component degrees of "
-"freedom on each face and :math:`\\dfrac{(K-1)(K+P-1)!}{K!(P-1)!}` internal "
+"\\ge 1` have :math:`\\dfrac{(K+P-1)!}{K!(P-1)!}` normal component degrees of"
+" freedom on each face and :math:`\\dfrac{(K-1)(K+P-1)!}{K!(P-1)!}` internal "
 "degrees of freedom. Only implemented for :math:`P = 2`, not yet for "
-"quadrilateral."
+"quadrilaterals."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:712
 msgid ""
-"Brezzi-Douglas-Marini element on simplices on dimension :math:`P` and degree"
+"Brezzi-Douglas-Marini element on simplices of dimension :math:`P` and degree"
 " :math:`K`: ``\"FEM_BDMK(P,K)\"``"
 msgstr ""
-"次元 :math:`P` ，次数 :math:`K` の次元単体上のBrezzi-Douglas-Marini要素: "
-"``\"FEM_RTK(P,K)\"``"
 
 #: ../source/userdoc/appendixA.rst:726
 msgid ":math:`\\dfrac{(K+P)!}{K!(P-1)!}`"
@@ -1037,8 +994,8 @@ msgid ""
 msgstr "2次元と3のNedelecエッジ要素．  (P(P+1)/2 dof, H(rot))"
 
 #: ../source/userdoc/appendixA.rst:745
-msgid "Nedelec (or Whitney) edge element `\"FEM_NEDELEC(P)\"``"
-msgstr "Nedelec（またはWhitney）のエッジ要素 ``\"FEM_NEDELEC(P)\"``"
+msgid "Nedelec (or Whitney) edge element ``\"FEM_NEDELEC(P)\"``"
+msgstr ""
 
 #: ../source/userdoc/appendixA.rst:759
 msgid ":math:`P(P+1)/2`"
@@ -1058,29 +1015,22 @@ msgstr "GaussLobatto要素"
 
 #: ../source/userdoc/appendixA.rst:773
 msgid ""
-"The 1D GaussLobatto :math:`P_K` element is similar to the classical "
+"The 1D Gauss-Lobatto :math:`P_K` element is similar to the classical "
 ":math:`P_K` fem on the segment, but the nodes are given by the Gauss-"
 "Lobatto-Legendre quadrature rule of order :math:`2K-1`. This FEM is known to"
 " lead to better conditioned linear systems, and can be used with the "
 "corresponding quadrature to perform mass-lumping (on segments or "
 "parallelepipeds)."
 msgstr ""
-"1次元 GaussLobatto :math:`P_K` 要素は，セグメント上の古典的な有限要素法 :math:`P_K` "
-"に似ていますが，節点はGauss-Lobatto-Legendre直交次数 :math:`2K-1` "
-"の規則で与えられます．このFEMは，より良好な調整された線形システムにつながることが知られており，対応する直角位相を使用して（セグメントまたは平行6面体に）質量分布を形成することができます．"
 
 #: ../source/userdoc/appendixA.rst:779
 msgid ""
-"The polynomials coefficients have been pre-computed with Maple (they require"
-" the inversion of an ill-conditioned system), hence they are only available "
+"The polynomial coefficients have been precomputed with Maple (they require "
+"the inversion of an ill-conditioned system), hence they are only available "
 "for the following values of :math:`K`: :math:`1, 2, 3, 4, 5, 6, 7, 8, 9, 10,"
 " 11, 12, 13, 14, 16, 24, 32`. Note that for :math:`K=1` and :math:`K=2`, "
 "this is the classical :math:`P1` and :math:`P2` fem."
 msgstr ""
-"多項式の係数はMapleであらかじめ計算されています（これらの係数は不調和システムのインバージョンを必要とします）．したがって，以下の値のみに利用できます"
-" :math:`K`: :math:`1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 24, "
-"32` ． :math:`K=1` と :math:`K=2` に対しては，古典的な有限要素法 :math:`P1` と :math:`P2` "
-"であることに注意してください．"
 
 #: ../source/userdoc/appendixA.rst:785
 msgid ""
@@ -1093,7 +1043,7 @@ msgid ":math:`K+1`"
 msgstr ":math:`K+1`"
 
 #: ../source/userdoc/appendixA.rst:807 ../source/userdoc/appendixA.rst:1056
-#: ../source/userdoc/appendixA.rst:1580
+#: ../source/userdoc/appendixA.rst:1581
 msgid "Hermite element"
 msgstr "Hermite要素"
 
@@ -1119,13 +1069,11 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:825
 msgid ""
-"This element is close to be :math:`\\tau`-equivalent but it is not. On the "
-"real element the value of the gradient on vertices will be multiplied by the"
-" gradient of the geometric transformation. The matrix :math:`M` is not equal"
-" to identity but is still diagonal."
+"This element is close to being :math:`\\tau`-equivalent, but it is not. On "
+"the real element the value of the gradient on vertices will be multiplied by"
+" the gradient of the geometric transformation. The matrix :math:`M` is not "
+"equal to identity but is still diagonal."
 msgstr ""
-"この要素は， :math:`\\tau` 等価に近いですが，そうではありません．実際の要素では，頂点の勾配の値に幾何学的変換の勾配が乗算されます．行列 "
-":math:`M` は単位行列ではありませんが，依然として対角です．"
 
 #: ../source/userdoc/appendixA.rst:830
 msgid "Hermite element on the segment ``\"FEM_HERMITE(1)\"``"
@@ -1135,18 +1083,18 @@ msgstr "セグメント ``\"FEM_HERMITE(1)\"`` 上のHermite要素"
 #: ../source/userdoc/appendixA.rst:920 ../source/userdoc/appendixA.rst:1048
 #: ../source/userdoc/appendixA.rst:1100 ../source/userdoc/appendixA.rst:1243
 #: ../source/userdoc/appendixA.rst:1276 ../source/userdoc/appendixA.rst:1314
-#: ../source/userdoc/appendixA.rst:1348 ../source/userdoc/appendixA.rst:1439
-#: ../source/userdoc/appendixA.rst:1447 ../source/userdoc/appendixA.rst:1455
-#: ../source/userdoc/appendixA.rst:1477 ../source/userdoc/appendixA.rst:1485
-#: ../source/userdoc/appendixA.rst:1493 ../source/userdoc/appendixA.rst:1540
-#: ../source/userdoc/appendixA.rst:1570 ../source/userdoc/appendixA.rst:1571
-#: ../source/userdoc/appendixA.rst:1634 ../source/userdoc/appendixA.rst:1635
-#: ../source/userdoc/appendixA.rst:1671
+#: ../source/userdoc/appendixA.rst:1348 ../source/userdoc/appendixA.rst:1440
+#: ../source/userdoc/appendixA.rst:1448 ../source/userdoc/appendixA.rst:1456
+#: ../source/userdoc/appendixA.rst:1478 ../source/userdoc/appendixA.rst:1486
+#: ../source/userdoc/appendixA.rst:1494 ../source/userdoc/appendixA.rst:1541
+#: ../source/userdoc/appendixA.rst:1571 ../source/userdoc/appendixA.rst:1572
+#: ../source/userdoc/appendixA.rst:1635 ../source/userdoc/appendixA.rst:1636
+#: ../source/userdoc/appendixA.rst:1672
 msgid ":math:`3`"
 msgstr ":math:`3`"
 
 #: ../source/userdoc/appendixA.rst:844 ../source/userdoc/appendixA.rst:984
-#: ../source/userdoc/appendixA.rst:1015 ../source/userdoc/appendixA.rst:1539
+#: ../source/userdoc/appendixA.rst:1015 ../source/userdoc/appendixA.rst:1540
 msgid ":math:`4`"
 msgstr ":math:`4`"
 
@@ -1181,8 +1129,8 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:1137 ../source/userdoc/appendixA.rst:1203
 #: ../source/userdoc/appendixA.rst:1244 ../source/userdoc/appendixA.rst:1277
 #: ../source/userdoc/appendixA.rst:1315 ../source/userdoc/appendixA.rst:1349
-#: ../source/userdoc/appendixA.rst:1454 ../source/userdoc/appendixA.rst:1492
-#: ../source/userdoc/appendixA.rst:1670
+#: ../source/userdoc/appendixA.rst:1455 ../source/userdoc/appendixA.rst:1493
+#: ../source/userdoc/appendixA.rst:1671
 msgid ":math:`2`"
 msgstr ":math:`2`"
 
@@ -1190,7 +1138,7 @@ msgstr ":math:`2`"
 msgid "Specific elements in dimension 2"
 msgstr "2次元の特定の要素"
 
-#: ../source/userdoc/appendixA.rst:889 ../source/userdoc/appendixA.rst:1504
+#: ../source/userdoc/appendixA.rst:889 ../source/userdoc/appendixA.rst:1505
 msgid "Elements with additional bubble functions"
 msgstr "追加の気泡関数を持つ要素"
 
@@ -1283,7 +1231,7 @@ msgstr ":math:`discontinuous`"
 msgid "Hermite element on a triangle, :math:`P_3`, 10 d.o.f., :math:`C^0`"
 msgstr "3角形のHermite要素, :math:`P_3`, 10 自由度, :math:`C^0`"
 
-#: ../source/userdoc/appendixA.rst:1065 ../source/userdoc/appendixA.rst:1589
+#: ../source/userdoc/appendixA.rst:1065 ../source/userdoc/appendixA.rst:1590
 msgid "Base functions on the reference element:"
 msgstr "参照要素の基底関数は次の通りです．"
 
@@ -1317,29 +1265,24 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1082
 msgid ""
-"This element is not :math:`\\tau`-equivalent (The matrix :math:`M` is not "
+"This element is not :math:`\\tau`-equivalent (the matrix :math:`M` is not "
 "equal to identity). On the real element linear combinations of "
 ":math:`\\widehat{\\varphi}_4` and :math:`\\widehat{\\varphi}_7` are used to "
-"match the gradient on the corresponding vertex. Idem for the two couples "
-":math:`(\\widehat{\\varphi}_5`, :math:`\\widehat{\\varphi}_8)` and "
+"match the gradient on the corresponding vertex. The same holds for the two "
+"pairs :math:`(\\widehat{\\varphi}_5`, :math:`\\widehat{\\varphi}_8)` and "
 ":math:`(\\widehat{\\varphi}_6`, :math:`\\widehat{\\varphi}_9)` for the two "
 "other vertices."
 msgstr ""
-"この要素は :math:`\\tau` 等価ではありません(行列 :math:`M` は単位行列ではありません）．実際の要素では "
-":math:`\\widehat{\\varphi}_4` と :math:`\\widehat{\\varphi}_7` "
-"を使って対応する頂点の勾配を一致させます． :math:`(\\widehat{\\varphi}_5`, "
-":math:`\\widehat{\\varphi}_8)` と :math:`(\\widehat{\\varphi}_6`, "
-":math:`\\widehat{\\varphi}_9)` を2つの他の頂点に対して使用します．"
 
 #: ../source/userdoc/appendixA.rst:1088
 msgid "Hermite element on a triangle ``\"FEM_HERMITE(2)\"``"
 msgstr "3角形のHermite要素 ``\"FEM_HERMITE(2)\"``"
 
-#: ../source/userdoc/appendixA.rst:1102 ../source/userdoc/appendixA.rst:1672
+#: ../source/userdoc/appendixA.rst:1102 ../source/userdoc/appendixA.rst:1673
 msgid ":math:`10`"
 msgstr ":math:`10`"
 
-#: ../source/userdoc/appendixA.rst:1110 ../source/userdoc/appendixA.rst:1644
+#: ../source/userdoc/appendixA.rst:1110 ../source/userdoc/appendixA.rst:1645
 msgid "Morley element"
 msgstr "Morley要素"
 
@@ -1349,13 +1292,11 @@ msgstr "3角形Morley要素， :math:`P_2` ，6自由度， 非連続的"
 
 #: ../source/userdoc/appendixA.rst:1120
 msgid ""
-"This element is not :math:`\\tau`-equivalent (The matrix :math:`M` is not "
+"This element is not :math:`\\tau`-equivalent (the matrix :math:`M` is not "
 "equal to identity). In particular, it can be used for non-conforming "
 "discretization of fourth order problems, despite the fact that it is not "
 ":math:`{\\cal C}^1`."
 msgstr ""
-"この要素は :math:`\\tau` 等価 (行列 :math:`M` は単位行列ではありません）ではありません．特に，4次問題の非適合離散化には， "
-":math:`{\\cal C}^1` ではないにもかかわらず使用されます．"
 
 #: ../source/userdoc/appendixA.rst:1124
 msgid "Morley element on a triangle ``\"FEM_MORLEY(2)\"``"
@@ -1429,25 +1370,21 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1183
 msgid ""
-"This element is not :math:`\\tau`-equivalent (The matrix :math:`M` is not "
+"This element is not :math:`\\tau`-equivalent (the matrix :math:`M` is not "
 "equal to identity). On the real element linear combinations of the "
 "transformed base functions :math:`\\widehat{\\varphi}_i` are used to match "
 "the gradient, the second derivatives and the normal derivatives on the "
-"faces. Note that the use of the matrix :math:`M` allows to define Argyris "
-"element even with nonlinear geometric transformations (for instance to treat"
-" curved boundaries)."
+"faces. Note that the use of the matrix :math:`M` makes it possible to define"
+" the Argyris element even with nonlinear geometric transformations (for "
+"instance to treat curved boundaries)."
 msgstr ""
-"この要素は :math:`\\tau` 等価ではありません(行列 :math:`M` "
-"は単位行列ではありません）．実際の要素では，変換された基底関数の線形結合 :math:`\\widehat{\\varphi}_i` "
-"を使用して，勾配，2次微分，および正規微分を面に一致させます．行列 :math:`M` "
-"を使用すると，非線形幾何変換（例えば，曲線境界）であっても，Argyris要素を定義することができます．"
 
 #: ../source/userdoc/appendixA.rst:1190
 msgid "Argyris element on a triangle ``\"FEM_ARGYRIS\"``"
 msgstr "3角形のArgyris要素 ``\"FEM_ARGYRIS\"``"
 
-#: ../source/userdoc/appendixA.rst:1202 ../source/userdoc/appendixA.rst:1448
-#: ../source/userdoc/appendixA.rst:1486 ../source/userdoc/appendixA.rst:1572
+#: ../source/userdoc/appendixA.rst:1202 ../source/userdoc/appendixA.rst:1449
+#: ../source/userdoc/appendixA.rst:1487 ../source/userdoc/appendixA.rst:1573
 msgid ":math:`5`"
 msgstr ":math:`5`"
 
@@ -1465,20 +1402,16 @@ msgstr "Hsieh-Clough-Tocher (HCT) 要素, :math:`P_3`, 12 自由度, :math:`C^1`
 
 #: ../source/userdoc/appendixA.rst:1222
 msgid ""
-"This element is not :math:`\\tau`-equivalent. This is a composite element. "
-"Polynomial of degree 3 on each of the three sub-triangles (see figure "
-":ref:`ud-fig-HCT_tr` and [ciarlet1978]_). It is strongly advised to use a "
+"This element is not :math:`\\tau`-equivalent. This is a composite element, "
+"polynomial of degree 3 on each of the three sub-triangles (see figure "
+":ref:`ud-fig-HCT_tr` and [ciarlet1978]_). It is strongly advised to use an "
 "``\"IM_HCT_COMPOSITE\"`` integration method with this finite element. The "
-"numeration of the dof is the following: 0, 3 and 6 for the lagrange dof on "
-"the first second and third vertex respectively; 1, 4, 7 for the derivative "
-"with respects to the first variable; 2, 5, 8 for the derivative with "
-"respects to the second variable and 9, 10, 11 for the normal derivatives on "
-"face 0, 1, 2 respectively."
+"numbering of the dofs is the following: 0, 3 and 6 for the Lagrange dofs on "
+"the first, second and third vertex respectively; 1, 4, 7 for the derivative "
+"with respect to the first variable; 2, 5, 8 for the derivative with respect "
+"to the second variable and 9, 10, 11 for the normal derivatives on face 0, "
+"1, 2 respectively."
 msgstr ""
-"この要素は :math:`\\tau` 等価ではありません．これは複合要素です． 3つのサブ3角形のそれぞれについて3次の多項式（図 :ref:`ud-"
-"fig-HCT_tr` と [ciarlet1978]_ を参照）．この有限要素には ``\"IM_HCT_COMPOSITE\"`` "
-"積分法を使うことを強く推奨します． "
-"自由度の数値は次のとおりです．最初の2番目と3番目の頂点のLagrange自由度は0,3,6です．第1の変数に対する導関数の第1，第4，第7，第2の変数に対する導関数は2,5,8であり，面0,1,2のそれぞれの正規導関数については9,10,11です．"
 
 #: ../source/userdoc/appendixA.rst:1231
 msgid "HCT element on a triangle ``\"FEM_HCT_TRIANGLE\"``"
@@ -1496,11 +1429,10 @@ msgstr "縮小Hsieh-Clough-Tocher (縮小HCT）要素， :math:`P_3`, 9 自由�
 
 #: ../source/userdoc/appendixA.rst:1260
 msgid ""
-"This element exists also in its reduced form, where the normal derivatives "
-"are assumed to be polynomial of degree one on each edge (see figure "
-":ref:`ud-fig-reduced_HCT_tr`)"
+"This element also exists in a reduced form, where the normal derivatives are"
+" assumed to be polynomials of degree one on each edge (see figure :ref:`ud-"
+"fig-reduced_HCT_tr`)"
 msgstr ""
-"この要素は縮小形でも存在し，正規分布は各辺で次数1の多項式と仮定されます（図 :ref:`ud-fig-reduced_HCT_tr` を参照）．"
 
 #: ../source/userdoc/appendixA.rst:1264
 msgid "Reduced HCT element on a triangle ``\"FEM_REDUCED_HCT_TRIANGLE\"``"
@@ -1522,16 +1454,13 @@ msgstr "分割された4辺形の複合要素 :math:`P_3`, 16 自由度, :math:`
 
 #: ../source/userdoc/appendixA.rst:1296
 msgid ""
-"This element is not :math:`\\tau`-equivalent. This is a composite element. "
-"Polynomial of degree 3 on each of the four sub-triangles (see figure "
+"This element is not :math:`\\tau`-equivalent. This is a composite element, "
+"polynomial of degree 3 on each of the four sub-triangles (see figure "
 ":ref:`ud-fig-QC1_tr`). At least on the reference element it corresponds to "
-"the Fraeijs de Veubeke-Sander element (see  [ciarlet1978]_). It is strongly "
-"advised to use a ``\"IM_QUADC1_COMPOSITE\"`` integration method with this "
+"the Fraeijs de Veubeke-Sander element (see [ciarlet1978]_). It is strongly "
+"advised to use an ``\"IM_QUADC1_COMPOSITE\"`` integration method with this "
 "finite element."
 msgstr ""
-"この要素は :math:`\\tau` 等価ではありません．これは複合要素です．4つのサブ3角形のそれぞれの次数3の多項式です（ :ref:`ud-"
-"fig-QC1_tr` を参照）．Fraeijs de Veubeke-Sander 要素に対応します（ [ciarlet1978]_ "
-"を参照）．この有限要素では ``\"IM_QUADC1_COMPOSITE\"`` 積分法を使うことを強く推奨します．"
 
 #: ../source/userdoc/appendixA.rst:1302
 msgid ""
@@ -1551,12 +1480,10 @@ msgstr "4辺形の縮小複合要素，区分的 :math:`P_3` ，12自由度， :
 
 #: ../source/userdoc/appendixA.rst:1332
 msgid ""
-"This element exists also in its reduced form, where the normal derivatives "
-"are assumed to be polynomial of degree one on each edge (see figure "
-":ref:`ud-fig-reduced_QC1_tr`)"
+"This element also exists in a reduced form, where the normal derivatives are"
+" assumed to be polynomials of degree one on each edge (see figure :ref:`ud-"
+"fig-reduced_QC1_tr`)"
 msgstr ""
-"この要素は，その縮小形でも存在し，通常の導関数は各辺で次数1の多項式と仮定されます（図 :ref:`ud-fig-reduced_QC1_tr` "
-"を参照）"
 
 #: ../source/userdoc/appendixA.rst:1336
 msgid ""
@@ -1574,16 +1501,12 @@ msgstr "3次元ピラミッド上のLagrange要素"
 
 #: ../source/userdoc/appendixA.rst:1363
 msgid ""
-"|gf| proposes some Lagrange pyramidal elements of degree 0, 1 and two based "
-"on [GR-GH1999]_ and [BE-CO-DU2010]_. See these references for more details. "
-"The proposed element can be raccorded to standard :math:`P_1` or :math:`P_2`"
-" Lagrange fem on the triangular faces and to a standard :math:`Q_1` or "
-":math:`Q_2` Lagrange fem on the quadrilateral face."
+"|gf| proposes some Lagrange pyramidal elements of degree 0, 1 and 2 based on"
+" [GR-GH1999]_ and [BE-CO-DU2010]_. See these references for more details. "
+"The proposed elements can be connected to standard :math:`P_1` or "
+":math:`P_2` Lagrange fem on the triangular faces and to a standard "
+":math:`Q_1` or :math:`Q_2` Lagrange fem on the quadrilateral face."
 msgstr ""
-"|gf| は、[GR-GH1999]_ と [BE-CO-DU2010]_ に基づく次数 0、1、および 2 "
-"のラグランジュ角錐要素を提供します。詳細はこれらの文献を参照してください。提案された要素は、三角形面上では標準的な :math:`P_1` または "
-":math:`P_2` ラグランジュ FEM に、四角形面上では標準的な :math:`Q_1` または :math:`Q_2` ラグランジュ FEM "
-"に接続できます。"
 
 #: ../source/userdoc/appendixA.rst:1366
 msgid "Lagrange element on a pyramidal element of order 0, 1 and 2"
@@ -1604,19 +1527,19 @@ msgstr "自由度14の2次ピラミッド型要素"
 #: ../source/userdoc/appendixA.rst:1386
 msgid ""
 "The associated geometric transformations are ``\"GT_PYRAMID(K)\"`` for K = 1"
-" or 2. The associated integration methods ``\"IM_PYRAMID(im)\"`` where "
+" or 2. The associated integration methods are ``\"IM_PYRAMID(im)\"``, where "
 "``im`` is an integration method on a hexahedron (or alternatively "
 "``\"IM_PYRAMID_COMPOSITE(im)\"`` where ``im`` is an integration method on a "
-"tetrahedron, but it is theoretically less accurate) The shape functions are "
-"not polynomial ones but rational fractions. For the first degree the shape "
-"functions read:"
+"tetrahedron, but it is theoretically less accurate)."
 msgstr ""
-"関連する幾何変換は， K = 1 または2の場合の ``\"GT_PYRAMID(K)\"`` です．関連する積分法は "
-"``\"IM_PYRAMID(im)\"`` です．ここで ``im`` は6面体の積分法です．（あるいは積分法 "
-"``\"IM_PYRAMID_COMPOSITE(im)\"`` です．ここで ``im`` "
-"は4面体の積分法ですが，理論的にはそれほど正確ではありません．）形状関数は多項式ではなく有理数です．最初の次数については，形状関数が読み取られます．"
 
-#: ../source/userdoc/appendixA.rst:1389
+#: ../source/userdoc/appendixA.rst:1388
+msgid ""
+"The shape functions are not polynomials but rational fractions. For the "
+"first degree the shape functions read:"
+msgstr ""
+
+#: ../source/userdoc/appendixA.rst:1390
 msgid ""
 "\\begin{array}{l}\n"
 "\\widehat{\\varphi}_{0}(x,y,z) =  \\frac{1}{4}\\left(1-x-y-z+\\dfrac{xy}{1-z}\\right), \\\\\n"
@@ -1634,11 +1557,11 @@ msgstr ""
 "\\widehat{\\varphi}_{4}(x,y,z) =  z.\\\\\n"
 "\\end{array}"
 
-#: ../source/userdoc/appendixA.rst:1399
+#: ../source/userdoc/appendixA.rst:1400
 msgid "For the second degree, setting"
 msgstr "2次のために，次式を設定します．"
 
-#: ../source/userdoc/appendixA.rst:1401
+#: ../source/userdoc/appendixA.rst:1402
 msgid ""
 "\\xi_0 = \\dfrac{1-z-x}{2}, ~~~\\xi_1 = \\dfrac{1-z-y}{2}, ~~~\\xi_2 = "
 "\\dfrac{1-z+x}{2}, ~~~\\xi_3 = \\dfrac{1-z+y}{2}, ~~~\\xi_4 = z,"
@@ -1646,11 +1569,11 @@ msgstr ""
 "\\xi_0 = \\dfrac{1-z-x}{2}, ~~~\\xi_1 = \\dfrac{1-z-y}{2}, ~~~\\xi_2 = "
 "\\dfrac{1-z+x}{2}, ~~~\\xi_3 = \\dfrac{1-z+y}{2}, ~~~\\xi_4 = z,"
 
-#: ../source/userdoc/appendixA.rst:1405
+#: ../source/userdoc/appendixA.rst:1406
 msgid "the shape functions read:"
 msgstr "形状関数の読み込みは次の通りです．"
 
-#: ../source/userdoc/appendixA.rst:1407
+#: ../source/userdoc/appendixA.rst:1408
 msgid ""
 "\\begin{array}{l}\n"
 "\\widehat{\\varphi}_{0}(x,y,z) = \\dfrac{\\xi_0 \\xi_1}{(1-\\xi_4)^2}((1-\\xi_4-2\\xi_0)(1-\\xi_4-2\\xi_1) -\\xi_4(1-\\xi_4)), \\\\\n"
@@ -1686,70 +1609,70 @@ msgstr ""
 "\\widehat{\\varphi}_{13}(x,y,z) = \\xi_4(2\\xi_4-1). \\\\\n"
 "\\end{array}"
 
-#: ../source/userdoc/appendixA.rst:1426
+#: ../source/userdoc/appendixA.rst:1427
 msgid ""
 "Continuous Lagrange element of order 0, 1 or 2 "
 "``\"FEM_PYRAMID_LAGRANGE(K)\"``"
 msgstr "0,1または2次の連続Lagrange要素 ``\"FEM_PYRAMID_LAGRANGE(K)\"``"
 
-#: ../source/userdoc/appendixA.rst:1438 ../source/userdoc/appendixA.rst:1476
+#: ../source/userdoc/appendixA.rst:1439 ../source/userdoc/appendixA.rst:1477
 msgid ":math:`0`"
 msgstr ":math:`0`"
 
-#: ../source/userdoc/appendixA.rst:1456 ../source/userdoc/appendixA.rst:1494
+#: ../source/userdoc/appendixA.rst:1457 ../source/userdoc/appendixA.rst:1495
 msgid ":math:`14`"
 msgstr ":math:`14`"
 
-#: ../source/userdoc/appendixA.rst:1464
+#: ../source/userdoc/appendixA.rst:1465
 msgid ""
 "Discontinuous Lagrange element of order 0, 1 or 2 "
 "``\"FEM_PYRAMID_DISCONTINUOUS_LAGRANGE(K)\"``"
 msgstr "0，1，または2次の不連続Lagrange要素 ``\"FEM_PYRAMID_DISCONTINUOUS_LAGRANGE(K)\"``"
 
-#: ../source/userdoc/appendixA.rst:1507
+#: ../source/userdoc/appendixA.rst:1508
 msgid ""
 "Lagrange element on a tetrahedron with additional internal bubble function"
 msgstr "追加の内部気泡関数を有する4面体上のLagrange要素"
 
-#: ../source/userdoc/appendixA.rst:1521
+#: ../source/userdoc/appendixA.rst:1522
 msgid ":math:`P_1` with additional bubble function, 5 d.o.f., :math:`C^0`"
 msgstr "追加の気泡関数を持つ :math:`P_1` ，5自由度， :math:`C^0`"
 
-#: ../source/userdoc/appendixA.rst:1522
+#: ../source/userdoc/appendixA.rst:1523
 msgid ":math:`P_2` with additional bubble function, 11 d.o.f., :math:`C^0`"
 msgstr "追加の気泡関数を持つ :math:`P_2` ，11自由度， :math:`C^0`"
 
-#: ../source/userdoc/appendixA.rst:1523
+#: ../source/userdoc/appendixA.rst:1524
 msgid ":math:`P_3` with additional bubble function, 21 d.o.f., :math:`C^0`"
 msgstr "追加の気泡関数を持つ :math:`P_3` ，21自由度， :math:`C^0`"
 
-#: ../source/userdoc/appendixA.rst:1527
+#: ../source/userdoc/appendixA.rst:1528
 msgid ""
 ":math:`P_K` Lagrange element with an additional internal bubble function "
 "``\"FEM_PK_WITH_CUBIC_BUBBLE(3, K)\"``"
 msgstr "追加の内部気泡関数を持つLagrange要素 :math:`P_K` ``\"FEM_PK_WITH_CUBIC_BUBBLE(3, K)\"``"
 
-#: ../source/userdoc/appendixA.rst:1541
+#: ../source/userdoc/appendixA.rst:1542
 msgid ":math:`5`, :math:`11` or :math:`21`"
 msgstr ":math:`5`, :math:`11` または :math:`21`"
 
-#: ../source/userdoc/appendixA.rst:1554
+#: ../source/userdoc/appendixA.rst:1555
 msgid ""
 ":math:`P_1` Lagrange element on a tetrahedron with additional bubble "
 "function on face 0, 5 d.o.f., :math:`C^0`"
 msgstr ":math:`P_1` 4面体上のLagrange要素で，面上に追加の気泡関数を持つ，5自由度， :math:`C^0`"
 
-#: ../source/userdoc/appendixA.rst:1558
+#: ../source/userdoc/appendixA.rst:1559
 msgid ""
 "Lagrange :math:`P_1` element with an additional bubble function on face 0 "
 "``\"FEM_P1_BUBBLE_FACE(3)\"``"
 msgstr "面0に気泡関数を追加したLagrange :math:`P_1` 要素 ``\"FEM_P1_BUBBLE_FACE(3)\"``"
 
-#: ../source/userdoc/appendixA.rst:1587
+#: ../source/userdoc/appendixA.rst:1588
 msgid "Hermite element on a tetrahedron, :math:`P_3`, 20 d.o.f., :math:`C^0`"
 msgstr "4面体のHermite要素， :math:`P_3`, 20 自由度, :math:`C^0`"
 
-#: ../source/userdoc/appendixA.rst:1591
+#: ../source/userdoc/appendixA.rst:1592
 msgid ""
 "\\begin{array}{ll}\n"
 "\\widehat{\\varphi}_{0}(x,y) = 1 - 3x^2 - 13xy - 13xz - 3y^2 - 13yz - 3z^2 + 2x^3 + 13x^2y + 13x^2z & \\\\\n"
@@ -1799,42 +1722,36 @@ msgstr ""
 "\\widehat{\\varphi}_{19}(x,y) = 27xy - 27x^2y - 27xy^2 - 27xyz, & (\\widehat{\\varphi}_{19}(1/3,1/3,0) = 1),\\\\\n"
 "\\end{array}"
 
-#: ../source/userdoc/appendixA.rst:1617
+#: ../source/userdoc/appendixA.rst:1618
 msgid ""
-"This element is not :math:`\\tau`-equivalent (The matrix :math:`M` is not "
+"This element is not :math:`\\tau`-equivalent (the matrix :math:`M` is not "
 "equal to identity). On the real element linear combinations of "
 ":math:`\\widehat{\\varphi}_8`, :math:`\\widehat{\\varphi}_{12}` and "
 ":math:`\\widehat{\\varphi}_{16}` are used to match the gradient on the "
-"corresponding vertex. Idem on the other vertices."
+"corresponding vertex. The same holds for the other vertices."
 msgstr ""
-"この要素は :math:`\\tau` 等価ではありません(行列 :math:`M` は単位行列ではありません）．実際の要素では，基底関数の線形結合 "
-":math:`\\widehat{\\varphi}_8` ， :math:`\\widehat{\\varphi}_{12}` と "
-":math:`\\widehat{\\varphi}_{16}` は，対応する頂点の勾配を一致させるために使用されます．他の頂点は同上．"
 
-#: ../source/userdoc/appendixA.rst:1622
+#: ../source/userdoc/appendixA.rst:1623
 msgid "Hermite element on a tetrahedron ``\"FEM_HERMITE(3)\"``"
 msgstr "4面体のHermite要素 ``\"FEM_HERMITE(3)\"``"
 
-#: ../source/userdoc/appendixA.rst:1636
+#: ../source/userdoc/appendixA.rst:1637
 msgid ":math:`20`"
 msgstr ":math:`20`"
 
-#: ../source/userdoc/appendixA.rst:1651
+#: ../source/userdoc/appendixA.rst:1652
 msgid "Tetrahedron Morley element, :math:`P_2`, 10 d.o.f., discontinuous"
 msgstr "4面体Morley要素， :math:`P_2` ，10自由度， 非連続的"
 
-#: ../source/userdoc/appendixA.rst:1654
+#: ../source/userdoc/appendixA.rst:1655
 msgid ""
-"This element is not :math:`\\tau`-equivalent (The matrix :math:`M` is not "
+"This element is not :math:`\\tau`-equivalent (the matrix :math:`M` is not "
 "equal to identity). It has one Lagrange degree of freedom per edge and one "
 "normal derivative degree of freedom per face. In particular, it can be used "
 "for non-conforming discretization of fourth order problems, despite the fact"
-" that it is not :math:`{\\cal C}^1` neither :math:`{\\cal C}^0`."
+" that it is neither :math:`{\\cal C}^1` nor :math:`{\\cal C}^0`."
 msgstr ""
-"この要素は :math:`\\tau` 等価 (行列 :math:`M` "
-"は単位行列ではありません）ではありません．エッジ1つにつきLagrangeの自由度を1つ、面1つにつき法線微分の自由度を1つ持ちます．特に，4次問題の非適合離散化には，"
-" :math:`{\\cal C}^1` ではないにもかかわらず使用されます．どちらも :math:&#x60;{\\cal C}^0&#x60;."
 
-#: ../source/userdoc/appendixA.rst:1658
+#: ../source/userdoc/appendixA.rst:1659
 msgid "Morley element on a tetrahedron ``\"FEM_MORLEY(3)\"``"
 msgstr "4面体のMorley要素 ``\"FEM_MORLEY(3)\"``"

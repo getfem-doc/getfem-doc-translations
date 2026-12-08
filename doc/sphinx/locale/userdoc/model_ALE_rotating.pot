@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 07:00+0000\n"
+"POT-Creation-Date: 2026-12-08 10:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../source/userdoc/model_ALE_rotating.rst:13
-msgid "ALE Support for object having a large rigid body motion"
+msgid "ALE support for objects having a large rigid body motion"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:16
@@ -34,11 +34,11 @@ msgid "Theoretical background"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:23
-msgid "This strategy consists in adopting an intermediary description between an Eulerian and a Lagrangian ones for a rotating body having a rotational symmetry. This intermediary description consist in a rotating axes with respect to the reference configuration. See for instance [Dr-La-Ek2014]_ and [Nackenhorst2004]_."
+msgid "This strategy consists in adopting an intermediate description between an Eulerian and a Lagrangian one for a rotating body having a rotational symmetry. This intermediate description consists in rotating axes with respect to the reference configuration. See for instance [Dr-La-Ek2014]_ and [Nackenhorst2004]_."
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:25
-msgid "It is supposed that the considered body is submitted approximately to a rigid body motion"
+msgid "The considered body is assumed to undergo approximately a rigid body motion"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:27
@@ -48,7 +48,7 @@ msgid "\\tau(X) = R(t)X + Z(t)\n"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:30
-msgid "and may have additional deformation (expected smaller) with respect to this rigid motion, where :math:`R(t)` is a rotation matrix"
+msgid "and may have an additional deformation (expected to be small) with respect to this rigid motion, where :math:`R(t)` is a rotation matrix"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:32
@@ -62,7 +62,7 @@ msgid "R(t) = \\left(\\begin{array}{ccc}\n"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:39
-msgid "and :math:`Z(t)` is a translation. Note that, in order to be consistent with a positive translation for a positive angle for a rolling contact, the rotation is **clockwise**. This illustrated in the following figure:"
+msgid "and :math:`Z(t)` is a translation. Note that, in order to be consistent with a positive translation for a positive angle for a rolling contact, the rotation is **clockwise**. This is illustrated in the following figure:"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:43
@@ -72,7 +72,7 @@ msgid "alternate text"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:49
-msgid "Note that the description is given for a three-dimensional body. For two-dimensional bodies, the third axes is neglected so that :math:`R(t)` is a :math:`2\\times 2` rotation matrix. Let us denote :math:`r(t)` the rotation:"
+msgid "Note that the description is given for a three-dimensional body. For two-dimensional bodies, the third axis is neglected so that :math:`R(t)` is a :math:`2\\times 2` rotation matrix. Let us denote by :math:`r(t)` the rotation:"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:51
@@ -87,7 +87,7 @@ msgid "r(t,X) = R(t)X, ~~~~~~~~~ \\mbox{ and }\n"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:59
-msgid "We have then"
+msgid "We then have"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:61
@@ -117,11 +117,11 @@ msgid "\\bar{\\varphi}(t,\\bar{X}) = \\varphi(X) - Z(t)\n"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:75
-msgid "Thanks to the rotation symmetry of the reference configuration :math:`\\Omega^0:`, we note that :math:`\\bar{\\Omega}^0 = r(t, \\Omega^0)` is independent of :math:`t` and will serve as the new reference configuration. This is illustrated in the following figure:"
+msgid "Thanks to the rotational symmetry of the reference configuration :math:`\\Omega^0`, we note that :math:`\\bar{\\Omega}^0 = r(t, \\Omega^0)` is independent of :math:`t` and will serve as the new reference configuration. This is illustrated in the following figure:"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:85
-msgid "The denomination ALE of the method is justified by the fact that :math:`\\bar{\\Omega}^0` is an intermediate configuration which is of Euler type for the rigid motion and a Lagrangian one for the additional deformation of the solid. If we denote"
+msgid "The name ALE is justified by the fact that :math:`\\bar{\\Omega}^0` is an intermediate configuration which is of Euler type for the rigid motion and a Lagrangian one for the additional deformation of the solid. If we denote"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:87
@@ -135,7 +135,7 @@ msgid "the displacement with respect to this intermediate configuration, the adv
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:92
-msgid "Due to the objectivity properties of standard constitutive laws, the expression of these laws in the intermediate configuration is most of the time identical to the expression in a standard reference configuration except for the expression of the time derivative which are modified because the change of coordinate is  nonconstant in time :"
+msgid "Due to the objectivity properties of standard constitutive laws, the expression of these laws in the intermediate configuration is most of the time identical to the expression in a standard reference configuration except for the expression of the time derivatives, which are modified because the change of coordinates is not constant in time:"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:94
@@ -145,7 +145,7 @@ msgid "\\dfrac{\\partial \\varphi}{\\partial t} = \\dfrac{\\partial \\bar{\\varp
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:100
-msgid "Note that the term :math:`\\dot{\\theta} A \\bar{X} = \\left(\\hspace*{-0.5em}\\begin{array}{c} \\dot{\\theta}\\bar{X}_2 \\\\ -\\dot{\\theta}\\bar{X}_1 \\\\ 0 \\end{array}\\hspace*{-0.5em}\\right)` is the rigid motion velocity vector. Now, If :math:`\\Theta(t,X)` is a quantity attached to the material points (for instance the temperature), then, with :math:`\\bar{\\Theta}(t,\\bar{X}) = \\Theta(t,X)` , one simply has"
+msgid "Note that the term :math:`\\dot{\\theta} A \\bar{X} = \\left(\\hspace*{-0.5em}\\begin{array}{c} \\dot{\\theta}\\bar{X}_2 \\\\ -\\dot{\\theta}\\bar{X}_1 \\\\ 0 \\end{array}\\hspace*{-0.5em}\\right)` is the rigid motion velocity vector. Now, if :math:`\\Theta(t,X)` is a quantity attached to the material points (for instance the temperature), then, with :math:`\\bar{\\Theta}(t,\\bar{X}) = \\Theta(t,X)`, one simply has"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:102
@@ -153,11 +153,11 @@ msgid "\\dfrac{\\partial \\Theta}{\\partial t} = \\dfrac{\\partial \\bar{\\Theta
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:106
-msgid "This should not be forgotten that a correction has to be provided for each evolving variable for which the time derivative intervene in the considered model (think for instance to plastic flow for plasticity). So that certain model bricks cannot be used directly (plastic bricks for instance)."
+msgid "It should not be forgotten that a correction has to be provided for each evolving variable whose time derivative appears in the considered model (think for instance of the plastic flow in plasticity). As a consequence, some model bricks cannot be used directly (plastic bricks for instance)."
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:108
-msgid "|gf| bricks for structural mechanics are mainly considering the displacement as the amin unknown. The expression for the displacement is the following:"
+msgid "|gf| bricks for structural mechanics mainly consider the displacement as the main unknown. The expression for the displacement is the following:"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:110
@@ -172,7 +172,7 @@ msgid "Weak formulation of the transient terms"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:122
-msgid "Assuming :math:`\\rho^0` the density in the reference configuration having a rotation symmetry, the term corresponding to acceleration in the weak formulation reads (with :math:`v(X) = \\bar{v}(\\bar{X})` a test function):"
+msgid "Assuming that :math:`\\rho^0`, the density in the reference configuration, has a rotational symmetry, the term corresponding to the acceleration in the weak formulation reads (with :math:`v(X) = \\bar{v}(\\bar{X})` a test function):"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:124
@@ -182,7 +182,7 @@ msgid "\\int_{\\Omega^0} \\rho^0 \\dfrac{\\partial^2 u}{\\partial t^2}\\cdot vdX
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:129
-msgid "The third term in the right hand side can be integrated by part as follows:"
+msgid "The third term in the right hand side can be integrated by parts as follows:"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:131
@@ -195,7 +195,7 @@ msgid "\\begin{array}{rcl}\n"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:137
-msgid "Since :math:`\\bar{N}` the outward unit normal vector on :math:`\\partial \\bar{\\Omega}^0` is orthogonal to :math:`A \\bar{X}` the boundary term is zero and :math:`\\nabla (\\rho^0 \\bar{v}) = \\bar{v} \\otimes \\nabla \\rho^0   + \\rho^0 \\nabla \\bar{v}` and since :math:`\\nabla \\rho^0.(A\\bar{X}) = 0` because of the assumption on :math:`\\rho^0` to have a rotation symmetry, we have"
+msgid "Since :math:`\\bar{N}` the outward unit normal vector on :math:`\\partial \\bar{\\Omega}^0` is orthogonal to :math:`A \\bar{X}`, the boundary term is zero and :math:`\\nabla (\\rho^0 \\bar{v}) = \\bar{v} \\otimes \\nabla \\rho^0 + \\rho^0 \\nabla \\bar{v}` and since :math:`\\nabla \\rho^0.(A\\bar{X}) = 0` because :math:`\\rho^0` is assumed to have a rotational symmetry, we have"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:139
@@ -219,7 +219,7 @@ msgid "\\begin{array}{rcl}\n"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:151
-msgid "Note that two terms can deteriorate the coercivity of the problem and thus its well posedness and the stability of time integration schemes: the second one (convection term) and the fifth one. This may oblige to use additional stabilization techniques for large values of the angular velocity :math:`\\dot{\\theta}`."
+msgid "Note that two terms can deteriorate the coercivity of the problem, and thus its well-posedness and the stability of time integration schemes: the second one (convection term) and the fifth one. This may require additional stabilization techniques for large values of the angular velocity :math:`\\dot{\\theta}`."
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:155
@@ -239,11 +239,11 @@ msgid "ALE terms for a uniformly translated part of an object"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:170
-msgid "This section presents a set of bricks facilitating the use of an ALE formulation for an object being potentially infinite in one direction and whose part of interest (on which the computation is considered) is translated uniformly in that direction (typically a bar)."
+msgid "This section presents a set of bricks facilitating the use of an ALE formulation for an object which is potentially infinite in one direction and whose part of interest (on which the computation is considered) is translated uniformly in that direction (typically a bar)."
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:175
-msgid "Let us consider an object whose reference configuration :math:`\\Omega^0 \\in \\rm I\\hspace{-0.15em}R^{d}` is infinite in the direction :math:`E_1`, i.e. :math:`\\Omega^0 = \\rm I\\hspace{-0.15em}R \\times \\omega^0` where :math:`\\omega^0 \\in \\rm I\\hspace{-0.15em}R^{d-1}`. At a time :math:`t`, only a \"windows\" of this object is considered"
+msgid "Let us consider an object whose reference configuration :math:`\\Omega^0 \\in \\rm I\\hspace{-0.15em}R^{d}` is infinite in the direction :math:`E_1`, i.e. :math:`\\Omega^0 = \\rm I\\hspace{-0.15em}R \\times \\omega^0` where :math:`\\omega^0 \\in \\rm I\\hspace{-0.15em}R^{d-1}`. At a time :math:`t`, only a \"window\" of this object is considered"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:177
@@ -257,7 +257,7 @@ msgid "where :math:`z(t)` represents the translation."
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:182
-msgid "If :math:`\\varphi(t, X)` is the deformation of the body which maps the reference configuration :math:`\\Omega^0` to the deformed configuration :math:`\\Omega_t` at time :math:`t`, the ALE description consists in considering the intermediary reference configuration"
+msgid "If :math:`\\varphi(t, X)` is the deformation of the body which maps the reference configuration :math:`\\Omega^0` to the deformed configuration :math:`\\Omega_t` at time :math:`t`, the ALE description consists in considering the intermediate reference configuration"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:184
@@ -277,7 +277,7 @@ msgid "\\bar{\\varphi}(t,\\bar{X}) = \\varphi(t,X), ~~~\\mbox{ with } \\bar{X} =
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:192
-msgid "where :math:`Z(t) = z(t)E_1`. The interest of :math:`\\bar{\\Omega}^{0}` is of course to be time independent. Of course, some special boundary conditions have to be defined on :math:`\\{\\alpha\\} \\times \\omega^0` and :math:`\\{\\beta\\} \\times \\omega^0` (absorbing or periodic boundary conditions) in order to approximate the fact that the body is infinite."
+msgid "where :math:`Z(t) = z(t)E_1`. The interest of :math:`\\bar{\\Omega}^{0}` is of course to be time independent. Some special boundary conditions have to be defined on :math:`\\{\\alpha\\} \\times \\omega^0` and :math:`\\{\\beta\\} \\times \\omega^0` (absorbing or periodic boundary conditions) in order to approximate the fact that the body is infinite."
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:203
@@ -291,7 +291,7 @@ msgid "\\bar{u}(t,\\bar{X}) = \\bar{\\varphi}(t, \\bar{X}) - X = u(t, X),\n"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:208
-msgid "the displacement on the intermediary configuration, then it is easy to check that"
+msgid "the displacement on the intermediate configuration, then it is easy to check that"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:210
@@ -301,7 +301,7 @@ msgid "\\dfrac{\\partial \\varphi}{\\partial t} = \\dfrac{\\partial \\bar{u}}{\\
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:221
-msgid "Assuming :math:`\\rho^0` the density in the reference being invariant with the considered translation, the term corresponding to acceleration in the weak formulation reads (with :math:`v(X) = \\bar{v}(\\bar{X})` a test function and after integration by part):"
+msgid "Assuming that :math:`\\rho^0`, the density in the reference configuration, is invariant under the considered translation, the term corresponding to the acceleration in the weak formulation reads (with :math:`v(X) = \\bar{v}(\\bar{X})` a test function and after integration by parts):"
 msgstr ""
 
 #: ../source/userdoc/model_ALE_rotating.rst:223

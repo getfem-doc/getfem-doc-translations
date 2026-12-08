@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 07:00+0000\n"
+"POT-Creation-Date: 2026-12-08 10:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,7 +21,7 @@ msgid "Numerical continuation and bifurcation"
 msgstr ""
 
 #: ../source/userdoc/model_continuation.rst:16
-msgid "Let an algebraic problem coming from discretisation of an FEM-model can be written in the form"
+msgid "Let an algebraic problem coming from the discretisation of an FEM model be written in the form"
 msgstr ""
 
 #: ../source/userdoc/model_continuation.rst:19
@@ -149,7 +149,7 @@ msgid "Having this approximation at our disposal, we restart the predictor-corre
 msgstr ""
 
 #: ../source/userdoc/model_continuation.rst:172
-msgid "In |gf|, the continuation is implemented for two ways of parameterization of the model:"
+msgid "In |gf|, the continuation is implemented for two ways of parametrising the model:"
 msgstr ""
 
 #: ../source/userdoc/model_continuation.rst:175
@@ -365,7 +365,7 @@ msgid "The numerical continuation is defined in ``getfem/getfem_continuation.h``
 msgstr ""
 
 #: ../source/userdoc/model_continuation.rst:402
-msgid "where ``parameter_name`` is the name of the model datum representing :math:`\\lambda`, ``sfac`` represents the scale factor :math:`\\kappa`, and ``ls`` is the name of the solver to be used for the linear systems incorporated in the process (e.g., ``getfem::default_linear_solver<getfem::model_real_sparse_matrix, getfem::model_real_plain_vector>(model)``). The real numbers ``h_init``, ``h_max``, ``h_min``, ``h_inc``, ``h_dec`` denote :math:`h_{\\mathrm{init}}`, :math:`h_{\\mathrm{max}}`, :math:`h_{\\mathrm{min}}`, :math:`h_{\\mathrm{inc}}`, and :math:`h_{\\mathrm{dec}}`, the integer ``maxit`` is the maximum number of iterations allowed in the correction and ``thrit``, ``maxres``, ``maxdiff``, ``mincos``, and ``maxres_solve`` denote :math:`l_{\\mathrm{thr}}`, :math:`\\varepsilon`, :math:`\\varepsilon'`, :math:`c_{\\mathrm{min}}`, and the target residual value for the linear systems to be solved, respectively. The non-negative integer ``noisy`` determines how detailed information has to be displayed in the course of the continuation process (the larger value the more details), the integer ``singularities`` determines whether the tools for detection and treatment of singular points have to be used (0 for ignoring them completely, 1 for detecting limit points, and 2 for detecting and treating bifurcation points, as well), and the boolean value of ``non-smooth`` determines whether only tools for smooth continuation and bifurcation have to be used or even tools for non-smooth ones do. The real numbers ``delta_max``, ``delta_min`` and ``thrvar`` represent :math:`\\delta_{\\mathrm{max}}`, :math:`\\delta_{\\mathrm{min}}` and :math:`\\tau_{\\mathrm{fac}}`, and the integers ``ndir`` and ``nspan`` stand for :math:`n_{\\mathrm{dir}}` and :math:`n_{\\mathrm{span}}`, respectively."
+msgid "where ``parameter_name`` is the name of the model datum representing :math:`\\lambda`, ``sfac`` represents the scale factor :math:`\\kappa`, and ``ls`` is the name of the solver to be used for the linear systems incorporated in the process (e.g., ``getfem::default_linear_solver<getfem::model_real_sparse_matrix, getfem::model_real_plain_vector>(model)``). The real numbers ``h_init``, ``h_max``, ``h_min``, ``h_inc``, ``h_dec`` denote :math:`h_{\\mathrm{init}}`, :math:`h_{\\mathrm{max}}`, :math:`h_{\\mathrm{min}}`, :math:`h_{\\mathrm{inc}}`, and :math:`h_{\\mathrm{dec}}`, the integer ``maxit`` is the maximum number of iterations allowed in the correction and ``thrit``, ``maxres``, ``maxdiff``, ``mincos``, and ``maxres_solve`` denote :math:`l_{\\mathrm{thr}}`, :math:`\\varepsilon`, :math:`\\varepsilon'`, :math:`c_{\\mathrm{min}}`, and the target residual value for the linear systems to be solved, respectively. The non-negative integer ``noisy`` determines how detailed information has to be displayed in the course of the continuation process (the larger the value, the more details), the integer ``singularities`` determines whether the tools for detection and treatment of singular points have to be used (0 for ignoring them completely, 1 for detecting limit points, and 2 for detecting and treating bifurcation points, as well), and the boolean value of ``non-smooth`` determines whether only tools for smooth continuation and bifurcation have to be used, or tools for non-smooth ones as well. The real numbers ``delta_max``, ``delta_min`` and ``thrvar`` represent :math:`\\delta_{\\mathrm{max}}`, :math:`\\delta_{\\mathrm{min}}` and :math:`\\tau_{\\mathrm{fac}}`, and the integers ``ndir`` and ``nspan`` stand for :math:`n_{\\mathrm{dir}}` and :math:`n_{\\mathrm{span}}`, respectively."
 msgstr ""
 
 #: ../source/userdoc/model_continuation.rst:426
@@ -393,5 +393,5 @@ msgid "After each call, a new point on a solution curve and the corresponding ta
 msgstr ""
 
 #: ../source/userdoc/model_continuation.rst:462
-msgid "Complete examples of use on a smooth problem are shown in the test programs ``tests/test_continuation.cc``, ``interface/tests/matlab/demo_continuation.m`` and ``interface/src/scilab/demos/demo_continuation.sce``, whereas ``interface/src/scilab/demos/demo_continuation_vee.sce`` and ``interface/src/scilab/demos/demo_continuation_block.sce`` employ also non-smooth tools."
+msgid "Complete examples of use on a smooth problem are shown in the test programs ``tests/test_continuation.cc``, ``interface/tests/matlab-octave/demo_continuation.m`` and ``interface/src/scilab/demos/demo_continuation.sce``, whereas ``interface/src/scilab/demos/demo_continuation_vee.sce`` and ``interface/src/scilab/demos/demo_continuation_block.sce`` also employ non-smooth tools."
 msgstr ""

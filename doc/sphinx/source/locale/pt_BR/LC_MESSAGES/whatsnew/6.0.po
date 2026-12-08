@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 15:20+0000\n"
+"POT-Creation-Date: 2026-12-08 10:20+0000\n"
 "PO-Revision-Date: 2026-12-01 15:21+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -141,4 +141,226 @@ msgstr ""
 msgid ""
 "Interface: the model commands ``'first iter'`` and ``'next iter'`` and the "
 "``ind_iter`` argument of ``'brick term rhs'`` have been removed."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:94
+msgid ""
+"BLAS and Lapack are now optional in the cmake build (option ``ENABLE_BLAS``,"
+" ``ON`` by default). Without them, native C++ replacements are used in gmm "
+"and |gf|. A native singular value decomposition (``gmm::svd``, one-sided "
+"Jacobi method) has been added, so that the BDM elements of degree greater "
+"than 2 are no longer restricted to builds with Lapack."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:101
+msgid ""
+"The most time consuming elementary operations of the generic assembly have "
+"been rewritten so that the compiler can vectorize them, which is faster than"
+" BLAS calls for the small sizes involved (up to 1.6 to 2 times faster for "
+"the tangent matrices of nonlinear problems with P2/P3 elements). BLAS is "
+"only used, when available, for the large products. The default optimization "
+"level of the cmake build is now ``-O3`` (as for the autotools build)."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:108
+msgid ""
+"The GWFL operators ``Expm`` and ``Logm`` and their derivatives are computed "
+"with a spectral decomposition for the symmetric matrices of size at most 3 "
+"(Daleckii-Krein formula for the derivatives), which is several times faster "
+"(about 10 times for the tangent matrix of a logarithmic strain hyperelastic "
+"law) and more accurate."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:114
+msgid ""
+"In the other cases (nonsymmetric matrices or size larger than 3), ``Expm`` "
+"and its derivative are computed with a Pade approximation (ported from Eigen"
+" by Konstantinos Poulios) instead of a Taylor series: the derivative is 4 to"
+" 25 times faster."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:119
+msgid ""
+"One-point integration methods ``IM_SIMPLEX4D(1)``, ``IM_SIMPLEX5D(1)`` and "
+"``IM_SIMPLEX6D(1)`` for the simplices of dimension 4 to 6, and direct "
+"evaluation of the polynomials up to dimension 6 (by Konstantinos Poulios), "
+"about 30 to 60 times faster than the generic Horner scheme in dimension 4 to"
+" 6."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:125
+msgid ""
+"GWFL: the contractions of tensor products involving test functions are "
+"simplified at compile time (rules taken from GetFEM-rs): for instance "
+"``((Grad_Test2_u@Grad_Test_u):Id(meshdim)):Id(meshdim)`` is computed as "
+"``Div_Test2_u@Div_Test_u``, about 10 times faster in 3D."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:130
+msgid ""
+"GWFL: fix of the tensor product ``A@B`` when ``A`` contains the second test "
+"function and ``B`` the first one (or ``A`` the first test function and ``B``"
+" a scalar quantity containing the second one): the two test functions were "
+"interchanged, giving wrong results for instance for "
+"``(Grad_Test2_u@Grad_Test_u)(1,1,2,2)`` or ``(Test2_p@Grad_Test_u):Grad_u``."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:137
+msgid ""
+"GWFL: the matrix assembly is fused over the integration points of an element"
+" when the assembled expression is a sum of products of a tensor with the "
+"test functions of one variable by a tensor with the test functions of the "
+"other one, times scalars (method taken from GetFEM-rs). The products are "
+"added directly to the element matrix, or, for the large ones, their operands"
+" are stored for all the points and multiplied by a single matrix product per"
+" element. The tangent matrices of nonlinear elasticity problems with P2/Q2 "
+"elements are assembled 1.1 to 1.5 times faster. The products of tensors "
+"having a structure mask (as ``Sym(Grad_Test_u):Sym(Grad_Test2_u)``) are also"
+" fused, as dense products, which removes a slowdown compared to |gf| 5.6 for"
+" P2 and higher degree elements (up to 1.5 times slower in 3D). The terms of "
+"vector fields assembled by their scalar block (as ``Test_u.Test2_u`` or "
+"``Grad_Test_u:Grad_Test2_u``) are also fused, only the scalar block being "
+"computed (up to 2.6 times faster for P4 elements in 3D)."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:153
+msgid ""
+"The sparsity structure of the (real) tangent matrix of a model is now kept "
+"from an assembly to the next one (the values are set to zero instead of "
+"removing the entries, also for the rows of the dof constraints), until the "
+"sizes or the bricks of the model change (or a call to "
+"``model::reset_tangent_matrix_structure``). The generic assembly records the"
+" position of each added entry in its column and the next assemblies (Newton "
+"iterations) add the entries at these positions without searching them "
+"(``ga_matrix_assembly_cache``), which makes them up to 1.25 times faster. "
+"The tangent matrix may then contain some explicit zeros."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:164
+msgid ""
+"Lower cost of the loop on the elements and integration points of the generic"
+" assembly: the real point of an integration point is computed in place (no "
+"allocation per point), the reference and real points of a "
+"``geotrans_interpolation_context`` are invalidated without freeing their "
+"storage, the shared pointers of the context are copied only when they "
+"change, and the unit normal of an element (outside the faces) is computed "
+"only when it is used. Simple integrals are assembled up to 1.7 times faster."
+" Faster computation of the gradients of the vector fields and of the real "
+"gradients of the base functions."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:174
+msgid ""
+"Faster addition of the element matrices to a sparse matrix of the generic "
+"assembly (``col_matrix<rsvector>``): the entries above the threshold are "
+"selected without branching and the position of each one in its column is "
+"searched linearly from the previous one (instead of a binary search), which "
+"reduces the branch mispredictions. The assembly of a new matrix is up to 1.3"
+" times faster (3D linear elasticity with P2 elements)."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:182
+msgid ""
+"Faster computation of the value and gradient of a variable at the "
+"integration points (sums kept in registers, for fields of 1 to 3 components "
+"of a scalar fem) and of the jacobian matrix of non-linear geometric "
+"transformations in dimension 1 to 3."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:187
+msgid ""
+"Vector assembly fused over the integration points of an element when the "
+"assembled expression is a sum of products of the value or the gradient of "
+"the test functions of a variable (of a scalar or uniformly vectorized fem) "
+"by tensors without test function: the vectorized copy of the base functions,"
+" the contraction and the assembly at each point are replaced by a single "
+"accumulation. Up to 1.7 times faster for the residual of a nonlinear "
+"problem."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:195
+msgid ""
+"Lower cost of the assemblies on faces (computation of the unit normal "
+"vector) and of the base function values copied at each integration point. "
+"The divergence of the test functions is also accepted by the fused vector "
+"assembly."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:200
+msgid ""
+"Faster access to slices of tensors in GWFL (``Grad_u(1,:)``, ...): strided "
+"copy instead of a multi-index loop (1.6 times faster assembly for "
+"expressions using them)."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:204
+msgid ""
+"Faster iteration on the regions of convex faces: a contiguous copy of the "
+"region (kept until the region is changed) is iterated instead of its map, in"
+" serial code (up to 1.4 times faster assembly on a boundary in 2D)."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:209
+msgid ""
+"Direct copy of the precomputed values of the base functions of a standard "
+"fem at each integration point."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:212
+msgid ""
+"Faster derivatives of Expm and Logm for small symmetric matrices (factorized"
+" Daleckii-Krein formula, about ten times fewer operations) and reuse of the "
+"eigen decomposition between the value and the derivative of the same matrix "
+"(assembly of tangent matrices with an Ogden law 5 to 10 % faster)."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:218
+msgid ""
+"Expm and Logm keep separately their last eigen decomposition (tangent "
+"matrices with an Ogden law 8 to 15 % faster)."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:221
+msgid ""
+"Faster product of a matrix by a tensor depending on a test function (for "
+"instance F*Grad_Test_u), in one pass on the result (assembly of linearized "
+"elasticity in 3D and of tangent matrices of hyperelastic laws 5 to 10 % "
+"faster)."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:226
+msgid ""
+"Fused matrix assembly of sums with several times the same product of test "
+"functions (with different scalar factors, computed once) and of sums mixing "
+"products assembled by their scalar block with full ones (for instance mass, "
+"stiffness and Div_Test_u*Div_Test2_u terms, 30 to 40 % faster)."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:232
+msgid ""
+"Sym(A):Sym(B) and Skew(A):Skew(B) simplified into Sym(A):B and Skew(A):B in "
+"the semantic analysis (linearized elasticity written with Sym about 30 % "
+"faster)."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:236
+msgid ""
+"Fused matrix assembly of products of vectorized gradients of test functions "
+"multiplied by matrices, such as "
+"(transpose(F)*Grad_Test_u):(transpose(F)*Grad_Test2_u) or "
+"Grad_Test_u:(Grad_Test2_u*S) in 3D, computed on the scalar block and a "
+"coupling matrix (about 20 % faster for P2 elements)."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:241
+msgid ""
+"Matrix assembly by the scalar block (format 10) also used when all the fused"
+" terms are block diagonal, as Grad_Test_u:(Grad_Test2_u*S) (about 45 % "
+"faster in 3D)."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:245
+msgid ""
+"K, J and B of affine elements in dimension 2 and 3 computed at once "
+"(assembly of the P1 Laplacian about 10 % faster)."
 msgstr ""

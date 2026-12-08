@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 06:18+0000\n"
+"POT-Creation-Date: 2026-12-08 10:20+0000\n"
 "PO-Revision-Date: 2018-07-16 07:06+0000\n"
 "Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/87607/ja/)\n"
@@ -28,11 +28,9 @@ msgstr "ソース項ブリック要素（およびNeumann条件）"
 #: ../source/userdoc/model_source_term.rst:15
 msgid ""
 "This brick adds a source term, i.e. a term which occurs only in the right "
-"hand side of the linear (tangent) system build by the model. If :math:`f` "
+"hand side of the linear (tangent) system built by the model. If :math:`f` "
 "denotes the value of the source term, the weak form of such a term is"
 msgstr ""
-"このブリック要素は，ソース項，すなわちモデル線形（接線）システム構築の右辺にのみ生じる項を追加します．もし :math:`f` "
-"はソース項の値を表すなら，そのような項の弱形式は次のようになります．"
 
 #: ../source/userdoc/model_source_term.rst:19
 msgid "\\int_{\\Omega} f v\\ dx"
@@ -56,22 +54,16 @@ msgstr "モデルにソース項を追加する関数は次のとおりです．
 
 #: ../source/userdoc/model_source_term.rst:35
 msgid ""
-"where ``md``is the model object, ``mim`` is the integration method, "
+"where ``md`` is the model object, ``mim`` is the integration method, "
 "``varname`` is the variable of the model for which the source term is added,"
-" ``dataexpr`` has to be  a regular expression of GWFL, the generic weak form"
-" language (except for the complex version where it has to be a declared data"
-" of the model). It has to be scalar or vector valued depending on the fact "
-"that the variable is scalar or vector valued itself. ``region`` is a mesh "
-"region on which the term is added. If the region corresponds to a boundary, "
-"the source term will represent a Neumann condition. ``directdataname`` is an"
-" optional additional data which will directly be added to the right hand "
-"side without assembly."
+" ``dataexpr`` has to be a regular expression of GWFL, the generic weak form "
+"language (except for the complex version where it has to be a declared data "
+"of the model). It has to be scalar or vector valued depending on whether the"
+" variable is scalar or vector valued. ``region`` is a mesh region on which "
+"the term is added. If the region corresponds to a boundary, the source term "
+"represents a Neumann condition. ``directdataname`` is an optional additional"
+" data which is directly added to the right hand side without assembly."
 msgstr ""
-"ここで ``md`` はmodelオブジェクト， ``mim`` は積分法， ``varname`` はソース項が追加されたモデルの変数， "
-"``dataexpr`` "
-"はGWFL正規表現の汎用弱形式言語の表現でなければなりません（モデルの宣言されたデータでなければならない複素数バージョンを除く）．変数がスカラー値またはベクトル値である場合，スカラー値またはベクトル値でなければなりません．"
-" ``region`` は項が付加されたメッシュ領域です．領域が境界に対応する場合，ソース項はNeumann条件を表します． "
-"``directdataname`` はオプションの追加データで，構築なくても右辺に直接追加されます．"
 
 #: ../source/userdoc/model_source_term.rst:43
 msgid "The brick has a working complex version."
@@ -79,9 +71,9 @@ msgstr "ブリック要素は作業する複素数バージョンを持ってい
 
 #: ../source/userdoc/model_source_term.rst:45
 msgid ""
-"A slightly different brick, especially dedicated to deal with a Neumann "
-"condition, is added by the following function::"
-msgstr "わずかに異なるブリック要素は，特にNeumann条件を扱うために用意されており，次の関数によって追加されています．"
+"A slightly different brick, dedicated to Neumann conditions, is added by the"
+" following function::"
+msgstr ""
 
 #: ../source/userdoc/model_source_term.rst:51
 msgid ""

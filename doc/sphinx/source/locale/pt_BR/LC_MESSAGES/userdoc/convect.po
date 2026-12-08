@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 06:18+0000\n"
+"POT-Creation-Date: 2026-12-08 10:20+0000\n"
 "PO-Revision-Date: 2018-07-16 07:04+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -34,14 +34,14 @@ msgid ""
 " field, ``V`` is the dof vector for the velocity field, ``dt`` is the pseudo"
 " time of convection and ``nt`` the number of iterations for the computation "
 "of characteristics. ``option`` is an option for the boundary condition where"
-" there is a re-entrant convection. The possibilities are "
+" the convection is re-entrant. The possibilities are "
 "getfem::CONVECT_EXTRAPOLATION (extrapolation of the field on the nearest "
 "element) or getfem::CONVECT_UNCHANGED (no change of the value on the "
 "boundary)."
 msgstr ""
 
 #: ../source/userdoc/convect.rst:22
-msgid "The method integrate the partial differential equation"
+msgid "The method integrates the partial differential equation"
 msgstr ""
 
 #: ../source/userdoc/convect.rst:24
@@ -54,37 +54,37 @@ msgstr ""
 
 #: ../source/userdoc/convect.rst:30
 msgid ""
-"The method used is of Galerkin-Characteristic kind. It is a very simple "
-"version which is unconditionally stable but rather dissipative. See "
-"[ZT1989]_ and also the Freefem++ documentation on convect command."
+"The method used is of Galerkin-characteristics kind. It is a very simple "
+"version, which is unconditionally stable but rather dissipative. See "
+"[ZT1989]_ and also the FreeFem++ documentation of the convect command."
 msgstr ""
 
 #: ../source/userdoc/convect.rst:34
 msgid ""
-"The defined method works only if ``mf`` is a pure Lagrange finite element "
-"method for the moment. The principle is to convect backward the finite "
-"element nodes by solving the ordinary differential equation:"
+"For the moment, the method only works if ``mf`` is a pure Lagrange finite "
+"element method. The principle is to convect the finite element nodes "
+"backward by solving the ordinary differential equation:"
 msgstr ""
 
-#: ../source/userdoc/convect.rst:37
+#: ../source/userdoc/convect.rst:36
 msgid "\\frac{d X}{d t} = -V(X),"
 msgstr ""
 
-#: ../source/userdoc/convect.rst:41
+#: ../source/userdoc/convect.rst:40
 msgid ""
 "with an initial condition corresponding to each node. This convection is "
-"made with ``nt`` steps. Then the solution is interpolated on the convected "
+"made in ``nt`` steps. Then the solution is interpolated on the convected "
 "nodes."
 msgstr ""
 
-#: ../source/userdoc/convect.rst:44
+#: ../source/userdoc/convect.rst:43
 msgid ""
-"In order to make the extrapolation not too expensive, the product "
-":math:`dt\\times V` should not be too large."
+"To keep the extrapolation inexpensive, the product :math:`dt\\times V` "
+"should not be too large."
 msgstr ""
 
-#: ../source/userdoc/convect.rst:47
+#: ../source/userdoc/convect.rst:46
 msgid ""
-"Note that this method can be used to solve convection dominant problems "
-"coupling it with a splitting scheme."
+"Note that this method can be used to solve convection dominated problems, by"
+" coupling it with a splitting scheme."
 msgstr ""

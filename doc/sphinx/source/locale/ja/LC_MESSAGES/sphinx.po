@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 18:48+0000\n"
+"POT-Creation-Date: 2026-12-08 10:20+0000\n"
 "PO-Revision-Date: 2018-07-16 06:57+0000\n"
 "Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/87607/ja/)\n"
@@ -24,14 +24,12 @@ msgstr ""
 
 #: ../source/.templates/download.html:9
 msgid ""
-"We don't package the %(project)s for development releases for download.\n"
-"  Downloads will be available for the final release or svn."
+"We do not package %(project)s development releases for download.\n"
+"  Downloads will be available for the final release or from git."
 msgstr ""
-"%(project)sAAAAAAは，開発リリース用にはパッケージ化していません．\n"
-"  ダウンロードは，最終リリースまたはsvnで使用できます．"
 
 #: ../source/.templates/download.html:13
-#: ../source/.templates/download.html:179
+#: ../source/.templates/download.html:122
 msgid "Last updated on: %(last_updated)s."
 msgstr "最終更新: %(last_updated)s."
 
@@ -39,10 +37,8 @@ msgstr "最終更新: %(last_updated)s."
 msgid ""
 "%(project)s is freely distributed under the terms of the\n"
 "<a href=\"http://www.gnu.org/copyleft/lgpl.html\">GNU Lesser General\n"
-"Public License, either version 3 of the license or any later version along with the GCC Runtime Library Exception</a>."
+"Public License, either version 3 of the license or any later version, with the GCC Runtime Library Exception</a>."
 msgstr ""
-"%(project)s は、<a href=\"http://www.gnu.org/copyleft/lgpl.html\">GNU "
-"劣等一般公衆利用許諾契約書（バージョン 3 またはそれ以降、GCC ランタイムライブラリ例外適用）</a> の条件に基づいて自由に配布されています。"
 
 #: ../source/.templates/download.html:20
 msgid "Format"
@@ -71,10 +67,9 @@ msgstr ""
 #: ../source/.templates/download.html:33
 msgid ""
 "Building a portable C++ library is not an easy task. We try to build it with"
-" many combinations of OS and compilers. The last stable version has been "
-"tested on the following configurations:"
+" many combinations of operating systems and compilers. The last stable "
+"version has been tested on the following configurations:"
 msgstr ""
-"移植可能なC++ライブラリの構築は簡単な作業ではありません．私たちはOSとコンパイラの多くの組み合わせでそれを構築しようとしています．最新の安定版は，次の構成でテスト済みです．"
 
 #: ../source/.templates/download.html:36
 msgid "Linux with g++ (versions 7.1 to 9.4.0) "
@@ -84,375 +79,194 @@ msgstr "Linuxでのg++(バージョン7.1から9.4.0)"
 msgid "MacOS X (with the Python, Octave and Matlab interfaces)"
 msgstr "MacOS X (Python，Octave，およびMatlabインタフェースを使用)"
 
-#: ../source/.templates/download.html:38
-msgid ""
-"Windows with <a href=\"http://www.mingw.org\">MinGW</a> and\n"
-"  <a href=\"http://www.mingw.org/wiki/msys\">MSys</a>\n"
-"  (%(project)s only -- see specific notes for the Matlab interface)"
+#: ../source/.templates/download.html:40
+msgid "Install %(project)s %(release)s on different platforms "
 msgstr ""
-"<a href=\"http://www.mingw.org\">MinGW</a>と\n"
-"  <a href=\"http://www.mingw.org/wiki/msys\">MSys</a>\n"
-" (%(project)sのみ--Matlabインターフェイス固有の注意事項を参照してください．)を備えたWindows"
 
-#: ../source/.templates/download.html:43
-msgid "Install %(project)s %(release)s on different plateforms "
-msgstr "異なるプラットフォームへの%(project)s %(release)sのインストール"
-
-#: ../source/.templates/download.html:45
+#: ../source/.templates/download.html:42
 msgid "Installation from sources"
 msgstr "ソースからのインストール"
 
-#: ../source/.templates/download.html:47
+#: ../source/.templates/download.html:44
 msgid ""
 "\n"
-"Since standard GNU tools are used, the installation of the %(project)s library is somewhat standard. From a general viewpoint, the installation from sources will require the following ingredients for any platform:\n"
+"Since standard GNU tools are used, the installation of the %(project)s library is fairly standard. In general, the installation from sources requires the following ingredients on any platform:\n"
 msgstr ""
-"\n"
-"標準のGNUツールが使われているので，%(project)sライブラリのインストールはいくぶん標準的です．一般的な観点から見ると，ソースからのインストールには，プラットフォームごとに次のコンポーネントが必要です．\n"
 
-#: ../source/.templates/download.html:52
+#: ../source/.templates/download.html:49
 msgid ""
-" A decently recent C/C++ compiler accepting C++ 14 standard\n"
+" A reasonably recent C/C++ compiler supporting the C++14 standard\n"
 "       (gcc/g++ >= 7.1 for instance).  "
 msgstr ""
-"C++14標準を採用したかなり最近のC/C++コンパイラ\n"
-"       (例 gcc/g++>=7.1)．"
+
+#: ../source/.templates/download.html:51
+msgid ""
+" If you want to build the binaries from git to get the latest changes,\n"
+"    improvements, bug fixes, new bugs, etc., you need a git client,\n"
+"    automake and libtool (otherwise, use the latest stable package). "
+msgstr ""
 
 #: ../source/.templates/download.html:54
 msgid ""
-" If you want to build binaries from git to get the latest changes,\n"
-"    improvements, bugfixes, new bugs, etc. It requires a git client,\n"
-"    automake, and libtool (otherwise, use the lastest stable package). "
-msgstr ""
-"最新の変更，改良，バグフィックス，新しいバグなどを取得するためにgitからバイナリをビルドしたい場合，\n"
-" gitクライアント，automake，libtool \n"
-" (それ以外の場合は，最新の安定パッケージを使用してください．)が必要です．"
-
-#: ../source/.templates/download.html:57
-msgid ""
-" By default, the Python Getfem interface is built. It requires the python\n"
-"    development files (Python.h etc.) to be available (package\n"
-"    ``python-all-dev`` in debian distribution), and also the Numpy and Scipy\n"
-"    packages to be installed (package ``python-numpy`` and ``python-scipy``\n"
-"    in debian distribution). In case of troubles with a non-gnu compiler,\n"
-"    gcc/g++ (>= 7.1) should be a safe solution (package ``build-essential``\n"
-"    in debian distribution). If you do not want to build the python interface,\n"
+" By default, the Python interface of GetFEM is built. It requires the Python\n"
+"    development files (Python.h, etc.) (package\n"
+"    ``python3-dev`` on Debian), and the NumPy and SciPy\n"
+"    packages (packages ``python3-numpy`` and ``python3-scipy``\n"
+"    on Debian). In case of trouble with a non-GNU compiler,\n"
+"    gcc/g++ (>= 7.1) should be a safe choice (package ``build-essential``\n"
+"    on Debian). If you do not want to build the Python interface,\n"
 "    use the configure option `./configure --disable-python` "
 msgstr ""
-"デフォルトでは，Python Getfemインタフェースが構築されます．Python開発ファイル(Python.hなど．)が利用可能であること(Debianディストリビューションのパッケージ\n"
-"    ``python-all-dev`` )と，NumpyパッケージとScipyパッケージがインストールされていること(Debianディストリビューションの\n"
-"    パッケージ ``python-numpy`` と ``python-scipy`` )が必要です．gnu以外のコンパイラで問題が発生した場合は，\n"
-"    gcc/g++(>=7.1)が安全な解決策です(Debianディストリビューションのパッケージ ``build-essential`` )．Pythonインタフェースを構築したくない場合は，\n"
-"    configureオプション `./configure --disable-python` を使用してください．"
 
-#: ../source/.templates/download.html:65
+#: ../source/.templates/download.html:62
 msgid ""
-" If you want to build the Octave interface, it requires a recent Octave\n"
-"    version installed on your system and the associated mkoctfile command. "
+" The Octave interface requires a recent version of Octave\n"
+"    installed on your system, with the associated mkoctfile command. "
 msgstr ""
-"Octaveインターフェイスを構築する場合は，システムに最新のOctave\n"
-"    バージョンと関連するmkoctfileコマンドがインストールされている必要があります．"
+
+#: ../source/.templates/download.html:64
+msgid ""
+" The Matlab interface requires a recent version of Matlab\n"
+"    installed on your system, with the associated mex compiler\n"
+"    correctly configured. "
+msgstr ""
 
 #: ../source/.templates/download.html:67
 msgid ""
-" If you want to build the Matlab interface, it requires a recent Matlab\n"
-"    version installed on your system and the associated mex compiler\n"
-"    correctly configured. "
+" The Scilab interface requires a recent version of Scilab\n"
+"    installed on your system.  "
 msgstr ""
-" 最新のMatlabバージョンがシステムにインストールされていて，\n"
-"    関連するmexコンパイラが正しく設定されている\n"
-"    必要があります．"
 
-#: ../source/.templates/download.html:70
+#: ../source/.templates/download.html:69
 msgid ""
-" If you want to build the Scilab interface, it requires a recent Scilab\n"
-"    version installed on your system.  "
+" The mesh generation and fictitious domain features\n"
+"    (such as Xfem)\n"
+"    require the Qhull package\n"
+"    (package ``libqhull-dev`` on Debian). "
 msgstr ""
-"Scilabインターフェースをビルドするには，システムに最新のScilab\n"
-"バージョンがインストールされている必要があります．"
 
-#: ../source/.templates/download.html:72
+#: ../source/.templates/download.html:73
 msgid ""
-" If you want mesh generation and fictitious domain facilities\n"
-"    (such as Xfem),\n"
-"    it requires the package qhull installed on your system\n"
-"    (package ``libqhull-dev`` in debian distribution). "
-msgstr ""
-" メッシュ生成や架空のドメイン機能\n"
-"    (Xfemなど)を使用したい場合は，\n"
-"    qhullパッケージをシステムにインストールする必要があります\n"
-"    (Debianディストリビューションのパッケージ ``libqhull-dev`` )．"
-
-#: ../source/.templates/download.html:76
-msgid ""
-" If you want to use MUMPS linear sparse solver instead of SUPERLU, you\n"
-"  need to  install the sequential version of MUMPS on your system\n"
+" To use the MUMPS sparse linear solver instead of SuperLU, you\n"
+"  need to install the sequential version of MUMPS on your system\n"
 "  (or the parallel one if you intend to use the parallel version of %(project)s).  "
 msgstr ""
-"SUPERLUの代わりにMUMPS線形疎ソルバーを使用する場合は，システムにMUMPSの直列版をインストールする必要があります(あるいは，%(project)sの並列版を使用するつもりなら，並列版を使用してください．)．"
 
-#: ../source/.templates/download.html:81
-msgid ""
-"Depending on the plateform, find some specific help here for the "
-"installation on"
-msgstr "プラットフォームに応じて，次の場所にインストールするためのヘルプを参照してください．"
+#: ../source/.templates/download.html:78
+msgid "Specific help for the installation can be found here for"
+msgstr ""
 
-#: ../source/.templates/download.html:81
-msgid "or"
-msgstr "または"
+#: ../source/.templates/download.html:78
+msgid "and"
+msgstr "と次式となります．"
 
-#: ../source/.templates/download.html:81
+#: ../source/.templates/download.html:78
 msgid "."
 msgstr "．"
 
-#: ../source/.templates/download.html:84
+#: ../source/.templates/download.html:81
 msgid "Installation from pre-compiled packages"
 msgstr "コンパイル済みパッケージからのインストール"
 
-#: ../source/.templates/download.html:86
+#: ../source/.templates/download.html:83
 msgid " Python interface "
 msgstr ""
 
-#: ../source/.templates/download.html:91
+#: ../source/.templates/download.html:88
 msgid " On a Debian/Ubuntu system "
 msgstr "Debian/Ubuntuシステムの場合"
 
-#: ../source/.templates/download.html:93
+#: ../source/.templates/download.html:90
 msgid ""
 "\n"
 "GetFEM packages are available in the official repositories of Debian\n"
 "and Ubuntu distributions.\n"
 "\n"
-"Information about the GetFEM versions available in different Debian\n"
-"releases can be found e.g. at\n"
+"Information about the GetFEM versions available in the different Debian\n"
+"releases can be found, e.g., at\n"
 "\n"
 "<a href=\"https://packages.debian.org/source/sid/getfem\"> https://packages.debian.org/source/sid/getfem</a>\n"
 "\n"
-"and with respect to different Ubuntu releases at\n"
+"and for the different Ubuntu releases at\n"
 "\n"
 "<a href=\"https://launchpad.net/ubuntu/+source/getfem\"> https://launchpad.net/ubuntu/+source/getfem</a>\n"
 "\n"
-"GetFEM including its python interface can be installed from a terminal\n"
-"by executing <b>apt update</b> and <b>apt install python-getfem</b>.\n"
+"GetFEM, including its Python interface, can be installed from a terminal\n"
+"by executing <b>apt update</b> and <b>apt install python3-getfem</b>.\n"
 msgstr ""
-"\n"
-"GetFEMパッケージは，DebianおよびUbuntuディストリビューションの公式リポジトリで入手できます．さまざまなDebianリリースで利用できるGetFEMのバージョンに関する\n"
-"\n"
-"情報は，例えば\n"
-"\n"
-"<a href=\"https://packages.debian.org/source/sid/getfem\">https://packages.debian.org/source/sid/getfem</a>\n"
-"\n"
-"で見ることができ，\n"
-"\n"
-"<a href=\"https://launchpad.net/ubuntu/+source/getfem\">https://launchpad.net/ubuntu/+source/getfem</a>\n"
-"\n"
-"でのさまざまなUbuntuリリースに関する情報は，GetFEMのpythonインターフェースを含めて，\n"
-"<b>apt update</b>と<b>apt install python-getfem</b>を実行することで端末からインストールすることができます．\n"
 
-#: ../source/.templates/download.html:110
-msgid " On Windows (last release)"
-msgstr "Windowsの場合(最終リリース)"
+#: ../source/.templates/download.html:107
+msgid " With conda (Linux, MacOS X and Windows)"
+msgstr ""
 
-#: ../source/.templates/download.html:112
+#: ../source/.templates/download.html:109
 msgid ""
-"Installer of the GetFEM 5.4 interface for 64bits Windows and Python 3.7 of Anaconda 3 (furnished by J.-F. Barthelemy):\n"
-"  <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem5.4win-amd64-py3.7.exe\">getfem5.4win-amd64-py3.7.exe</a>."
+"The Python interface of GetFEM, including the MUMPS linear solver and Qhull, is available on\n"
+"<a href=\"https://anaconda.org/conda-forge/getfem\">conda-forge</a> for Linux, MacOS X and Windows:\n"
+"<b>conda install -c conda-forge getfem</b>."
 msgstr ""
-"Anaconda 3の64ビットWindowsおよびPython 3.7用GetFEM 5.4インタフェースのインストーラ(J.-F. Barthelemy提供):\n"
-"<a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem5.4win-amd64-py3.7.exe\">getfem5.4win-amd64-py3.7.exe</a>．"
 
-#: ../source/.templates/download.html:114
-#: ../source/.templates/download.html:124
-#: ../source/.templates/download.html:128
-msgid "Note that you have to install first Anaconda 3."
-msgstr "最初にAnaconda 3をインストールする必要があることに注意してください．"
-
-#: ../source/.templates/download.html:116
-msgid " On Windows (old releases)"
-msgstr "Windowsの場合(旧リリース)"
-
-#: ../source/.templates/download.html:118
-msgid ""
-"Installer of the GetFEM 5.3 interface for 64bits Windows and Python 2.7 of Anaconda 2 (furnished by J.-F. Barthelemy):\n"
-"  <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem5.3win-amd64-py2.7.exe\">getfem5.3win-amd64-py2.7.exe</a>."
-msgstr ""
-"Anaconda 2の64ビットWindowsおよびPython 2.7用GetFEM 5.3インタフェースのインストーラ(J.-F. Barthelemy提供):\n"
-"<a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem5.3win-amd64-py2.7.exe\">getfem5.3win-amd64-py2.7.exe</a>．"
-
-#: ../source/.templates/download.html:120
-msgid "Note that you have to install first Anaconda 2."
-msgstr "最初にAnaconda 2をインストールする必要があることに注意してください．"
-
-#: ../source/.templates/download.html:122
-msgid ""
-"Installer of the GetFEM 5.3 interface for 64bits Windows and Python 3.6 of Anaconda 3 (furnished by J.-F. Barthelemy):\n"
-"  <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem5.3win-amd64-py3.6.exe\">getfem5.3win-amd64-py3.6.exe</a>."
-msgstr ""
-"Anaconda 3 の64ビットWindowsおよびPython 3.6用GetFEM 5.3インタフェースのインストーラ(J.-F. Barthelemy提供):\n"
-"  <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem5.3win-amd64-py3.6.exe\">getfem5.3win-amd64-py3.6.exe</a>．"
-
-#: ../source/.templates/download.html:126
-msgid ""
-"Installer of the GetFEM 5.3 interface for 64bits Windows and Python 3.7 of Anaconda 3 (furnished by J.-F. Barthelemy):\n"
-"  <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem5.3win-amd64-py3.7.exe\">getfem5.3win-amd64-py3.7.exe</a>."
-msgstr ""
-"Anaconda 3の64ビットWindowsおよびPython 3.7用GetFEM 5.3インタフェースのインストーラ(J.-F. Barthelemy提供):\n"
-"<a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem5.3win-amd64-py3.7.exe\">getfem5.3win-amd64-py3.7.exe</a>．"
-
-#: ../source/.templates/download.html:130
-msgid ""
-"Once installed, you can test under for instance command shell the Python "
-"tests programs (see <a "
-"href=\"http://git.savannah.nongnu.org/cgit/getfem.git/tree/interface/tests/python\">interface/tests/python</a>"
-" directory)."
-msgstr ""
-"インストールが完了したら，例えばコマンドシェルを使ってPythonのテストプログラムをテストできます(<a "
-"href=\"http://git.savannah.nongnu.org/cgit/getfem.git/tree/interface/tests/python\">interface/tests/python</a>ディレクトリを参照)．"
-
-#: ../source/.templates/download.html:134
-msgid ""
-"Installer of the GetFEM 5.2 interface for 64bits Windows and Matlab 2016:\n"
-"  <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem5.2-matlab2016-interface-setup.exe\">getfem5.2-matlab2016-interface-setup.exe</a>."
-msgstr ""
-"64ビットWindowsおよびMatlab 2016用のGetFEM 5.2インタフェースのインストーラ:\n"
-" <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem5.2-matlab2016-interface-setup.exe\">getfem5.2-matlab2016-interface-setup.exe</a>．"
-
-#: ../source/.templates/download.html:137
-msgid ""
-"IMPORTANT : Unfortunately, it seems that recent Matlab versions on Windows "
-"do not take properly into account the MATLABPATH environment variable "
-"(Matlab is unable to run correctly with a defined MATLABPATH variable). So, "
-"the installer do not set it and you have to add the install path specified "
-"on the installer yourself using Matlab (Click on \"home\" and \"add path\" "
-"in Matlab)."
-msgstr ""
-"重要:残念ながら，Windows上の最近のMatlabバージョンでは，MATLABPATH環境変数(Matlabは定義されたMATLABPATH変数で正しく実行できません)が正しく考慮されていないようです．そのため，インストーラはインストールパスを設定せず，Matlabを使ってインストーラで指定したインストールパスを追加する必要があります(Matlabの"
-" \"home\" と \"add path\" をクリックします．)．"
-
-#: ../source/.templates/download.html:139
-msgid ""
-"Once installed, you can test under Matlab the tests programs (see <a "
-"href=\"http://git.savannah.nongnu.org/cgit/getfem.git/tree/interface/tests/matlab\">interface/tests/matlab</a>"
-" directory)."
-msgstr ""
-"インストールが完了したら，Matlabでテストプログラムをテストできます(<a "
-"href=\"http://git.savannah.nongnu.org/cgit/getfem.git/tree/interface/tests/matlab\">interface/tests/matlab</a>ディレクトリを参照)．"
-
-#: ../source/.templates/download.html:148
-msgid ""
-"Installer of the GetFEM 4.1 Scilab interface for 32bits Windows and Scilab 5.3 provided by Yann Colette (2011/11/18):\n"
-"      <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/sci_getfem-rev2914-scilab-5.3-setup.exe\">sci_getfem-rev2914-scilab-5.3-setup.exe"
-msgstr ""
-"Yann Coletteから提供されている32ビットWindowsおよびScilab 5.3用GetFEM 4.1 Scilabインターフェイスのインストーラ (2011/11/18) :\n"
-" <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/sci_getfem-rev2914-scilab-5.3-setup.exe\">sci_getfem-rev2914-scilab-5.3-setup.exe"
-
-#: ../source/.templates/download.html:151
-msgid ""
-"Binaries for the python-interface (python 2.4, 2.5 and 2.6) on Windows XP (2010/08/28) kindly provided by Yao Koutsawa:\n"
-"      <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem_python-4.1.win32-py2.5.exe\">getfem_python-4.1.win32-py2.5.exe</a>, <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem_python-4.1.win32-py2.6.exe\">getfem_python-4.1.win32-py2.6.exe</a>, <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem_python-4.1.win32-py2.7.exe\">getfem_python-4.1.win32-py2.7.exe</a>."
-msgstr ""
-"Yao Koutsawa氏のご好意により，Windows XP (2010/08/28) のpython-interface (Python 2.4，2.5，および2.6)のバイナリが提供されました:\n"
-"      <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem_python-4.1.win32-py2.5.exe\">getfem_python-4.1.win32-py2.5.exe</a>, <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem_python-4.1.win32-py2.6.exe\">getfem_python-4.1.win32-py2.6.exe</a>, <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem_python-4.1.win32-py2.7.exe\">getfem_python-4.1.win32-py2.7.exe</a>."
-
-#: ../source/.templates/download.html:155
-msgid ""
-"A binary for the matlab-interface for matlab 2010b on Windows for both 32 and 64 bits(2010/04/12) with some explanations <a href=\"http://lists.nongnu.org/archive/html/getfem-users/2010-12/msg00006.html\">here</a>:\n"
-"      <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem_matlab_toolbox_2010b.zip\">getfem_matlab_toolbox_2010b_32-bit.zip</a>."
-msgstr ""
-"32ビットと64ビットの両方のWindows上のmatlab 2010 b用のmatlab-interfaceバイナリ (2010/04/12) ．いくつかの説明が<a href=\"http://lists.nongnu.org/archive/html/getfem-users/2010-12/msg00006.html\">ここ</a>にあります:\n"
-" <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem_matlab_toolbox_2010b.zip\">getfem_matlab_toolbox_2010b_32-bit.zip</a>．"
-
-#: ../source/.templates/download.html:158
-msgid ""
-"A binary for the matlab-interface for matlab 2009 on Windows XP(2010/04/08):\n"
-"      <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem-matlab-4.0_R2009_win32.tar.gz\">getfem-matlab-4.0_R2009_win32.tar.gz</a>."
-msgstr ""
-"Windows XP上のmatlab 2009用のmatlab-interfaceバイナリ (2010/04/08) :\n"
-"      <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem-matlab-4.0_R2009_win32.tar.gz\">getfem-matlab-4.0_R2009_win32.tar.gz</a>."
-
-#: ../source/.templates/download.html:163
-msgid ""
-"A binary for the matlab-interface for matlab-R14 on Windows XP(2006/04/18):\n"
-"      <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem-matlab-2.0_R14_win32.zip\">getfem-matlab-2.0_R14_win32.zip</a> (and some <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem-matlab-2.0_R14_win32.README.txt\">notes</a>)."
-msgstr ""
-"Windows XP上のmatlab-R 14用のmatlab-interfaceバイナリ (2006/04/18) :\n"
-"      <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem-matlab-2.0_R14_win32.zip\">getfem-matlab-2.0_R14_win32.zip</a> (<a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem-matlab-2.0_R14_win32.README.txt\">注記</a>があります)．"
-
-#: ../source/.templates/download.html:166
-msgid " On MacOS X "
-msgstr "MacOS Xの場合"
-
-#: ../source/.templates/download.html:168
-msgid ""
-"A binary for the matlab-interface for matlab-2009b on MacOS X (2010/03/10):\n"
-"      <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem-4.0.0-matlab-toolbox-MACOSX-i386.tar.gz\">getfem-4.0.0-matlab-toolbox-MACOSX-i386.tar.gz</a>."
-msgstr ""
-"MacOS X (2010/03/10) 上のmatlab-2009 b用のmatlab-interfaceバイナリ:\n"
-"      <a href=\"http://download-mirror.savannah.gnu.org/releases/getfem/misc/getfem-4.0.0-matlab-toolbox-MACOSX-i386.tar.gz\">getfem-4.0.0-matlab-toolbox-MACOSX-i386.tar.gz</a>."
-
-#: ../source/.templates/download.html:172
+#: ../source/.templates/download.html:115
 msgid "Download %(project)s %(release)s Documentation"
 msgstr "%(project)s %(release)s ドキュメントのダウンロード"
 
-#: ../source/.templates/download.html:175
+#: ../source/.templates/download.html:118
 msgid ""
-"We don't package the documentation for development releases for download.\n"
+"We do not package the documentation of development releases for download.\n"
 "  Downloads will be available for the final release."
-msgstr "開発リリースのドキュメントをダウンロード用にパッケージ化することはありません．最終リリースではダウンロードが可能になります．"
+msgstr ""
 
-#: ../source/.templates/download.html:181
+#: ../source/.templates/download.html:124
 msgid ""
-"To download a documentation in pdf or html format, follow one of links in "
-"this table."
-msgstr "pdf形式またはhtml形式のドキュメントをダウンロードするには，次の表のリンクのいずれかに従ってください．"
+"To download the documentation in PDF or HTML format, follow one of the links"
+" in this table."
+msgstr ""
 
-#: ../source/.templates/download.html:184
+#: ../source/.templates/download.html:127
 msgid "Document"
 msgstr "文書"
 
-#: ../source/.templates/download.html:185
+#: ../source/.templates/download.html:128
 msgid "%(project)s user documentation of the library in pdf format"
 msgstr ""
 
-#: ../source/.templates/download.html:188
+#: ../source/.templates/download.html:131
 msgid "GetFEM Lab (graphical interface) documentation in pdf format"
 msgstr ""
 
-#: ../source/.templates/download.html:191
+#: ../source/.templates/download.html:134
 msgid "Gmm++ user documentation in pdf format"
 msgstr "PDF形式のGmm++ユーザドキュメント"
 
-#: ../source/.templates/download.html:194
+#: ../source/.templates/download.html:137
 msgid "Python interface documentation in pdf format"
 msgstr "pdf形式のPythonインタフェースドキュメント"
 
-#: ../source/.templates/download.html:197
+#: ../source/.templates/download.html:140
 msgid "Scilab interface documentation in pdf format"
 msgstr "PDF形式のScilabインタフェースのドキュメント"
 
-#: ../source/.templates/download.html:200
+#: ../source/.templates/download.html:143
 msgid "Matlab interface documentation in pdf format"
 msgstr "PDF形式のMatlabインタフェースのドキュメント"
 
-#: ../source/.templates/download.html:203
-msgid "%(project)s Developper's guide in pdf format"
-msgstr "PDF形式の%(project)s開発者ガイド"
+#: ../source/.templates/download.html:146
+msgid "%(project)s Contributor's guide in pdf format"
+msgstr ""
 
-#: ../source/.templates/download.html:206
+#: ../source/.templates/download.html:149
 msgid "Whole html documentation"
 msgstr "HTMLドキュメント全体"
 
-#: ../source/.templates/download.html:212
+#: ../source/.templates/download.html:155
 msgid "Problems"
 msgstr "問題"
 
-#: ../source/.templates/download.html:214
+#: ../source/.templates/download.html:157
 msgid ""
-"If you have comments or suggestions for the %(project)s documentation, please send\n"
-"email to <a href=\"mailto:getfem-users@nongnu.org\">getfem-users@nongnu.org</a>."
+"If you have comments or suggestions about the %(project)s documentation, please send\n"
+"an email to <a href=\"mailto:getfem-users@nongnu.org\">getfem-users@nongnu.org</a>."
 msgstr ""
-"%(project)sの文書に対するコメントや提案があれば，\n"
-"<a href=\"mailto:getfem-users@nongnu.org\">getfem-users@nongnu.org</a>にメールを送ってください．"
 
 #: ../source/.templates/gf_nav.html:3 ../source/.templates/gf_nav.html:4
 #: ../source/.templates/indexcontent.html:21
@@ -605,84 +419,53 @@ msgstr "密行列の固有値計算．"
 msgid ""
 "\n"
 "      The structure of Gmm++ is largely inspired from <a\n"
-"      href=\"http://www.osl.iu.edu/research/mtl/\" title=\"Matrix Template Library\">MTL</a>. The major\n"
+"      href=\"https://en.wikipedia.org/wiki/Matrix_Template_Library\" title=\"Matrix Template Library\">MTL</a>. The major\n"
 "      differences are : simpler use, built as an interface for existing\n"
 "      matrix types, sub-matrices for any matrix types. The efficiency\n"
-"      is comparable (see <a href=\"http://grh.mur.at/misc/sparselib_benchmark/\">\n"
-"      http://grh.mur.at/misc/sparselib_benchmark/</a> for instance).\n"
+"      is comparable.\n"
 "      "
 msgstr ""
-"\n"
-"      Gmm++の構造は，主に<a\n"
-"      href=\"http://www.osl.iu.edu/research/mtl/\" title=\"Matrix Template Library\">MTL</a>から着想を得ています．主な\n"
-"      違いは，より簡単な使用法，既存の行列型のためのインターフェイスとしての構築，任意の行列型のためのサブマトリクスです．効率は同程度である(例えば<a href=\"http://grh.mur.at/misc/sparselib_benchmark/\">\n"
-"      http://grh.mur.at/misc/sparselib_benchmark/</a>を参照)．\n"
-"      "
 
-#: ../source/.templates/gmm.html:95
+#: ../source/.templates/gmm.html:94
 msgid ""
 "\n"
 "      NOTE : For performance reason, an interface with <a\n"
-"      href=\"http://www.netlib.org/lapack/\">LAPACK</a> or <a\n"
-"      href=\"http://math-atlas.sourceforge.net/\" title=\"Automatically Tuned Linear Algebra Software\">ATLAS</a> is provided\n"
+"      href=\"http://www.netlib.org/lapack/\">LAPACK</a> is provided\n"
 "      for dense matrices. See the <a href=\"http://getfem.org/gmm.html\">documentation</a> (if you make some\n"
 "      benchmarks, do not forget to use optimization compiler options,\n"
 "      at least -O3 and you should disable checks with\n"
 "      -dNDEBUG).\n"
 "      "
 msgstr ""
-"\n"
-"      注:パフォーマンス上の理由から，<a\n"
-"      href=\"http://www.netlib.org/lapack/\">LAPACK</a>または<a\n"
-"      href=\"http://math-atlas.sourceforge.net/\" title=\"Automatically Tuned Linear Algebra Software\">ATLAS</a>のインターフェイスは\n"
-"      密行列用に用意されています．<a href=\"http://getfem.org/gmm.html\">documentation</a> (ベンチマークを作成する場合は，\n"
-"      少なくとも-O3で最適化コンパイラオプションを使用することを忘れずに，\n"
-"      -dNDEBUGによるチェックを無効にしてください．)\n"
-"     を参照．\n"
-"      "
 
-#: ../source/.templates/gmm.html:107
+#: ../source/.templates/gmm.html:105
 msgid ""
 "\n"
-"      A small interface to <a\n"
-"      href=\"http://crd.lbl.gov/~xiaoye/SuperLU/\">SuperLU 3.0</a>\n"
-"      (sparse matrix direct solver) is also proposed for sparse\n"
-"      matrices.\n"
+"      A small interface to\n"
+"      <a href=\"https://portal.nersc.gov/project/sparse/superlu/index.html\">SuperLU</a>\n"
+"      (sparse matrix direct solver) and\n"
+"      <a href=\"https://mumps-solver.org/index.php\">Mumps</a>\n"
+"      is also proposed for sparse matrices.\n"
 "      "
 msgstr ""
-"\n"
-" <a\n"
-"      href=\"http://crd.lbl.gov/~xiaoye/SuperLU/\">SuperLU 3.0</a>\n"
-"(疎行列直接ソルバー)への小さなインタフェイスも，\n"
-"疎行列に対し提案されています．"
 
-#: ../source/.templates/gmm.html:116
+#: ../source/.templates/gmm.html:115
 msgid ""
 "\n"
 "      Gmm++ has been tested with\n"
-"      <a href=\"http://www.cs.berkeley.edu/~yozo\">QD</a>\n"
-"      an\n"
-"      efficient library for double double and quadruple double\n"
+"      <a href=\"https://github.com/aoki-t/libqd\">libqd</a>\n"
+"      an efficient library for double double and quadruple double\n"
 "      precision. See on the documentation how to link QD. This means\n"
 "      that Gmm++ should work with any reasonable arbitrary precision\n"
 "      floating point library.\n"
 "      "
 msgstr ""
-"\n"
-"      Gmm++を<a href=\"http://www.cs.berkeley.edu/~yozo\">QD</a>で\n"
-"      テストしました．\n"
-"      QDを\n"
-"      リンクする方法についてはドキュメントを参照してください．\n"
-"      これはGmm++が合理的な任意精度の浮動小数点ライブラリで\n"
-"      動作することを意味します．​\n"
-"      意味します．\n"
-"      "
 
-#: ../source/.templates/gmm.html:127
+#: ../source/.templates/gmm.html:125
 msgid "Licence"
 msgstr "ライセンス"
 
-#: ../source/.templates/gmm.html:128
+#: ../source/.templates/gmm.html:126
 msgid ""
 "\n"
 "    Gmm++ is freely distributed under the terms of the\n"
@@ -695,11 +478,11 @@ msgstr ""
 "      GNU 劣等一般公衆利用許諾契約書（バージョン 2.1 またはそれ以降）</a> の条件に基づいて自由に配布されています。\n"
 "    "
 
-#: ../source/.templates/gmm.html:134
+#: ../source/.templates/gmm.html:132
 msgid "Contribute to Gmm++"
 msgstr "Gmm++への貢献"
 
-#: ../source/.templates/gmm.html:136
+#: ../source/.templates/gmm.html:134
 msgid ""
 "\n"
 "      Gmm++ offers a framework to develop efficient methods for linear algebra. This library is and will remain open-source. Here are some examples of possible extensions:\n"
@@ -709,39 +492,36 @@ msgstr ""
 "      Gmm++は線形代数の効率的な方法を開発するためのフレームワークを提供します．このライブラリはオープンソースであり，今後もオープンソースである．考えられる拡張の例をいくつか示します．\n"
 "      "
 
-#: ../source/.templates/gmm.html:141
+#: ../source/.templates/gmm.html:139
 msgid ""
 "Specialize some algorithms to optimize them for particular matrix "
 "implementation."
 msgstr "特定の行列実装のためにそれらを最適化するいくつかのアルゴリズムを特化する．"
 
-#: ../source/.templates/gmm.html:142
+#: ../source/.templates/gmm.html:140
 msgid "New solvers and preconditioners."
 msgstr "新しいソルバーと前処理行列．"
 
-#: ../source/.templates/gmm.html:143
+#: ../source/.templates/gmm.html:141
 msgid "Eigenvalues computation for sparse matrices. "
 msgstr "疎行列の固有値計算．"
 
-#: ../source/.templates/gmm.html:144
+#: ../source/.templates/gmm.html:142
 msgid " ..."
 msgstr " ..."
 
-#: ../source/.templates/gmm.html:147
+#: ../source/.templates/gmm.html:145
 msgid "Gmm++ contributors"
 msgstr "Gmm++ 貢献者"
 
-#: ../source/.templates/gmm.html:149
+#: ../source/.templates/gmm.html:147
 msgid ""
 "\n"
-"       Yves Renard, Julien Pommier, Michel Fournie (Additive Schwarz), Benjamin Schleimer (least square CG).\n"
+"       Yves Renard, Konstantinos Poulios, Julien Pommier, Michel Fournie (Additive Schwarz), Benjamin Schleimer (least square CG).\n"
 "       "
 msgstr ""
-"\n"
-"       Yves Renard, Julien Pommier, Michel Fournie (Additive Schwarz), Benjamin Schleimer (最小二乗CG).\n"
-"       "
 
-#: ../source/.templates/gmm.html:154
+#: ../source/.templates/gmm.html:152
 msgid ""
 "\n"
 "       Many thanks to Jeremy G. Siek and Lie-Quan Lee for their nice work developing MTL-ITL on which Gmm++ is greatly inspired.\n"
@@ -751,11 +531,11 @@ msgstr ""
 "       Gmm++が大いに触発されたMTL-ITLを開発したJeremy G.SiekとLee-Quan Leeの素晴らしい仕事に深く感謝します．\n"
 "       "
 
-#: ../source/.templates/gmm.html:159
+#: ../source/.templates/gmm.html:157
 msgid "Random test procedures"
 msgstr "ランダムなテスト手順"
 
-#: ../source/.templates/gmm.html:161
+#: ../source/.templates/gmm.html:159
 msgid ""
 "\n"
 "      A problem with generic programming is to be sure that every\n"
@@ -782,7 +562,7 @@ msgstr ""
 "      行列または部分行列タイプで呼び出され，mult, add ...のような演算で型を混合する可能性をすべてテストすることを意味します．\n"
 "      "
 
-#: ../source/.templates/gmm.html:176
+#: ../source/.templates/gmm.html:174
 msgid ""
 "\n"
 "      You are encouraged to test them, runing a \"make\n"
@@ -822,7 +602,7 @@ msgid "Start with the tutorial"
 msgstr ""
 
 #: ../source/.templates/indexcontent.html:15
-#: ../source/.templates/indexcontent.html:36
+#: ../source/.templates/indexcontent.html:64
 msgid "Download and install"
 msgstr ""
 
@@ -834,167 +614,166 @@ msgstr ""
 msgid "in scientific works that use GetFEM."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:23
-#: ../source/.templates/indexcontent.html:42
+#: ../source/.templates/indexcontent.html:25
+#: ../source/.templates/indexcontent.html:70
 msgid "What is GetFEM?"
 msgstr "GetFEMとは?"
 
-#: ../source/.templates/indexcontent.html:23
+#: ../source/.templates/indexcontent.html:25
 msgid "Principles and strong points of the library"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:24
+#: ../source/.templates/indexcontent.html:28
 #: ../source/.templates/layout.html:20
 msgid "Tutorial"
 msgstr "チュートリアル"
 
-#: ../source/.templates/indexcontent.html:24
-msgid "Begin with GetFEM"
-msgstr "GetFEMをはじめよう"
+#: ../source/.templates/indexcontent.html:28
+msgid "Getting started with GetFEM"
+msgstr ""
 
-#: ../source/.templates/indexcontent.html:25
+#: ../source/.templates/indexcontent.html:31
 msgid "Using the library"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:25
+#: ../source/.templates/indexcontent.html:31
 msgid "User documentation of the library"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:26
+#: ../source/.templates/indexcontent.html:34
 msgid "Python interface"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:26
+#: ../source/.templates/indexcontent.html:34
 msgid "Documentation for Python programmers"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:27
+#: ../source/.templates/indexcontent.html:37
 #: ../source/.templates/layout.html:22
 msgid "GetFEM Lab"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:27
+#: ../source/.templates/indexcontent.html:37
 msgid "Experimental"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:27
+#: ../source/.templates/indexcontent.html:37
 msgid ""
-"User documentation of the graphical interface; its first official version is"
-" intended for GetFEM 6.0"
+"User documentation of the graphical interface, whose first official version "
+"is planned for GetFEM 6.0"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:28
+#: ../source/.templates/indexcontent.html:40
 msgid "Octave/Matlab interface"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:28
+#: ../source/.templates/indexcontent.html:40
 msgid "Documentation for Octave/Matlab programmers"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:29
+#: ../source/.templates/indexcontent.html:43
 msgid "SciLab interface"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:29
+#: ../source/.templates/indexcontent.html:43
 msgid "Documentation for SciLab programmers"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:30
+#: ../source/.templates/indexcontent.html:46
 msgid "Library reference"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:30
+#: ../source/.templates/indexcontent.html:46
 msgid "Keep this under your pillow"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:31
+#: ../source/.templates/indexcontent.html:49
 msgid "Screenshots"
 msgstr "スクリーンショット"
 
-#: ../source/.templates/indexcontent.html:31
+#: ../source/.templates/indexcontent.html:49
 msgid "GetFEM in action"
 msgstr "実行中のGetFEM"
 
-#: ../source/.templates/indexcontent.html:32
+#: ../source/.templates/indexcontent.html:52
 msgid "What's new in GetFEM"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:32
-msgid "And all the \"What's new\" documents since 1.0"
+#: ../source/.templates/indexcontent.html:52
+msgid "And all the \"What's new\" pages since 1.0"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:33
-#: ../source/.templates/indexcontent.html:66
+#: ../source/.templates/indexcontent.html:55
+#: ../source/.templates/indexcontent.html:94
 msgid "Gmm++"
 msgstr "Gmm++"
 
-#: ../source/.templates/indexcontent.html:33
+#: ../source/.templates/indexcontent.html:55
 msgid "The template matrix library"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:34
+#: ../source/.templates/indexcontent.html:58
 msgid "Contributor's guide"
 msgstr "貢献者ガイド"
 
-#: ../source/.templates/indexcontent.html:34
+#: ../source/.templates/indexcontent.html:58
 msgid "Description of the project and how to contribute"
 msgstr "プロジェクトの説明と貢献方法"
 
-#: ../source/.templates/indexcontent.html:35
+#: ../source/.templates/indexcontent.html:61
 msgid "Documenting"
 msgstr "文書化"
 
-#: ../source/.templates/indexcontent.html:35
+#: ../source/.templates/indexcontent.html:61
 msgid "Guide for documentation authors"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:36
+#: ../source/.templates/indexcontent.html:64
 msgid "Download/Install"
 msgstr "ダウンロード/インストール"
 
-#: ../source/.templates/indexcontent.html:43
+#: ../source/.templates/indexcontent.html:71
 msgid ""
 "GetFEM is an open source library based on collaborative development. It aims"
-" to offer the most flexible framework for solving potentially coupled "
-"systems of linear and nonlinear partial differential equations with the "
-"finite element method (see the basic principle in"
+" to offer the most flexible framework for solving possibly coupled systems "
+"of linear and nonlinear partial differential equations with the finite "
+"element method (see the basic principle in"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:43
+#: ../source/.templates/indexcontent.html:71
 msgid ""
-"GetFEM is interfaced with some script languages (Python, Octave, Scilab and "
-"Matlab) so that almost all of the functionalities can be used just writing "
-"scripts. It works in arbitrary dimension and allow to couple 1D, 2D and 3D "
-"problems. The strong points of GetFEM can be summarized as follows:"
+"GetFEM has interfaces with several scripting languages (Python, Octave, "
+"Scilab and Matlab), so that almost all of its features can be used by "
+"writing scripts only. It works in arbitrary dimension and can couple 1D, 2D "
+"and 3D problems. The strong points of GetFEM can be summarized as follows:"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:45
+#: ../source/.templates/indexcontent.html:73
 msgid ""
-"A weak form language (in terms of operators) that allows to translate quite "
-"arbitrary weak formulations. A symbolic derivation that allows to "
-"automatically obtain the tangent system for nonlinear problems. A "
-"compilation of assembly terms into optimized basic instructions."
+"A weak form language (in terms of operators) in which almost any weak "
+"formulation can be written. A symbolic differentiation which automatically "
+"gives the tangent system of nonlinear problems. A compilation of the "
+"assembly terms into optimized basic instructions."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:46
+#: ../source/.templates/indexcontent.html:74
 msgid ""
-"A model description that gather the variables, data and terms of a problem "
-"and some predefined bricks representing classical models : elasticity in "
-"small and large deformations, Helmholtz problem, scalar elliptic problem, "
-"Dirichlet, contact and Neumann boundary conditions, incompressibility "
-"constraint, ..."
+"A model description which gathers the variables, data and terms of a "
+"problem, and predefined bricks for classical models: elasticity in small and"
+" large deformations, Helmholtz problem, scalar elliptic problem, Dirichlet, "
+"contact and Neumann boundary conditions, incompressibility constraint, ..."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:47
+#: ../source/.templates/indexcontent.html:75
 msgid ""
-"A complete separation between geometric transformation, finite element "
-"method, integration methods and partial differential term description, which"
-" allows to easily switch from a method to another."
+"A complete separation between the geometric transformations, the finite "
+"element methods, the integration methods and the description of the partial "
+"differential terms, so that switching from one method to another is easy."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:48
+#: ../source/.templates/indexcontent.html:76
 msgid ""
-"A large set of predefined methods : "
+"A large set of predefined methods: "
 "isoparametric/subparametric/overparametric elements, Pk on simplices of "
 "arbitrary degree and dimension, Qk on parallelepipeds, pyramidal elements, "
 "P1, P2 with bubble functions, Hermite elements, Argyris element, HCT and "
@@ -1002,65 +781,65 @@ msgid ""
 "discontinuous Pk and Qk, vector elements (RT0, Nedelec) ..."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:49
+#: ../source/.templates/indexcontent.html:77
 msgid "A large set of predefined integration methods."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:50
+#: ../source/.templates/indexcontent.html:78
 msgid ""
-"Structural mechanics terms (elasticity, contact with friction, plasticity "
-"...)"
+"Structural mechanics terms (elasticity, contact with friction, plasticity, "
+"...)."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:51
-msgid "Level-set and finite element cut by one or several level-set (Xfem)"
+#: ../source/.templates/indexcontent.html:79
+msgid ""
+"Level sets and finite elements cut by one or several level sets (Xfem)."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:52
+#: ../source/.templates/indexcontent.html:80
 msgid ""
 "Computation of terms between two meshes with an arbitrary transformation: "
-"this is a very powerful tool of the generic assembly that allows to use a "
-"parameterized transformation. The derivative of the transformation with "
-"respect to the potential dependance in the variables is taken into account. "
-"Possible use : contact problems, fluid-structure interaction, special "
-"boundary conditions ..."
+"this very powerful tool of the generic assembly accepts parameterized "
+"transformations, and the derivative of the transformation with respect to "
+"the variables it may depend on is taken into account. Possible uses: contact"
+" problems, fluid-structure interaction, special boundary conditions, ..."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:53
+#: ../source/.templates/indexcontent.html:81
 msgid ""
-"Post-processing directly with Scilab, Octave or Matlab interfaces or with "
-"the export of vtk or gmsh files. Many possibility to interpolate arbitrary "
-"quantities, make slices, projections ..."
+"Post-processing directly with the Python, Scilab, Octave or Matlab "
+"interfaces, or by exporting VTK or Gmsh files. Many ways to interpolate "
+"arbitrary quantities, make slices, projections, ..."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:55
+#: ../source/.templates/indexcontent.html:83
 msgid ""
-"GetFEM can be used to construct very generic finite element codes, where "
-"finite element methods, integration methods and the dimension of the problem"
-" are the parameters that can be changed very easily. This allows a wide "
+"GetFEM can be used to build very generic finite element codes, in which the "
+"finite element methods, the integration methods and the dimension of the "
+"problem are parameters that are very easy to change. This allows a wide "
 "range of experiments. Many examples and demos are provided."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:56
+#: ../source/.templates/indexcontent.html:84
 msgid ""
-"GetFEM has only an experimental meshing procedure (and produces regular "
-"meshes). It is therefore often necessary to import meshes. The formats "
-"currently supported are GID, GMSH, EMC2 and ANSYS."
+"GetFEM has only an experimental mesher (and builds regular meshes). It is "
+"therefore often necessary to import meshes. The formats currently supported "
+"are GiD, Gmsh, EMC2 and ANSYS."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:59
+#: ../source/.templates/indexcontent.html:87
 msgid "Von Mises stress in a tripod, with its mesh"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:60
+#: ../source/.templates/indexcontent.html:88
 msgid "Von Mises stress in a tripod"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:60
+#: ../source/.templates/indexcontent.html:88
 msgid "more screenshots"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:67
+#: ../source/.templates/indexcontent.html:95
 msgid ""
 "GetFEM includes a <a href=\"gmm/index.html\" title=\"Generic Matrix "
 "Methods\">generic matrix template</a> library inspired by <a "
@@ -1069,36 +848,36 @@ msgid ""
 "title=\"Iterative Template Library\">ITL</a>."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:70
+#: ../source/.templates/indexcontent.html:98
 msgid "Awards"
 msgstr "受賞歴"
 
-#: ../source/.templates/indexcontent.html:71
+#: ../source/.templates/indexcontent.html:99
 msgid ""
-"GetFEM has been awarded by the second price at the <a "
-"href=\"http://fr.wikipedia.org/wiki/Les_Troph%C3%A9es_du_libre\">\"Trophees "
-"du Libre 2007\"</a> in the category of scientific softwares."
+"GetFEM won the second prize of the <a "
+"href=\"http://fr.wikipedia.org/wiki/Les_Troph%C3%A9es_du_libre\">\"Trophées "
+"du Libre 2007\"</a> in the category of scientific software."
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:74
+#: ../source/.templates/indexcontent.html:102
 msgid "Indices and tables"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:75
+#: ../source/.templates/indexcontent.html:103
 #: ../source/.templates/layout.html:77
 msgid "General index"
 msgstr ""
 
-#: ../source/.templates/indexcontent.html:75
+#: ../source/.templates/indexcontent.html:103
 #: ../source/.templates/layout.html:78
 msgid "Glossary"
 msgstr "用語集"
 
-#: ../source/.templates/indexcontent.html:75
+#: ../source/.templates/indexcontent.html:103
 msgid "Search page"
 msgstr "検索ページ"
 
-#: ../source/.templates/indexcontent.html:75
+#: ../source/.templates/indexcontent.html:103
 #: ../source/.templates/layout.html:79
 msgid "Complete table of contents"
 msgstr ""

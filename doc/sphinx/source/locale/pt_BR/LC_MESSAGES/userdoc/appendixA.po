@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 06:29+0000\n"
+"POT-Creation-Date: 2026-12-08 10:20+0000\n"
 "PO-Revision-Date: 2018-07-16 07:06+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -30,15 +30,17 @@ msgid "Value of the function at the node."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:29
-msgid "Value of the gradient along of the first coordinate."
+msgid "Value of the derivative with respect to the first coordinate."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:30
-msgid "Value of the gradient along of the second coordinate."
+msgid "Value of the derivative with respect to the second coordinate."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:40
-msgid "Value of the gradient along of the third coordinate for 3D elements."
+msgid ""
+"Value of the derivative with respect to the third coordinate for 3D "
+"elements."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:41
@@ -64,17 +66,17 @@ msgid ""
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:65
-msgid "Value of the whole second derivative (hessian) at the node."
+msgid "Value of the whole second derivative (Hessian) at the node."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:66
 msgid ""
-"Scalar product with a certain vector (for instance an edge) for a vector "
+"Scalar product with a certain vector (for instance an edge) for vector "
 "elements."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:68
-msgid "Scalar product with the normal to a face for a vector elements."
+msgid "Scalar product with the normal to a face for vector elements."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:76
@@ -88,8 +90,8 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:80
 msgid ""
 "Let us recall that all finite element methods defined in |gf| are declared "
-"in the file ``getfem_fem.h`` and that a descriptor on a finite element "
-"method is obtained thanks to the function::"
+"in the file ``getfem_fem.h`` and that a descriptor of a finite element "
+"method is obtained with the function::"
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:86
@@ -111,8 +113,8 @@ msgid ""
 "It is possible to define a classical :math:`P_K` Lagrange element of "
 "arbitrary dimension and arbitrary degree. Each degree of freedom of such an "
 "element corresponds to the value of the function on a corresponding node. "
-"The grid of node is the so-called Lagrange grid. Figures :ref:`ud-fig-"
-"segmentpk`."
+"The grid of nodes is the so-called Lagrange grid (see figure :ref:`ud-fig-"
+"segmentpk`)."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:105
@@ -162,9 +164,9 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:154
 msgid ""
-"The particular way used in |gf| to numerate the nodes are also shown in "
-"figures :ref:`segment<ud-fig-segmentpk>`, :ref:`triangle<ud-fig-trianglepk>`"
-" and :ref:`tetrahedron<ud-fig-tetrahedronpk>`. Using another numeration, let"
+"The particular way used in |gf| to number the nodes is also shown in figures"
+" :ref:`segment<ud-fig-segmentpk>`, :ref:`triangle<ud-fig-trianglepk>` and "
+":ref:`tetrahedron<ud-fig-tetrahedronpk>`. Using another numbering, let"
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:158
@@ -180,7 +182,7 @@ msgid "0 \\leq i_0, i_1, ... i_P \\leq K, \\ \\mbox{ and } \\ \\sum_{n = 0}^{P} 
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:168
-msgid "Then, the coordinate of a node can be computed as"
+msgid "Then, the coordinates of a node can be computed as"
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:170
@@ -193,8 +195,8 @@ msgstr ""
 msgid ""
 "where :math:`S_0, S_1, ... S_N` are the vertices of the simplex (for "
 ":math:`K = 0` the particular choice :math:`a_{0, 0, ... 0} =  \\sum_{n = "
-"0}^{P} \\dfrac{1}{P+1}S_n` has been chosen). Then each base function, "
-"corresponding of each node :math:`a_{i_0, i_1, ... i_P}` is defined by"
+"0}^{P} \\dfrac{1}{P+1}S_n` has been made). Then the base function "
+"corresponding to each node :math:`a_{i_0, i_1, ... i_P}` is defined by"
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:179
@@ -221,12 +223,12 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:196
 msgid ""
-"When between two elements of the same degrees (even with different "
+"When, between two elements of the same degree (even with different "
 "dimensions), the d.o.f. of a common face are linked, the element is of class"
 " :math:`C^0`. This means that the global polynomial is continuous. If you "
 "try to link elements of different degrees, you will get some trouble with "
 "the unlinked d.o.f. This is not automatically supported by |gf|, so you will"
-" have to support it (add constraints on these d.o.f.)."
+" have to handle it (add constraints on these d.o.f.)."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:203
@@ -256,9 +258,9 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:1128 ../source/userdoc/appendixA.rst:1194
 #: ../source/userdoc/appendixA.rst:1235 ../source/userdoc/appendixA.rst:1268
 #: ../source/userdoc/appendixA.rst:1306 ../source/userdoc/appendixA.rst:1340
-#: ../source/userdoc/appendixA.rst:1430 ../source/userdoc/appendixA.rst:1468
-#: ../source/userdoc/appendixA.rst:1531 ../source/userdoc/appendixA.rst:1562
-#: ../source/userdoc/appendixA.rst:1626 ../source/userdoc/appendixA.rst:1662
+#: ../source/userdoc/appendixA.rst:1431 ../source/userdoc/appendixA.rst:1469
+#: ../source/userdoc/appendixA.rst:1532 ../source/userdoc/appendixA.rst:1563
+#: ../source/userdoc/appendixA.rst:1627 ../source/userdoc/appendixA.rst:1663
 msgid "degree"
 msgstr ""
 
@@ -278,9 +280,9 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:1129 ../source/userdoc/appendixA.rst:1195
 #: ../source/userdoc/appendixA.rst:1236 ../source/userdoc/appendixA.rst:1269
 #: ../source/userdoc/appendixA.rst:1307 ../source/userdoc/appendixA.rst:1341
-#: ../source/userdoc/appendixA.rst:1431 ../source/userdoc/appendixA.rst:1469
-#: ../source/userdoc/appendixA.rst:1532 ../source/userdoc/appendixA.rst:1563
-#: ../source/userdoc/appendixA.rst:1627 ../source/userdoc/appendixA.rst:1663
+#: ../source/userdoc/appendixA.rst:1432 ../source/userdoc/appendixA.rst:1470
+#: ../source/userdoc/appendixA.rst:1533 ../source/userdoc/appendixA.rst:1564
+#: ../source/userdoc/appendixA.rst:1628 ../source/userdoc/appendixA.rst:1664
 msgid "dimension"
 msgstr ""
 
@@ -300,9 +302,9 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:1130 ../source/userdoc/appendixA.rst:1196
 #: ../source/userdoc/appendixA.rst:1237 ../source/userdoc/appendixA.rst:1270
 #: ../source/userdoc/appendixA.rst:1308 ../source/userdoc/appendixA.rst:1342
-#: ../source/userdoc/appendixA.rst:1432 ../source/userdoc/appendixA.rst:1470
-#: ../source/userdoc/appendixA.rst:1533 ../source/userdoc/appendixA.rst:1564
-#: ../source/userdoc/appendixA.rst:1628 ../source/userdoc/appendixA.rst:1664
+#: ../source/userdoc/appendixA.rst:1433 ../source/userdoc/appendixA.rst:1471
+#: ../source/userdoc/appendixA.rst:1534 ../source/userdoc/appendixA.rst:1565
+#: ../source/userdoc/appendixA.rst:1629 ../source/userdoc/appendixA.rst:1665
 msgid "d.o.f. number"
 msgstr ""
 
@@ -322,9 +324,9 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:1131 ../source/userdoc/appendixA.rst:1197
 #: ../source/userdoc/appendixA.rst:1238 ../source/userdoc/appendixA.rst:1271
 #: ../source/userdoc/appendixA.rst:1309 ../source/userdoc/appendixA.rst:1343
-#: ../source/userdoc/appendixA.rst:1433 ../source/userdoc/appendixA.rst:1471
-#: ../source/userdoc/appendixA.rst:1534 ../source/userdoc/appendixA.rst:1565
-#: ../source/userdoc/appendixA.rst:1629 ../source/userdoc/appendixA.rst:1665
+#: ../source/userdoc/appendixA.rst:1434 ../source/userdoc/appendixA.rst:1472
+#: ../source/userdoc/appendixA.rst:1535 ../source/userdoc/appendixA.rst:1566
+#: ../source/userdoc/appendixA.rst:1630 ../source/userdoc/appendixA.rst:1666
 msgid "class"
 msgstr ""
 
@@ -344,9 +346,9 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:1132 ../source/userdoc/appendixA.rst:1198
 #: ../source/userdoc/appendixA.rst:1239 ../source/userdoc/appendixA.rst:1272
 #: ../source/userdoc/appendixA.rst:1310 ../source/userdoc/appendixA.rst:1344
-#: ../source/userdoc/appendixA.rst:1434 ../source/userdoc/appendixA.rst:1472
-#: ../source/userdoc/appendixA.rst:1535 ../source/userdoc/appendixA.rst:1566
-#: ../source/userdoc/appendixA.rst:1630 ../source/userdoc/appendixA.rst:1666
+#: ../source/userdoc/appendixA.rst:1435 ../source/userdoc/appendixA.rst:1473
+#: ../source/userdoc/appendixA.rst:1536 ../source/userdoc/appendixA.rst:1567
+#: ../source/userdoc/appendixA.rst:1631 ../source/userdoc/appendixA.rst:1667
 msgid "vector"
 msgstr ""
 
@@ -366,9 +368,9 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:1133 ../source/userdoc/appendixA.rst:1199
 #: ../source/userdoc/appendixA.rst:1240 ../source/userdoc/appendixA.rst:1273
 #: ../source/userdoc/appendixA.rst:1311 ../source/userdoc/appendixA.rst:1345
-#: ../source/userdoc/appendixA.rst:1435 ../source/userdoc/appendixA.rst:1473
-#: ../source/userdoc/appendixA.rst:1536 ../source/userdoc/appendixA.rst:1567
-#: ../source/userdoc/appendixA.rst:1631 ../source/userdoc/appendixA.rst:1667
+#: ../source/userdoc/appendixA.rst:1436 ../source/userdoc/appendixA.rst:1474
+#: ../source/userdoc/appendixA.rst:1537 ../source/userdoc/appendixA.rst:1568
+#: ../source/userdoc/appendixA.rst:1632 ../source/userdoc/appendixA.rst:1668
 msgid ":math:`\\tau`-equivalent"
 msgstr ""
 
@@ -388,9 +390,9 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:1134 ../source/userdoc/appendixA.rst:1200
 #: ../source/userdoc/appendixA.rst:1241 ../source/userdoc/appendixA.rst:1274
 #: ../source/userdoc/appendixA.rst:1312 ../source/userdoc/appendixA.rst:1346
-#: ../source/userdoc/appendixA.rst:1436 ../source/userdoc/appendixA.rst:1474
-#: ../source/userdoc/appendixA.rst:1537 ../source/userdoc/appendixA.rst:1568
-#: ../source/userdoc/appendixA.rst:1632 ../source/userdoc/appendixA.rst:1668
+#: ../source/userdoc/appendixA.rst:1437 ../source/userdoc/appendixA.rst:1475
+#: ../source/userdoc/appendixA.rst:1538 ../source/userdoc/appendixA.rst:1569
+#: ../source/userdoc/appendixA.rst:1633 ../source/userdoc/appendixA.rst:1669
 msgid "Polynomial"
 msgstr ""
 
@@ -417,9 +419,9 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:800 ../source/userdoc/appendixA.rst:878
 #: ../source/userdoc/appendixA.rst:923 ../source/userdoc/appendixA.rst:954
 #: ../source/userdoc/appendixA.rst:985 ../source/userdoc/appendixA.rst:1016
-#: ../source/userdoc/appendixA.rst:1103 ../source/userdoc/appendixA.rst:1449
-#: ../source/userdoc/appendixA.rst:1457 ../source/userdoc/appendixA.rst:1542
-#: ../source/userdoc/appendixA.rst:1573 ../source/userdoc/appendixA.rst:1637
+#: ../source/userdoc/appendixA.rst:1103 ../source/userdoc/appendixA.rst:1450
+#: ../source/userdoc/appendixA.rst:1458 ../source/userdoc/appendixA.rst:1543
+#: ../source/userdoc/appendixA.rst:1574 ../source/userdoc/appendixA.rst:1638
 msgid ":math:`C^0`"
 msgstr ""
 
@@ -437,11 +439,11 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:1140 ../source/userdoc/appendixA.rst:1206
 #: ../source/userdoc/appendixA.rst:1247 ../source/userdoc/appendixA.rst:1280
 #: ../source/userdoc/appendixA.rst:1318 ../source/userdoc/appendixA.rst:1352
-#: ../source/userdoc/appendixA.rst:1442 ../source/userdoc/appendixA.rst:1450
-#: ../source/userdoc/appendixA.rst:1458 ../source/userdoc/appendixA.rst:1480
-#: ../source/userdoc/appendixA.rst:1488 ../source/userdoc/appendixA.rst:1496
-#: ../source/userdoc/appendixA.rst:1543 ../source/userdoc/appendixA.rst:1574
-#: ../source/userdoc/appendixA.rst:1638 ../source/userdoc/appendixA.rst:1674
+#: ../source/userdoc/appendixA.rst:1443 ../source/userdoc/appendixA.rst:1451
+#: ../source/userdoc/appendixA.rst:1459 ../source/userdoc/appendixA.rst:1481
+#: ../source/userdoc/appendixA.rst:1489 ../source/userdoc/appendixA.rst:1497
+#: ../source/userdoc/appendixA.rst:1544 ../source/userdoc/appendixA.rst:1575
+#: ../source/userdoc/appendixA.rst:1639 ../source/userdoc/appendixA.rst:1675
 msgid "No :math:`(Q = 1)`"
 msgstr ""
 
@@ -469,13 +471,13 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:1018 ../source/userdoc/appendixA.rst:1019
 #: ../source/userdoc/appendixA.rst:1051 ../source/userdoc/appendixA.rst:1052
 #: ../source/userdoc/appendixA.rst:1106 ../source/userdoc/appendixA.rst:1142
-#: ../source/userdoc/appendixA.rst:1208 ../source/userdoc/appendixA.rst:1443
-#: ../source/userdoc/appendixA.rst:1451 ../source/userdoc/appendixA.rst:1459
-#: ../source/userdoc/appendixA.rst:1481 ../source/userdoc/appendixA.rst:1489
-#: ../source/userdoc/appendixA.rst:1497 ../source/userdoc/appendixA.rst:1544
-#: ../source/userdoc/appendixA.rst:1545 ../source/userdoc/appendixA.rst:1575
-#: ../source/userdoc/appendixA.rst:1576 ../source/userdoc/appendixA.rst:1640
-#: ../source/userdoc/appendixA.rst:1676
+#: ../source/userdoc/appendixA.rst:1208 ../source/userdoc/appendixA.rst:1444
+#: ../source/userdoc/appendixA.rst:1452 ../source/userdoc/appendixA.rst:1460
+#: ../source/userdoc/appendixA.rst:1482 ../source/userdoc/appendixA.rst:1490
+#: ../source/userdoc/appendixA.rst:1498 ../source/userdoc/appendixA.rst:1545
+#: ../source/userdoc/appendixA.rst:1546 ../source/userdoc/appendixA.rst:1576
+#: ../source/userdoc/appendixA.rst:1577 ../source/userdoc/appendixA.rst:1641
+#: ../source/userdoc/appendixA.rst:1677
 msgid "Yes"
 msgstr ""
 
@@ -493,8 +495,8 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:959 ../source/userdoc/appendixA.rst:968
 #: ../source/userdoc/appendixA.rst:990 ../source/userdoc/appendixA.rst:999
 #: ../source/userdoc/appendixA.rst:1032 ../source/userdoc/appendixA.rst:1251
-#: ../source/userdoc/appendixA.rst:1322 ../source/userdoc/appendixA.rst:1525
-#: ../source/userdoc/appendixA.rst:1547 ../source/userdoc/appendixA.rst:1556
+#: ../source/userdoc/appendixA.rst:1322 ../source/userdoc/appendixA.rst:1526
+#: ../source/userdoc/appendixA.rst:1548 ../source/userdoc/appendixA.rst:1557
 msgid ":math:`.\\\\`"
 msgstr ""
 
@@ -505,9 +507,9 @@ msgid ""
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:244 ../source/userdoc/appendixA.rst:266
-#: ../source/userdoc/appendixA.rst:1139 ../source/userdoc/appendixA.rst:1441
-#: ../source/userdoc/appendixA.rst:1479 ../source/userdoc/appendixA.rst:1487
-#: ../source/userdoc/appendixA.rst:1495 ../source/userdoc/appendixA.rst:1673
+#: ../source/userdoc/appendixA.rst:1139 ../source/userdoc/appendixA.rst:1442
+#: ../source/userdoc/appendixA.rst:1480 ../source/userdoc/appendixA.rst:1488
+#: ../source/userdoc/appendixA.rst:1496 ../source/userdoc/appendixA.rst:1674
 msgid "discontinuous"
 msgstr ""
 
@@ -528,9 +530,9 @@ msgstr ""
 msgid ""
 "Even though Lagrange elements are defined for arbitrary degrees, choosing a "
 "high degree can be problematic for a large number of applications due to the"
-" \"noisy\" characteristic of the lagrange basis. These elements are "
-"recommended for the basic interpolation but for p.d.e. applications elements"
-" with hierarchical basis are preferable (see the corresponding section)."
+" \"noisy\" behavior of the Lagrange basis. These elements are recommended "
+"for basic interpolation, but for PDE applications, elements with a "
+"hierarchical basis are preferable (see the corresponding section)."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:278
@@ -540,10 +542,10 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:280
 msgid ""
 "Classical Lagrange elements on parallelepipeds or prisms are obtained as "
-"tensor product of Lagrange elements on simplices. When two elements are "
-"defined, one on a dimension :math:`P^1` and the other in dimension "
-":math:`P^2`, one obtains the base functions of the tensorial product (on the"
-" reference element) as"
+"tensor products of Lagrange elements on simplices. When two elements are "
+"defined, one in dimension :math:`P^1` and the other in dimension "
+":math:`P^2`, one obtains the base functions of the tensor product (on the "
+"reference element) as"
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:285
@@ -574,22 +576,22 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:307
 msgid ""
 "The :math:`Q_K` element on a parallelepiped of dimension :math:`P` is "
-"obtained as the tensorial product of :math:`P` classical :math:`P_K` "
-"elements on the segment. Examples in dimension 2 are shown in figure "
-":ref:`dimension 2<ud-fig-prodpkdeux>` and in dimension 3 in figure "
-":ref:`dimension 3<ud-fig-prodpktrois>`."
+"obtained as the tensor product of :math:`P` classical :math:`P_K` elements "
+"on the segment. Examples in dimension 2 are shown in figure :ref:`dimension "
+"2<ud-fig-prodpkdeux>` and in dimension 3 in figure :ref:`dimension 3<ud-fig-"
+"prodpktrois>`."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:312
 msgid ""
 "A prism in dimension :math:`P > 1` is the direct product of a simplex of "
 "dimension :math:`P-1` with a segment. The :math:`P_K \\otimes P_K` element "
-"on this prism is the tensorial product of the classical :math:`P_K` element "
-"on a simplex of dimension :math:`P-1` with the classical :math:`P_K` element"
-" on a segment. For :math:`P=2` this coincide with a parallelepiped. Examples"
-" in dimension :math:`3` are shown in figure :ref:`dimension 3<ud-fig-"
-"prodpktrois>`. This is also possible not to have the same degree on each "
-"dimension. An example is shown on figure :ref:`dimension 3, prism<ud-fig-"
+"on this prism is the tensor product of the classical :math:`P_K` element on "
+"a simplex of dimension :math:`P-1` with the classical :math:`P_K` element on"
+" a segment. For :math:`P=2` this coincides with a parallelepiped. Examples "
+"in dimension :math:`3` are shown in figure :ref:`dimension 3<ud-fig-"
+"prodpktrois>`. It is also possible to have different degrees in each "
+"dimension. An example is shown in figure :ref:`dimension 3, prism<ud-fig-"
 "prism_P2_p1>`."
 msgstr ""
 
@@ -693,20 +695,19 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:453
 msgid ""
-"The idea behind hierarchical basis is the description of the solution at "
-"different level: a rough level, a more refined level ... In the same "
-"discretization some degrees of freedom represent the rough description, some"
-" other the more refined and so on. This corresponds to imbricated spaces of "
-"discretization. The hierarchical basis contains a basis of each of these "
-"spaces (this is not the case in classical Lagrange elements when the mesh is"
-" refined)."
+"The idea behind hierarchical bases is the description of the solution at "
+"different levels: a rough level, a more refined level ... In the same "
+"discretization, some degrees of freedom represent the rough description, "
+"others the more refined one, and so on. This corresponds to nested "
+"discretization spaces. The hierarchical basis contains a basis of each of "
+"these spaces (this is not the case in classical Lagrange elements when the "
+"mesh is refined)."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:460
 msgid ""
-"Among the advantages, the condition number of rigidity matrices can be "
-"greatly improved, it allows local refinement and a resolution with a "
-"multigrid approach."
+"Among the advantages, the condition number of stiffness matrices can be "
+"greatly improved, and local refinement and multigrid solvers are possible."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:464
@@ -744,18 +745,18 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:539
 msgid ""
-"some particular choices: :math:`P_4` will be built with the basis of the "
-":math:`P_1`, the additional basis of the :math:`P_2` then the additional "
-"basis of the :math:`P_4`."
+"The hierarchical bases are built with some particular choices: :math:`P_4` "
+"is built with the basis of :math:`P_1`, the additional basis of :math:`P_2` "
+"and then the additional basis of :math:`P_4`."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:542
 msgid ""
-":math:`P_6` will be built with the basis of the :math:`P_1`, the additional "
-"basis :of the :math:`P_2` then the additional basis of the :math:`P_6` (not "
-"with the :basis of the :math:`P_1`, the additional basis of the :math:`P_3` "
-"then the :additional basis of the :math:`P_6`, it is possible to build the "
-"latter with :``\"FEM_GEN_HIERARCHICAL(a,b)\"``)"
+":math:`P_6` is built with the basis of :math:`P_1`, the additional basis of "
+":math:`P_3` and then the additional basis of :math:`P_6` (not with the basis"
+" of :math:`P_1`, the additional basis of :math:`P_2` and then the additional"
+" basis of :math:`P_6`; the latter can be built with "
+"``\"FEM_GEN_HIERARCHICAL(a,b)\"``)."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:549
@@ -764,9 +765,8 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:551
 msgid ""
-"The principal interest of the composite elements is to build hierarchical "
-"elements. But this tool can also be used to build piecewise polynomial "
-"elements."
+"The main interest of composite elements is to build hierarchical elements. "
+"But this tool can also be used to build piecewise polynomial elements."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:559
@@ -847,7 +847,7 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:640
 msgid ""
-"Other constructions are possible thanks to ``\"FEM_GEN_HIERARCHICAL(FEM1, "
+"Other constructions are possible with ``\"FEM_GEN_HIERARCHICAL(FEM1, "
 "FEM2)\"`` and ``\"FEM_STRUCTURED_COMPOSITE(FEM1, S)\"``."
 msgstr ""
 
@@ -865,13 +865,13 @@ msgid ""
 "simplex of dimension :math:`P` and degree :math:`K` has "
 ":math:`\\dfrac{(K+P-1)!}{K!(P-1)!}` normal component degrees of freedom on "
 "each face and :math:`\\dfrac{K(K+P-1)!}{K!(P-1)!}` internal Lagrange degrees"
-" of freedom. For the quadrilateral, only the lowest degree element is "
-"implemented yet."
+" of freedom. For quadrilaterals, only the lowest degree element is "
+"implemented so far."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:663
 msgid ""
-"Raviart-Thomas element on simplices on dimension :math:`P \\ge 1` and degree"
+"Raviart-Thomas element on simplices of dimension :math:`P \\ge 1` and degree"
 " :math:`K \\ge 0`: ``\"FEM_RTK(P,K)\"``"
 msgstr ""
 
@@ -895,25 +895,25 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:1141 ../source/userdoc/appendixA.rst:1207
 #: ../source/userdoc/appendixA.rst:1248 ../source/userdoc/appendixA.rst:1281
 #: ../source/userdoc/appendixA.rst:1319 ../source/userdoc/appendixA.rst:1353
-#: ../source/userdoc/appendixA.rst:1444 ../source/userdoc/appendixA.rst:1452
-#: ../source/userdoc/appendixA.rst:1460 ../source/userdoc/appendixA.rst:1482
-#: ../source/userdoc/appendixA.rst:1490 ../source/userdoc/appendixA.rst:1498
-#: ../source/userdoc/appendixA.rst:1639 ../source/userdoc/appendixA.rst:1675
+#: ../source/userdoc/appendixA.rst:1445 ../source/userdoc/appendixA.rst:1453
+#: ../source/userdoc/appendixA.rst:1461 ../source/userdoc/appendixA.rst:1483
+#: ../source/userdoc/appendixA.rst:1491 ../source/userdoc/appendixA.rst:1499
+#: ../source/userdoc/appendixA.rst:1640 ../source/userdoc/appendixA.rst:1676
 msgid "No"
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:685
 msgid ""
 "Raviart-Thomas of lowest order element on parallelepipeds (quadrilaterals, "
-"hexahedrals) ``\"FEM_RT0Q(P)\"``"
+"hexahedra) ``\"FEM_RT0Q(P)\"``"
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:697 ../source/userdoc/appendixA.rst:757
 #: ../source/userdoc/appendixA.rst:798 ../source/userdoc/appendixA.rst:843
 #: ../source/userdoc/appendixA.rst:876 ../source/userdoc/appendixA.rst:951
-#: ../source/userdoc/appendixA.rst:1046 ../source/userdoc/appendixA.rst:1440
-#: ../source/userdoc/appendixA.rst:1446 ../source/userdoc/appendixA.rst:1478
-#: ../source/userdoc/appendixA.rst:1484
+#: ../source/userdoc/appendixA.rst:1046 ../source/userdoc/appendixA.rst:1441
+#: ../source/userdoc/appendixA.rst:1447 ../source/userdoc/appendixA.rst:1479
+#: ../source/userdoc/appendixA.rst:1485
 msgid ":math:`1`"
 msgstr ""
 
@@ -928,15 +928,15 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:708
 msgid ""
 "BDM elements on simplices of dimension :math:`P \\ge 1` and degree :math:`K "
-"\\ge 1` has :math:`\\dfrac{(K+P-1)!}{K!(P-1)!}` normal component degrees of "
-"freedom on each face and :math:`\\dfrac{(K-1)(K+P-1)!}{K!(P-1)!}` internal "
+"\\ge 1` have :math:`\\dfrac{(K+P-1)!}{K!(P-1)!}` normal component degrees of"
+" freedom on each face and :math:`\\dfrac{(K-1)(K+P-1)!}{K!(P-1)!}` internal "
 "degrees of freedom. Only implemented for :math:`P = 2`, not yet for "
-"quadrilateral."
+"quadrilaterals."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:712
 msgid ""
-"Brezzi-Douglas-Marini element on simplices on dimension :math:`P` and degree"
+"Brezzi-Douglas-Marini element on simplices of dimension :math:`P` and degree"
 " :math:`K`: ``\"FEM_BDMK(P,K)\"``"
 msgstr ""
 
@@ -954,7 +954,7 @@ msgid ""
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:745
-msgid "Nedelec (or Whitney) edge element `\"FEM_NEDELEC(P)\"``"
+msgid "Nedelec (or Whitney) edge element ``\"FEM_NEDELEC(P)\"``"
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:759
@@ -975,7 +975,7 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:773
 msgid ""
-"The 1D GaussLobatto :math:`P_K` element is similar to the classical "
+"The 1D Gauss-Lobatto :math:`P_K` element is similar to the classical "
 ":math:`P_K` fem on the segment, but the nodes are given by the Gauss-"
 "Lobatto-Legendre quadrature rule of order :math:`2K-1`. This FEM is known to"
 " lead to better conditioned linear systems, and can be used with the "
@@ -985,8 +985,8 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:779
 msgid ""
-"The polynomials coefficients have been pre-computed with Maple (they require"
-" the inversion of an ill-conditioned system), hence they are only available "
+"The polynomial coefficients have been precomputed with Maple (they require "
+"the inversion of an ill-conditioned system), hence they are only available "
 "for the following values of :math:`K`: :math:`1, 2, 3, 4, 5, 6, 7, 8, 9, 10,"
 " 11, 12, 13, 14, 16, 24, 32`. Note that for :math:`K=1` and :math:`K=2`, "
 "this is the classical :math:`P1` and :math:`P2` fem."
@@ -1003,7 +1003,7 @@ msgid ":math:`K+1`"
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:807 ../source/userdoc/appendixA.rst:1056
-#: ../source/userdoc/appendixA.rst:1580
+#: ../source/userdoc/appendixA.rst:1581
 msgid "Hermite element"
 msgstr ""
 
@@ -1025,10 +1025,10 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:825
 msgid ""
-"This element is close to be :math:`\\tau`-equivalent but it is not. On the "
-"real element the value of the gradient on vertices will be multiplied by the"
-" gradient of the geometric transformation. The matrix :math:`M` is not equal"
-" to identity but is still diagonal."
+"This element is close to being :math:`\\tau`-equivalent, but it is not. On "
+"the real element the value of the gradient on vertices will be multiplied by"
+" the gradient of the geometric transformation. The matrix :math:`M` is not "
+"equal to identity but is still diagonal."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:830
@@ -1039,18 +1039,18 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:920 ../source/userdoc/appendixA.rst:1048
 #: ../source/userdoc/appendixA.rst:1100 ../source/userdoc/appendixA.rst:1243
 #: ../source/userdoc/appendixA.rst:1276 ../source/userdoc/appendixA.rst:1314
-#: ../source/userdoc/appendixA.rst:1348 ../source/userdoc/appendixA.rst:1439
-#: ../source/userdoc/appendixA.rst:1447 ../source/userdoc/appendixA.rst:1455
-#: ../source/userdoc/appendixA.rst:1477 ../source/userdoc/appendixA.rst:1485
-#: ../source/userdoc/appendixA.rst:1493 ../source/userdoc/appendixA.rst:1540
-#: ../source/userdoc/appendixA.rst:1570 ../source/userdoc/appendixA.rst:1571
-#: ../source/userdoc/appendixA.rst:1634 ../source/userdoc/appendixA.rst:1635
-#: ../source/userdoc/appendixA.rst:1671
+#: ../source/userdoc/appendixA.rst:1348 ../source/userdoc/appendixA.rst:1440
+#: ../source/userdoc/appendixA.rst:1448 ../source/userdoc/appendixA.rst:1456
+#: ../source/userdoc/appendixA.rst:1478 ../source/userdoc/appendixA.rst:1486
+#: ../source/userdoc/appendixA.rst:1494 ../source/userdoc/appendixA.rst:1541
+#: ../source/userdoc/appendixA.rst:1571 ../source/userdoc/appendixA.rst:1572
+#: ../source/userdoc/appendixA.rst:1635 ../source/userdoc/appendixA.rst:1636
+#: ../source/userdoc/appendixA.rst:1672
 msgid ":math:`3`"
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:844 ../source/userdoc/appendixA.rst:984
-#: ../source/userdoc/appendixA.rst:1015 ../source/userdoc/appendixA.rst:1539
+#: ../source/userdoc/appendixA.rst:1015 ../source/userdoc/appendixA.rst:1540
 msgid ":math:`4`"
 msgstr ""
 
@@ -1084,8 +1084,8 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:1137 ../source/userdoc/appendixA.rst:1203
 #: ../source/userdoc/appendixA.rst:1244 ../source/userdoc/appendixA.rst:1277
 #: ../source/userdoc/appendixA.rst:1315 ../source/userdoc/appendixA.rst:1349
-#: ../source/userdoc/appendixA.rst:1454 ../source/userdoc/appendixA.rst:1492
-#: ../source/userdoc/appendixA.rst:1670
+#: ../source/userdoc/appendixA.rst:1455 ../source/userdoc/appendixA.rst:1493
+#: ../source/userdoc/appendixA.rst:1671
 msgid ":math:`2`"
 msgstr ""
 
@@ -1093,7 +1093,7 @@ msgstr ""
 msgid "Specific elements in dimension 2"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:889 ../source/userdoc/appendixA.rst:1504
+#: ../source/userdoc/appendixA.rst:889 ../source/userdoc/appendixA.rst:1505
 msgid "Elements with additional bubble functions"
 msgstr ""
 
@@ -1183,7 +1183,7 @@ msgstr ""
 msgid "Hermite element on a triangle, :math:`P_3`, 10 d.o.f., :math:`C^0`"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1065 ../source/userdoc/appendixA.rst:1589
+#: ../source/userdoc/appendixA.rst:1065 ../source/userdoc/appendixA.rst:1590
 msgid "Base functions on the reference element:"
 msgstr ""
 
@@ -1205,11 +1205,11 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1082
 msgid ""
-"This element is not :math:`\\tau`-equivalent (The matrix :math:`M` is not "
+"This element is not :math:`\\tau`-equivalent (the matrix :math:`M` is not "
 "equal to identity). On the real element linear combinations of "
 ":math:`\\widehat{\\varphi}_4` and :math:`\\widehat{\\varphi}_7` are used to "
-"match the gradient on the corresponding vertex. Idem for the two couples "
-":math:`(\\widehat{\\varphi}_5`, :math:`\\widehat{\\varphi}_8)` and "
+"match the gradient on the corresponding vertex. The same holds for the two "
+"pairs :math:`(\\widehat{\\varphi}_5`, :math:`\\widehat{\\varphi}_8)` and "
 ":math:`(\\widehat{\\varphi}_6`, :math:`\\widehat{\\varphi}_9)` for the two "
 "other vertices."
 msgstr ""
@@ -1218,11 +1218,11 @@ msgstr ""
 msgid "Hermite element on a triangle ``\"FEM_HERMITE(2)\"``"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1102 ../source/userdoc/appendixA.rst:1672
+#: ../source/userdoc/appendixA.rst:1102 ../source/userdoc/appendixA.rst:1673
 msgid ":math:`10`"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1110 ../source/userdoc/appendixA.rst:1644
+#: ../source/userdoc/appendixA.rst:1110 ../source/userdoc/appendixA.rst:1645
 msgid "Morley element"
 msgstr ""
 
@@ -1232,7 +1232,7 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1120
 msgid ""
-"This element is not :math:`\\tau`-equivalent (The matrix :math:`M` is not "
+"This element is not :math:`\\tau`-equivalent (the matrix :math:`M` is not "
 "equal to identity). In particular, it can be used for non-conforming "
 "discretization of fourth order problems, despite the fact that it is not "
 ":math:`{\\cal C}^1`."
@@ -1287,21 +1287,21 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1183
 msgid ""
-"This element is not :math:`\\tau`-equivalent (The matrix :math:`M` is not "
+"This element is not :math:`\\tau`-equivalent (the matrix :math:`M` is not "
 "equal to identity). On the real element linear combinations of the "
 "transformed base functions :math:`\\widehat{\\varphi}_i` are used to match "
 "the gradient, the second derivatives and the normal derivatives on the "
-"faces. Note that the use of the matrix :math:`M` allows to define Argyris "
-"element even with nonlinear geometric transformations (for instance to treat"
-" curved boundaries)."
+"faces. Note that the use of the matrix :math:`M` makes it possible to define"
+" the Argyris element even with nonlinear geometric transformations (for "
+"instance to treat curved boundaries)."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1190
 msgid "Argyris element on a triangle ``\"FEM_ARGYRIS\"``"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1202 ../source/userdoc/appendixA.rst:1448
-#: ../source/userdoc/appendixA.rst:1486 ../source/userdoc/appendixA.rst:1572
+#: ../source/userdoc/appendixA.rst:1202 ../source/userdoc/appendixA.rst:1449
+#: ../source/userdoc/appendixA.rst:1487 ../source/userdoc/appendixA.rst:1573
 msgid ":math:`5`"
 msgstr ""
 
@@ -1319,15 +1319,15 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1222
 msgid ""
-"This element is not :math:`\\tau`-equivalent. This is a composite element. "
-"Polynomial of degree 3 on each of the three sub-triangles (see figure "
-":ref:`ud-fig-HCT_tr` and [ciarlet1978]_). It is strongly advised to use a "
+"This element is not :math:`\\tau`-equivalent. This is a composite element, "
+"polynomial of degree 3 on each of the three sub-triangles (see figure "
+":ref:`ud-fig-HCT_tr` and [ciarlet1978]_). It is strongly advised to use an "
 "``\"IM_HCT_COMPOSITE\"`` integration method with this finite element. The "
-"numeration of the dof is the following: 0, 3 and 6 for the lagrange dof on "
-"the first second and third vertex respectively; 1, 4, 7 for the derivative "
-"with respects to the first variable; 2, 5, 8 for the derivative with "
-"respects to the second variable and 9, 10, 11 for the normal derivatives on "
-"face 0, 1, 2 respectively."
+"numbering of the dofs is the following: 0, 3 and 6 for the Lagrange dofs on "
+"the first, second and third vertex respectively; 1, 4, 7 for the derivative "
+"with respect to the first variable; 2, 5, 8 for the derivative with respect "
+"to the second variable and 9, 10, 11 for the normal derivatives on face 0, "
+"1, 2 respectively."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1231
@@ -1346,9 +1346,9 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1260
 msgid ""
-"This element exists also in its reduced form, where the normal derivatives "
-"are assumed to be polynomial of degree one on each edge (see figure "
-":ref:`ud-fig-reduced_HCT_tr`)"
+"This element also exists in a reduced form, where the normal derivatives are"
+" assumed to be polynomials of degree one on each edge (see figure :ref:`ud-"
+"fig-reduced_HCT_tr`)"
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1264
@@ -1371,11 +1371,11 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1296
 msgid ""
-"This element is not :math:`\\tau`-equivalent. This is a composite element. "
-"Polynomial of degree 3 on each of the four sub-triangles (see figure "
+"This element is not :math:`\\tau`-equivalent. This is a composite element, "
+"polynomial of degree 3 on each of the four sub-triangles (see figure "
 ":ref:`ud-fig-QC1_tr`). At least on the reference element it corresponds to "
-"the Fraeijs de Veubeke-Sander element (see  [ciarlet1978]_). It is strongly "
-"advised to use a ``\"IM_QUADC1_COMPOSITE\"`` integration method with this "
+"the Fraeijs de Veubeke-Sander element (see [ciarlet1978]_). It is strongly "
+"advised to use an ``\"IM_QUADC1_COMPOSITE\"`` integration method with this "
 "finite element."
 msgstr ""
 
@@ -1397,9 +1397,9 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1332
 msgid ""
-"This element exists also in its reduced form, where the normal derivatives "
-"are assumed to be polynomial of degree one on each edge (see figure "
-":ref:`ud-fig-reduced_QC1_tr`)"
+"This element also exists in a reduced form, where the normal derivatives are"
+" assumed to be polynomials of degree one on each edge (see figure :ref:`ud-"
+"fig-reduced_QC1_tr`)"
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1336
@@ -1418,11 +1418,11 @@ msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1363
 msgid ""
-"|gf| proposes some Lagrange pyramidal elements of degree 0, 1 and two based "
-"on [GR-GH1999]_ and [BE-CO-DU2010]_. See these references for more details. "
-"The proposed element can be raccorded to standard :math:`P_1` or :math:`P_2`"
-" Lagrange fem on the triangular faces and to a standard :math:`Q_1` or "
-":math:`Q_2` Lagrange fem on the quadrilateral face."
+"|gf| proposes some Lagrange pyramidal elements of degree 0, 1 and 2 based on"
+" [GR-GH1999]_ and [BE-CO-DU2010]_. See these references for more details. "
+"The proposed elements can be connected to standard :math:`P_1` or "
+":math:`P_2` Lagrange fem on the triangular faces and to a standard "
+":math:`Q_1` or :math:`Q_2` Lagrange fem on the quadrilateral face."
 msgstr ""
 
 #: ../source/userdoc/appendixA.rst:1366
@@ -1444,15 +1444,19 @@ msgstr ""
 #: ../source/userdoc/appendixA.rst:1386
 msgid ""
 "The associated geometric transformations are ``\"GT_PYRAMID(K)\"`` for K = 1"
-" or 2. The associated integration methods ``\"IM_PYRAMID(im)\"`` where "
+" or 2. The associated integration methods are ``\"IM_PYRAMID(im)\"``, where "
 "``im`` is an integration method on a hexahedron (or alternatively "
 "``\"IM_PYRAMID_COMPOSITE(im)\"`` where ``im`` is an integration method on a "
-"tetrahedron, but it is theoretically less accurate) The shape functions are "
-"not polynomial ones but rational fractions. For the first degree the shape "
-"functions read:"
+"tetrahedron, but it is theoretically less accurate)."
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1389
+#: ../source/userdoc/appendixA.rst:1388
+msgid ""
+"The shape functions are not polynomials but rational fractions. For the "
+"first degree the shape functions read:"
+msgstr ""
+
+#: ../source/userdoc/appendixA.rst:1390
 msgid ""
 "\\begin{array}{l}\n"
 "\\widehat{\\varphi}_{0}(x,y,z) =  \\frac{1}{4}\\left(1-x-y-z+\\dfrac{xy}{1-z}\\right), \\\\\n"
@@ -1463,21 +1467,21 @@ msgid ""
 "\\end{array}"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1399
+#: ../source/userdoc/appendixA.rst:1400
 msgid "For the second degree, setting"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1401
+#: ../source/userdoc/appendixA.rst:1402
 msgid ""
 "\\xi_0 = \\dfrac{1-z-x}{2}, ~~~\\xi_1 = \\dfrac{1-z-y}{2}, ~~~\\xi_2 = "
 "\\dfrac{1-z+x}{2}, ~~~\\xi_3 = \\dfrac{1-z+y}{2}, ~~~\\xi_4 = z,"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1405
+#: ../source/userdoc/appendixA.rst:1406
 msgid "the shape functions read:"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1407
+#: ../source/userdoc/appendixA.rst:1408
 msgid ""
 "\\begin{array}{l}\n"
 "\\widehat{\\varphi}_{0}(x,y,z) = \\dfrac{\\xi_0 \\xi_1}{(1-\\xi_4)^2}((1-\\xi_4-2\\xi_0)(1-\\xi_4-2\\xi_1) -\\xi_4(1-\\xi_4)), \\\\\n"
@@ -1497,70 +1501,70 @@ msgid ""
 "\\end{array}"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1426
+#: ../source/userdoc/appendixA.rst:1427
 msgid ""
 "Continuous Lagrange element of order 0, 1 or 2 "
 "``\"FEM_PYRAMID_LAGRANGE(K)\"``"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1438 ../source/userdoc/appendixA.rst:1476
+#: ../source/userdoc/appendixA.rst:1439 ../source/userdoc/appendixA.rst:1477
 msgid ":math:`0`"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1456 ../source/userdoc/appendixA.rst:1494
+#: ../source/userdoc/appendixA.rst:1457 ../source/userdoc/appendixA.rst:1495
 msgid ":math:`14`"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1464
+#: ../source/userdoc/appendixA.rst:1465
 msgid ""
 "Discontinuous Lagrange element of order 0, 1 or 2 "
 "``\"FEM_PYRAMID_DISCONTINUOUS_LAGRANGE(K)\"``"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1507
+#: ../source/userdoc/appendixA.rst:1508
 msgid ""
 "Lagrange element on a tetrahedron with additional internal bubble function"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1521
+#: ../source/userdoc/appendixA.rst:1522
 msgid ":math:`P_1` with additional bubble function, 5 d.o.f., :math:`C^0`"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1522
+#: ../source/userdoc/appendixA.rst:1523
 msgid ":math:`P_2` with additional bubble function, 11 d.o.f., :math:`C^0`"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1523
+#: ../source/userdoc/appendixA.rst:1524
 msgid ":math:`P_3` with additional bubble function, 21 d.o.f., :math:`C^0`"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1527
+#: ../source/userdoc/appendixA.rst:1528
 msgid ""
 ":math:`P_K` Lagrange element with an additional internal bubble function "
 "``\"FEM_PK_WITH_CUBIC_BUBBLE(3, K)\"``"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1541
+#: ../source/userdoc/appendixA.rst:1542
 msgid ":math:`5`, :math:`11` or :math:`21`"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1554
+#: ../source/userdoc/appendixA.rst:1555
 msgid ""
 ":math:`P_1` Lagrange element on a tetrahedron with additional bubble "
 "function on face 0, 5 d.o.f., :math:`C^0`"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1558
+#: ../source/userdoc/appendixA.rst:1559
 msgid ""
 "Lagrange :math:`P_1` element with an additional bubble function on face 0 "
 "``\"FEM_P1_BUBBLE_FACE(3)\"``"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1587
+#: ../source/userdoc/appendixA.rst:1588
 msgid "Hermite element on a tetrahedron, :math:`P_3`, 20 d.o.f., :math:`C^0`"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1591
+#: ../source/userdoc/appendixA.rst:1592
 msgid ""
 "\\begin{array}{ll}\n"
 "\\widehat{\\varphi}_{0}(x,y) = 1 - 3x^2 - 13xy - 13xz - 3y^2 - 13yz - 3z^2 + 2x^3 + 13x^2y + 13x^2z & \\\\\n"
@@ -1587,36 +1591,36 @@ msgid ""
 "\\end{array}"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1617
+#: ../source/userdoc/appendixA.rst:1618
 msgid ""
-"This element is not :math:`\\tau`-equivalent (The matrix :math:`M` is not "
+"This element is not :math:`\\tau`-equivalent (the matrix :math:`M` is not "
 "equal to identity). On the real element linear combinations of "
 ":math:`\\widehat{\\varphi}_8`, :math:`\\widehat{\\varphi}_{12}` and "
 ":math:`\\widehat{\\varphi}_{16}` are used to match the gradient on the "
-"corresponding vertex. Idem on the other vertices."
+"corresponding vertex. The same holds for the other vertices."
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1622
+#: ../source/userdoc/appendixA.rst:1623
 msgid "Hermite element on a tetrahedron ``\"FEM_HERMITE(3)\"``"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1636
+#: ../source/userdoc/appendixA.rst:1637
 msgid ":math:`20`"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1651
+#: ../source/userdoc/appendixA.rst:1652
 msgid "Tetrahedron Morley element, :math:`P_2`, 10 d.o.f., discontinuous"
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1654
+#: ../source/userdoc/appendixA.rst:1655
 msgid ""
-"This element is not :math:`\\tau`-equivalent (The matrix :math:`M` is not "
+"This element is not :math:`\\tau`-equivalent (the matrix :math:`M` is not "
 "equal to identity). It has one Lagrange degree of freedom per edge and one "
 "normal derivative degree of freedom per face. In particular, it can be used "
 "for non-conforming discretization of fourth order problems, despite the fact"
-" that it is not :math:`{\\cal C}^1` neither :math:`{\\cal C}^0`."
+" that it is neither :math:`{\\cal C}^1` nor :math:`{\\cal C}^0`."
 msgstr ""
 
-#: ../source/userdoc/appendixA.rst:1658
+#: ../source/userdoc/appendixA.rst:1659
 msgid "Morley element on a tetrahedron ``\"FEM_MORLEY(3)\"``"
 msgstr ""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 07:00+0000\n"
+"POT-Creation-Date: 2026-12-08 10:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,7 +21,7 @@ msgid "Small strain plasticity"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:16
-msgid "A framework for the approximation of plasticity models in |gf|. See in :file:`src/getfem_plasticity.cc` and :file:`interface/src/gf_model_set.cc` for the brick implementation and to extend the implementation to new plasticity models."
+msgid "This section describes a framework for the approximation of plasticity models in |gf|. See :file:`src/getfem_plasticity.cc` and :file:`interface/src/gf_model_set.cc` for the brick implementation and to extend it to new plasticity models."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:20
@@ -65,7 +65,7 @@ msgid "\\alpha : \\Omega \\rightarrow \\rm I\\hspace{-0.15em}R^{d_{\\alpha}},\n"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:42
-msgid "a vector field of :math:`d_{\\alpha}` strain type internal variables (:math:`d_{\\alpha} = 0` if no internal variables are considered). We consider also a free energy potential"
+msgid "a vector field of :math:`d_{\\alpha}` strain type internal variables (:math:`d_{\\alpha} = 0` if no internal variables are considered). We also consider a free energy potential"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:44
@@ -75,7 +75,7 @@ msgid "\\psi(\\varepsilon^e, \\alpha),\n"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:47
-msgid "such that corresponding stress type variables are determined by"
+msgid "such that the corresponding stress type variables are determined by"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:49
@@ -111,7 +111,7 @@ msgid "Plastic potential, yield function and plastic flow rule"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:69
-msgid "Plastic yielding is supposed to occur when the stress attains a critical value. This limit is determined by a yield function :math:`f(\\sigma, A)` and the condition"
+msgid "Plastic yielding is assumed to occur when the stress reaches a critical value. This limit is determined by a yield function :math:`f(\\sigma, A)` and the condition"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:71
@@ -125,7 +125,7 @@ msgid "The surface :math:`f(\\sigma, A) = 0` is the yield surface where the plas
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:75
-msgid "Let us also consider the plastic potential :math:`\\Psi(\\sigma, A)`, (convex with respect to its both variables) which determines the plastic flow direction in the sense that the flow rule is defined as"
+msgid "Let us also consider the plastic potential :math:`\\Psi(\\sigma, A)`, (convex with respect to both its variables) which determines the plastic flow direction in the sense that the flow rule is defined as"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:77
@@ -165,15 +165,15 @@ msgid "\\left| \\begin{array}{l}\n"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:98
-msgid "for :math:`u_0, \\mathrm{v}_0, \\varepsilon^p_0, \\alpha_0` being initial values and :math:`f` and :math:`g` being prescribed forces in the interior of domain :math:`\\Omega` and on the part of the boundary :math:`\\Gamma_N`."
+msgid "for :math:`u_0, \\mathrm{v}_0, \\varepsilon^p_0, \\alpha_0` being initial values and :math:`f` and :math:`g` being prescribed forces in the interior of the domain :math:`\\Omega` and on the part of the boundary :math:`\\Gamma_N`."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:100
-msgid "Note that plasticity models are often applied on quasi-static problems which correspond to the term :math:`\\rho \\ddot{u}` being neglected."
+msgid "Note that plasticity models are often applied to quasi-static problems, which corresponds to the term :math:`\\rho \\ddot{u}` being neglected."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:102
-msgid "Given a time step :math:`\\Delta t = t_{n+1} -t_n`, from time :math:`t_n` to :math:`t_{n+1}`, we will denote in the sequel :math:`u_n, \\varepsilon^p_n  \\mbox{ and } \\alpha_n` the approximations at time :math:`t_n` of :math:`u(t_n), \\varepsilon^p_n(t_n) \\mbox{ and } \\alpha(t_n)` respectively. These approximations correspond to the chosen time integration scheme (for instance one of the proposed schemes in :ref:`ud-model-time-integration`) which can be different than the time integration scheme used for the integration of the flow rule (see below)."
+msgid "Given a time step :math:`\\Delta t = t_{n+1} -t_n`, from time :math:`t_n` to :math:`t_{n+1}`, we denote in the sequel :math:`u_n, \\varepsilon^p_n \\mbox{ and } \\alpha_n` the approximations at time :math:`t_n` of :math:`u(t_n), \\varepsilon^p_n(t_n) \\mbox{ and } \\alpha(t_n)` respectively. These approximations correspond to the chosen time integration scheme (for instance one of the proposed schemes in :ref:`ud-model-time-integration`) which can be different from the time integration scheme used for the integration of the flow rule (see below)."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:106
@@ -181,11 +181,11 @@ msgid "Flow rule integration"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:108
-msgid "The plastic flow rule has to be integrated with its own time integration scheme. Among standards schemes, the backward Euler scheme, the :math:`\\theta`-scheme (or generalized trapezoidal rule) and the generalized mid-point scheme are the most commonly used in that context. We make here the choice of the :math:`\\theta`-scheme (:math:`\\theta = 1` corresponds to the backward Euler scheme as a special case)."
+msgid "The plastic flow rule has to be integrated with its own time integration scheme. Among standard schemes, the backward Euler scheme, the :math:`\\theta`-scheme (or generalized trapezoidal rule) and the generalized mid-point scheme are the most commonly used in that context. We make here the choice of the :math:`\\theta`-scheme (:math:`\\theta = 1` corresponds to the backward Euler scheme as a special case)."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:111
-msgid "Let :math:`u_{n+1}` be the displacement at the considered time step and  :math:`u_{n}` at the previous one."
+msgid "Let :math:`u_{n+1}` be the displacement at the considered time step and :math:`u_{n}` at the previous one."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:113
@@ -205,7 +205,8 @@ msgid "\\alpha_{n+1} - \\alpha_n = -(1-\\theta)\\Delta t \\gamma_n \\dfrac{\\par
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:121
-msgid "with the complementary condition"
+#: ../source/userdoc/model_plasticity_small_strain.rst:456
+msgid "with the complementarity condition"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:123
@@ -215,11 +216,11 @@ msgid "f(\\sigma_{n+1}, A_{n+1}) \\le 0, ~~~ \\gamma_{n+1} \\ge 0, ~~~ f(\\sigma
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:125
-msgid "where :math:`0 < \\theta \\le 1` is the parameter of the :math:`\\theta`-scheme. We exclude :math:`\\theta = 0` because we will not consider explicit integration of plasticity. Let us recall that :math:`\\theta = 1` corresponds to the backward Euler scheme and :math:`\\theta = 1/2` to the Crank-Nicolson scheme (or trapezoidal rule) which is a second order consistent scheme. Note that the complementarity condition for the quantities at time step :math:`n` is prescribed at the previous time step (:math:`\\sigma_{n}, \\alpha_n, \\mbox{and } \\gamma_n` are supposed to be already determined)."
+msgid "where :math:`0 < \\theta \\le 1` is the parameter of the :math:`\\theta`-scheme. We exclude :math:`\\theta = 0` because we do not consider explicit integration of plasticity. Let us recall that :math:`\\theta = 1` corresponds to the backward Euler scheme and :math:`\\theta = 1/2` to the Crank-Nicolson scheme (or trapezoidal rule) which is a second order consistent scheme. Note that the complementarity condition for the quantities at time step :math:`n` is prescribed at the previous time step (:math:`\\sigma_{n}, \\alpha_n, \\mbox{and } \\gamma_n` are supposed to be already determined)."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:127
-msgid "A solution would be to solve the whole problem with all the unknowns, that is :math:`u_{n+1},  \\gamma_{n+1}, \\varepsilon^p_{n+1} \\mbox{ and } A_{n+1}`. This is of course possible but would be a rather expensive strategy because of the resulting high number of degrees of freedom. A classical strategy (the return mapping one for instance, see [SO-PE-OW2008]_ or the closest point projection one) consists in integrating locally the plastic flow on each Gauss point of the considered integration method separately, or more precisely to consider on each Gauss point the maps"
+msgid "A solution would be to solve the whole problem with all the unknowns, that is :math:`u_{n+1}, \\gamma_{n+1}, \\varepsilon^p_{n+1} \\mbox{ and } A_{n+1}`. This is of course possible but would be a rather expensive strategy because of the resulting high number of degrees of freedom. A classical strategy (the return mapping one for instance, see [SO-PE-OW2008]_ or the closest point projection one) consists in integrating the plastic flow locally on each Gauss point of the considered integration method separately, or more precisely in considering on each Gauss point the maps"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:129
@@ -239,11 +240,11 @@ msgid "\\zeta_n = \\varepsilon^p_{n} + (1-\\theta)\\Delta t \\gamma_n \\dfrac{\\
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:143
-msgid "This means in particular that :math:`(\\varepsilon^p_{n+1}, \\alpha_{n+1}) = ({\\mathscr E}^p(u_{n+1},  \\zeta_n, \\eta_n), {\\mathscr A}(u_{n+1}, \\zeta_{n}, \\eta_n))` is the solution to equations :eq:`thetascheme1` and :eq:`thetascheme2`. Both these maps and their tangent moduli (usually called consistent tangent moduli) are then used in the global solve of the problem with a Newton method and for :math:`u_{n+1}` the unique remaining variable. The advantage of the return mapping strategy is that the unique variable of the global solve is the displacement :math:`u_{n+1}`. A nonlinear solve on each Gauss point is often necessary which is usually performed with a local Newton method."
+msgid "This means in particular that :math:`(\\varepsilon^p_{n+1}, \\alpha_{n+1}) = ({\\mathscr E}^p(u_{n+1},  \\zeta_n, \\eta_n), {\\mathscr A}(u_{n+1}, \\zeta_{n}, \\eta_n))` is the solution to equations :eq:`thetascheme1` and :eq:`thetascheme2`. Both these maps and their tangent moduli (usually called consistent tangent moduli) are then used in the global solve of the problem with a Newton method and for :math:`u_{n+1}` the unique remaining variable. The advantage of the return mapping strategy is that the unique variable of the global solve is the displacement :math:`u_{n+1}`. A nonlinear solve on each Gauss point is often necessary; it is usually performed with a local Newton method."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:145
-msgid "In |gf| we propose both the return mapping strategy and also an alternative strategy developed below which is mainly inspired from  [PO-NI2016]_,  [SE-PO-WO2015]_ and [HA-WO2009]_ and allow more simple tangent moduli. It consists in keeping (a multiple of) :math:`\\gamma_{n+1}` as an additional unknown with respect to :math:`u_{n+1}`. As we will see, this will allow a more generic treatment of the yield functions, the price for the simplicity being this additional unknown scalar field."
+msgid "In |gf| we propose both the return mapping strategy and also an alternative strategy developed below which is mainly inspired by [PO-NI2016]_, [SE-PO-WO2015]_ and [HA-WO2009]_ and leads to simpler tangent moduli. It consists in keeping (a multiple of) :math:`\\gamma_{n+1}` as an additional unknown with respect to :math:`u_{n+1}`. As we will see, this allows a more generic treatment of the yield functions, the price for the simplicity being this additional unknown scalar field."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:147
@@ -279,7 +280,7 @@ msgid "f(\\sigma_{n+1}, A_{n+1}) \\le 0, ~~~ \\xi_{n+1} \\ge 0, ~~~ f(\\sigma_{n
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:163
-msgid "For :math:`u_{n+1} \\mbox{ and } \\xi_{n+1}` be given, we define the two maps"
+msgid "For given :math:`u_{n+1} \\mbox{ and } \\xi_{n+1}`, we define the two maps"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:165
@@ -289,11 +290,11 @@ msgid "\\tilde{\\mathscr E}^p : (u_{n+1}, \\theta \\Delta t \\xi_{n+1}, \\zeta_{
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:171
-msgid "where the pair :math:`(\\varepsilon^p_{n+1}, \\alpha_{n+1}) = (\\tilde{\\mathscr E}^p(u_{n+1}, \\theta \\xi_{n+1}, \\zeta_{n}, \\eta_n), \\tilde{\\mathscr A}(u_{n+1}, \\theta \\xi_{n+1}, \\zeta_{n}, \\eta_n))` is the solution to equations :eq:`flowrule1`, :eq:`flowrule2` (without the consideration of  :eq:`flowrule3`). We will see later, that, at least for simple isotropic plastic flow rules, these maps have a simple expression, even sometimes a linear one with respect to :math:`u_{n+1}`."
+msgid "where the pair :math:`(\\varepsilon^p_{n+1}, \\alpha_{n+1}) = (\\tilde{\\mathscr E}^p(u_{n+1}, \\theta \\xi_{n+1}, \\zeta_{n}, \\eta_n), \\tilde{\\mathscr A}(u_{n+1}, \\theta \\xi_{n+1}, \\zeta_{n}, \\eta_n))` is the solution to equations :eq:`flowrule1`, :eq:`flowrule2` (without considering :eq:`flowrule3`). We will see later that, at least for simple isotropic plastic flow rules, these maps have a simple expression, even sometimes a linear one with respect to :math:`u_{n+1}`."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:173
-msgid "Still :math:`u_{n+1} \\mbox{ and } \\xi_{n+1}` be given the stress :math:`\\sigma_{n+1}` reads"
+msgid "For the same given :math:`u_{n+1} \\mbox{ and } \\xi_{n+1}`, the stress :math:`\\sigma_{n+1}` reads"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:175
@@ -329,7 +330,7 @@ msgid "\\int_{\\Omega} (f(\\sigma_{n+1} + (-f(\\sigma_{n+1}, A_{n+1}) - \\xi_{n+
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:187
-msgid "NOTE : The notation :math:`\\Delta \\xi_{n+1} = \\Delta t \\xi_{n+1}` is often used in the literature. The choice here is to preserve the distinction between the two quantities, mainly because of the possible use of adaptative time step : when the time step is changing, the value :math:`\\xi_n` has to be multiplied by the new time step, so that it is preferable to store :math:`\\xi_n` instead of :math:`\\Delta \\xi_{n}` when using the :math:`\\theta`-scheme."
+msgid "NOTE: The notation :math:`\\Delta \\xi_{n+1} = \\Delta t \\xi_{n+1}` is often used in the literature. The choice here is to preserve the distinction between the two quantities, mainly because of the possible use of an adaptive time step: when the time step changes, the value :math:`\\xi_n` has to be multiplied by the new time step, so that it is preferable to store :math:`\\xi_n` instead of :math:`\\Delta \\xi_{n}` when using the :math:`\\theta`-scheme."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:191
@@ -337,7 +338,7 @@ msgid "Plane strain approximation"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:193
-msgid "A plane strain approximation is a 2D problem which corresponds to the deformation of a long cylindrical object where the strain in the length direction (assumed to be along the :math:`z` axis) is considered small compared to the ones in the other directions and is neglected. It result in a plane strain tensor of the form"
+msgid "A plane strain approximation is a 2D problem which corresponds to the deformation of a long cylindrical object where the strain in the length direction (assumed to be along the :math:`z` axis) is considered small compared to the ones in the other directions and is neglected. It results in a plane strain tensor of the form"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:195
@@ -357,7 +358,7 @@ msgid "\\bar{\\varepsilon}(u) =  \\left(\\hspace{-0.5em}\\begin{array}{cc} \\var
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:201
-msgid "the non neglected components of the strain tensor. In the decomposition of plastic and elastic part of the strain tensor, we assume"
+msgid "the non-neglected components of the strain tensor. In the decomposition of the strain tensor into plastic and elastic parts, we assume"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:204
@@ -377,7 +378,7 @@ msgid "\\varepsilon^e_{3,3} + \\varepsilon^p_{3,3} = \\varepsilon_{3,3} = 0.\n"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:210
-msgid "The adaptation to the plane strain approximation to plastic model is most of the time an  easy task. An isotropic linearized elastic response reads"
+msgid "The adaptation of a plastic model to the plane strain approximation is most of the time an easy task. An isotropic linearized elastic response reads"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:212
@@ -423,7 +424,7 @@ msgid "Plane stress approximation"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:231
-msgid "The plane stress approximation describe generally the 2D membrane deformation of a thin plate. It consist in prescribing the stress tensor to have only in-plane nonzero components, i.e."
+msgid "The plane stress approximation generally describes the 2D membrane deformation of a thin plate. It consists in prescribing the stress tensor to have only in-plane nonzero components, i.e."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:233
@@ -443,7 +444,7 @@ msgid "\\bar{\\sigma} =  \\left(\\hspace{-0.5em}\\begin{array}{cc} \\sigma_{1,1}
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:239
-msgid "the in-plane components of the stress tensor. For elastoplasticity, it consists generally to apply the 2D plastic flow rule, prescribing the out-plane components of the stress tensor to be zero with the additional variables :math:`\\varepsilon^e_{1,3}`, :math:`\\varepsilon^e_{2,3}`, :math:`\\varepsilon^e_{3,3}` being unknown (see for instance [SO-PE-OW2008]_)."
+msgid "the in-plane components of the stress tensor. For elastoplasticity, it generally consists in applying the 2D plastic flow rule, prescribing the out-of-plane components of the stress tensor to be zero with the additional variables :math:`\\varepsilon^e_{1,3}`, :math:`\\varepsilon^e_{2,3}`, :math:`\\varepsilon^e_{3,3}` being unknown (see for instance [SO-PE-OW2008]_)."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:241
@@ -496,11 +497,11 @@ msgid "Some classical laws"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:268
-msgid "Tresca : :math:`\\rho(\\sigma) \\le \\sigma_y` where :math:`\\rho(\\sigma)` spectral radius of the Cauchy stress tensor and :math:`\\sigma_y` the uniaxial yield stress (which may depend on some hardening internal variables)."
+msgid "Tresca: :math:`\\rho(\\sigma) \\le \\sigma_y` where :math:`\\rho(\\sigma)` is the spectral radius of the Cauchy stress tensor and :math:`\\sigma_y` the uniaxial yield stress (which may depend on some hardening internal variables)."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:270
-msgid "Von Mises :  :math:`\\|\\mbox{Dev}(\\sigma)\\| \\le \\sqrt{\\frac{2}{3}}\\sigma_y` where :math:`\\mbox{Dev}(\\sigma) = \\sigma - \\frac{1}{3}\\mbox{tr}(\\sigma)I` the deviatoric part of :math:`\\sigma` and :math:`\\|\\sigma\\| = \\sqrt{\\sigma:\\sigma}`."
+msgid "Von Mises: :math:`\\|\\mbox{Dev}(\\sigma)\\| \\le \\sqrt{\\frac{2}{3}}\\sigma_y` where :math:`\\mbox{Dev}(\\sigma) = \\sigma - \\frac{1}{3}\\mbox{tr}(\\sigma)I` is the deviatoric part of :math:`\\sigma` and :math:`\\|\\sigma\\| = \\sqrt{\\sigma:\\sigma}`."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:275
@@ -508,7 +509,7 @@ msgid "Perfect isotropic associated elastoplasticity with Von-Mises criterion (P
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:277
-msgid "There is no internal variables and we consider an isotropic elastic response. The flow rule reads"
+msgid "There are no internal variables and we consider an isotropic elastic response. The flow rule reads"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:279
@@ -591,7 +592,7 @@ msgid "2\\mu\\|B\\| \\le \\sqrt{\\frac{2}{3}}\\sigma_y,\n"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:312
-msgid "and :math:`\\xi_{n+1} = 0`, i.e. we are in the elastic case, or  :math:`\\|\\mbox{Dev}(\\sigma_{n+1})\\| =  \\sqrt{\\frac{2}{3}}` and one obtains"
+msgid "and :math:`\\xi_{n+1} = 0`, i.e. we are in the elastic case, or :math:`\\|\\mbox{Dev}(\\sigma_{n+1})\\| = \\sqrt{\\frac{2}{3}}\\sigma_y` and one obtains"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:314
@@ -632,7 +633,7 @@ msgid "**Plane strain approximation**"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:331
-msgid "The plane strain approximation has the same expression replacing the 3D strain tensors by the in-plane ones :math:`\\bar{\\varepsilon}^p` and  :math:`\\bar{\\varepsilon}(u_{n+1})`."
+msgid "The plane strain approximation has the same expression replacing the 3D strain tensors by the in-plane ones :math:`\\bar{\\varepsilon}^p` and :math:`\\bar{\\varepsilon}(u_{n+1})`."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:333
@@ -774,7 +775,7 @@ msgid "\\eta_n  = \\alpha_n+(1-\\theta)\\sqrt{\\dfrac{2}{3}}\\Delta t \\xi_n \\|
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:392
-msgid "Note that the isotropic hardening modulus do not intervene in :math:`\\tilde{\\mathscr E}^p(u_{n+1}, \\theta \\Delta \\xi, \\varepsilon^p_{n})` but only in :math:`f(\\sigma, A)`."
+msgid "Note that the isotropic hardening modulus does not appear in :math:`\\tilde{\\mathscr E}^p(u_{n+1}, \\theta \\Delta \\xi, \\varepsilon^p_{n})` but only in :math:`f(\\sigma, A)`."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:396
@@ -839,7 +840,7 @@ msgid "\\beta = \\dfrac{1}{\\|B\\|(2\\mu+\\frac{2}{3}(H_k+H_i))}\\left(\\|B\\|-\
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:421
-msgid "which directly gives :math:`{\\mathscr E}^p(u_{n+1}, \\zeta_n, \\eta_n)` and :math:`{\\mathscr A}(u_{n+1}, \\zeta_n, \\eta_n)` thanks to :eq:`hardeningepsalp`. The multiplier :math:`\\xi_{n+1}` being given by"
+msgid "which directly gives :math:`{\\mathscr E}^p(u_{n+1}, \\zeta_n, \\eta_n)` and :math:`{\\mathscr A}(u_{n+1}, \\zeta_n, \\eta_n)` thanks to :eq:`hardeningepsalp`. The multiplier :math:`\\xi_{n+1}` is given by"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:423
@@ -849,7 +850,7 @@ msgid "\\xi_{n+1} = \\dfrac{1}{(2(\\mu+H_k/3))\\theta\\Delta t}(\\dfrac{1}{\\del
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:428
-msgid "Still denoting  :math:`\\delta = \\dfrac{1}{1+2(\\mu+H_k/3)\\theta\\Delta t\\xi_{n+1}}`, :math:`\\beta = \\dfrac{1-\\delta}{2(\\mu+H_k/3)}`, :math:`B = 2\\mu\\mbox{Dev}(\\varepsilon(u_{n+1}))-2(\\mu+H_k/3)\\zeta_n` and :math:`\\overline{B} = 2\\mu\\overline{Dev}(\\bar{\\varepsilon}(u_{n+1}))-2(\\mu+H_k/3)\\bar{\\zeta}_n` its in-plane part, one has"
+msgid "Still denoting :math:`\\delta = \\dfrac{1}{1+2(\\mu+H_k/3)\\theta\\Delta t\\xi_{n+1}}`, :math:`\\beta = \\dfrac{1-\\delta}{2(\\mu+H_k/3)}`, :math:`B = 2\\mu\\mbox{Dev}(\\varepsilon(u_{n+1}))-2(\\mu+H_k/3)\\zeta_n` and :math:`\\overline{B} = 2\\mu\\overline{Dev}(\\bar{\\varepsilon}(u_{n+1}))-2(\\mu+H_k/3)\\bar{\\zeta}_n` its in-plane part, one has"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:430
@@ -875,7 +876,7 @@ msgid "The yield condition still reads"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:443
-msgid "and for the elimination of the multiplier, :math:`\\beta` has the same expression as in the previous section adapting the value of :math:`\\|B\\|`. The expressions of :math:`\\bar{\\zeta}_n` and :math:`\\eta_n` have to be adapted accordingly."
+msgid "and for the elimination of the multiplier, :math:`\\beta` has the same expression as in the previous section with the adapted value of :math:`\\|B\\|`. The expressions of :math:`\\bar{\\zeta}_n` and :math:`\\eta_n` have to be adapted accordingly."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:450
@@ -892,10 +893,6 @@ msgid "\\Psi(\\sigma) = f(\\sigma)  = \\left\\|\\mbox{Dev}\\left(\\sigma - c_1\\
 ""
 msgstr ""
 
-#: ../source/userdoc/model_plasticity_small_strain.rst:456
-msgid "with the complementarity condition"
-msgstr ""
-
 #: ../source/userdoc/model_plasticity_small_strain.rst:458
 msgid "\\delta \\ge 0, \\|\\varepsilon^p\\| \\le c_3,  \\delta (\\|\\varepsilon^p\\|-c_3) = 0,\n"
 "\n"
@@ -903,7 +900,7 @@ msgid "\\delta \\ge 0, \\|\\varepsilon^p\\| \\le c_3,  \\delta (\\|\\varepsilon^
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:461
-msgid "where :math:`c_1, c_2 \\mbox{ and } c_3` are some physical parameters. Note that :math:`\\dfrac{\\varepsilon^p}{\\|\\varepsilon^p\\|}` has to be understood to be the whole unit ball for :math:`\\varepsilon^p = 0`."
+msgid "where :math:`c_1, c_2 \\mbox{ and } c_3` are some physical parameters. Note that :math:`\\dfrac{\\varepsilon^p}{\\|\\varepsilon^p\\|}` has to be understood as the whole unit ball for :math:`\\varepsilon^p = 0`."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:464
@@ -915,7 +912,7 @@ msgid "Elasto-plasticity bricks"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:474
-msgid "See the test programs :file:`tests/plasticity.cc`, :file:`interface/tests/matlab/demo_plasticity.m`, :file:`interface/tests/matlab/demo_plasticity.py` and in :file:`contrib/test_plasticity`."
+msgid "See the test programs :file:`tests/plasticity.cc`, :file:`interface/tests/matlab-octave/demo_plasticity.m`, :file:`interface/tests/python/demo_plasticity.py` and those in :file:`contrib/test_plasticity`."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:477
@@ -923,7 +920,7 @@ msgid "Generic brick"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:479
-msgid "There are two versions of the generic brick. A first one when the plastic multiplier is kept as a variable of the problem where the added term is of the form:"
+msgid "There are two versions of the generic brick. In the first one, the plastic multiplier is kept as a variable of the problem and the added term is of the form:"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:481
@@ -933,7 +930,7 @@ msgid "\\int_{\\Omega} \\sigma_{n+1} : \\nabla \\delta u dx +   \\int_{\\Omega} 
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:483
-msgid "with :math:`r > 0` having a specific value chosen by the brick (in terms of the elasticity coefficients), and when the return mapping strategy is selected (plastic multiplier is just a data), just the added term:"
+msgid "with :math:`r > 0` having a specific value chosen by the brick (in terms of the elasticity coefficients), In the second one, the return mapping strategy is selected (the plastic multiplier is just a data) and the added term is just:"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:485
@@ -947,7 +944,7 @@ msgid "The function which adds the brick to a model `md` is ::"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:495
-msgid "where `lawname` is the name of an implemented plastic law, `unknowns_type` indicates the choice between a discretization where the plastic multiplier is an unknown of the problem or (return mapping approach) just a data of the model stored for the next iteration. Remember that in both cases, a multiplier is stored anyway. `varnames` is a set of variable and data names with length which may depend on the plastic law (at least the displacement, the plastic multiplier and the plastic strain). `params` is a list of expressions for the parameters (at least elastic coefficients and the yield stress). These expressions can be some data names (or even variable names) of the model but can also be any scalar valid expression of GWFL, the generic weak form language (such as \"1/2\", \"2+sin(X[0])\", \"1+Norm(v)\" ...). The last two parameters optionally provided in `params` are the `theta` parameter of the `theta`-scheme (generalized trapezoidal rule) used for the plastic strain integration and the time-step`dt`. The default value for `theta` if omitted is 1, which corresponds to the classical Backward Euler scheme which is first order consistent. `theta=1/2` corresponds to the Crank-Nicolson scheme (trapezoidal rule) which is second order consistent. Any value between 1/2 and 1 should be a valid value. The default value of `dt` is 'timestep' which simply indicates the time step defined in the model (by md.set_time_step(dt)). Alternatively it can be any expression (data name, constant value ...). The time step can be altered from one iteration to the next one. `region` is a mesh region."
+msgid "where `lawname` is the name of an implemented plastic law, `unknowns_type` indicates the choice between a discretization where the plastic multiplier is an unknown of the problem and one where it is just a data of the model (return mapping approach) stored for the next iteration. Remember that in both cases, a multiplier is stored anyway. `varnames` is a set of variable and data names whose length may depend on the plastic law (at least the displacement, the plastic multiplier and the plastic strain). `params` is a list of expressions for the parameters (at least elastic coefficients and the yield stress). These expressions can be some data names (or even variable names) of the model but can also be any scalar valid expression of GWFL, the generic weak form language (such as \"1/2\", \"2+sin(X(1))\", \"1+Norm(v)\" ...). The last two parameters optionally provided in `params` are the `theta` parameter of the `theta`-scheme (generalized trapezoidal rule) used for the plastic strain integration and the time step `dt`. The default value for `theta` is 1, which corresponds to the classical backward Euler scheme which is first order consistent. `theta=1/2` corresponds to the Crank-Nicolson scheme (trapezoidal rule) which is second order consistent. Any value between 1/2 and 1 should be a valid value. The default value of `dt` is 'timestep' which simply indicates the time step defined in the model (by md.set_time_step(dt)). Alternatively it can be any expression (data name, constant value ...). The time step can be altered from one iteration to the next one. `region` is a mesh region."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:519
@@ -955,7 +952,7 @@ msgid "The available plasticity laws are:"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:521
-msgid "\"Prandtl Reuss\" (or \"isotropic perfect plasticity\"). Isotropic elasto-plasticity with no hardening. The variables are the displacement, the plastic multiplier and the plastic strain. The displacement should be a variable and have a corresponding data having the same name preceded by \"Previous\\_\" corresponding to the displacement at the previous time step (typically \"u\" and \"Previous_u\"). The plastic multiplier should also have two versions (typically \"xi\" and \"Previous_xi\") the first one being defined as data if `unknowns_type = DISPLACEMENT_ONLY` or as a variable if `unknowns_type = DISPLACEMENT_AND_PLASTIC_MULTIPLIER`. The plastic strain should represent a n x n data tensor field stored on mesh_fem or (preferably) on an im_data (corresponding to `mim`). The data are the first Lame coefficient, the second one (shear modulus) and the uniaxial yield stress. IMPORTANT: Note that this law implements the 3D expressions. If it is used in 2D, the expressions are just transposed to the 2D. For the plane strain approximation, see below."
+msgid "\"Prandtl Reuss\" (or \"isotropic perfect plasticity\"). Isotropic elasto-plasticity with no hardening. The variables are the displacement, the plastic multiplier and the plastic strain. The displacement should be a variable and have a corresponding data having the same name preceded by \"Previous\\_\" corresponding to the displacement at the previous time step (typically \"u\" and \"Previous_u\"). The plastic multiplier should also have two versions (typically \"xi\" and \"Previous_xi\") the first one being defined as data if `unknowns_type = DISPLACEMENT_ONLY` or as a variable if `unknowns_type = DISPLACEMENT_AND_PLASTIC_MULTIPLIER`. The plastic strain should represent an n x n data tensor field stored on a mesh_fem or (preferably) on an im_data (corresponding to `mim`). The data are the first Lame coefficient, the second one (shear modulus) and the uniaxial yield stress. IMPORTANT: Note that this law implements the 3D expressions. If it is used in 2D, the expressions are just transposed to 2D. For the plane strain approximation, see below."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:537
@@ -971,15 +968,15 @@ msgid "\"plane strain Prandtl Reuss linear hardening\" (or \"plane strain isotro
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:555
-msgid "IMPORTANT : remember that `small_strain_elastoplasticity_next_iter` has to be called at the end of each time step, before the next one (and before any post-treatment : this sets the value of the plastic strain and plastic multiplier)."
+msgid "IMPORTANT: remember that `small_strain_elastoplasticity_next_iter` has to be called at the end of each time step, before the next one (and before any post-processing: this sets the value of the plastic strain and plastic multiplier)."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:560
-msgid "Additionally, the following function allow to pass from a time step to another for the small strain plastic brick: ::"
+msgid "Additionally, the following function moves from one time step to the next for the small strain plastic brick: ::"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:567
-msgid "The parameters have to be exactly the same as the ones of the `add_small_strain_elastoplasticity_brick`,  so see the documentation of this function for any explanations. Basically, this brick computes the plastic strain and the plastic multiplier and stores them for the next step. Additionally, it copies the computed displacement to the data that stores the displacement of the previous time step (typically \"u\" to \"Previous\\_u\"). It has to be called before any use of `compute_small_strain_elastoplasticity_Von_Mises`."
+msgid "The parameters have to be exactly the same as the ones of the `add_small_strain_elastoplasticity_brick`, so see the documentation of this function for any explanations. Basically, this function computes the plastic strain and the plastic multiplier and stores them for the next step. Additionally, it copies the computed displacement to the data that stores the displacement of the previous time step (typically \"u\" to \"Previous\\_u\"). It has to be called before any use of `compute_small_strain_elastoplasticity_Von_Mises`."
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:577
@@ -987,5 +984,5 @@ msgid "The function ::"
 msgstr ""
 
 #: ../source/userdoc/model_plasticity_small_strain.rst:586
-msgid "computes the Von Mises stress field with respect to a small strain elastoplasticity term, approximated on `mf_vm`, and stores the result into `VM`.  All other parameters have to be exactly the same as for `add_small_strain_elastoplasticity_brick`. Remember that `small_strain_elastoplasticity_next_iter` has to be called before any call of this function."
+msgid "computes the Von Mises stress field with respect to a small strain elastoplasticity term, approximated on `mf_vm`, and stores the result into `VM`. All other parameters have to be exactly the same as for `add_small_strain_elastoplasticity_brick`. Remember that `small_strain_elastoplasticity_next_iter` has to be called before any call of this function."
 msgstr ""

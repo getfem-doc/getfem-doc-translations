@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 06:18+0000\n"
+"POT-Creation-Date: 2026-12-08 10:20+0000\n"
 "PO-Revision-Date: 2018-07-16 07:07+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -23,16 +23,16 @@ msgstr ""
 
 #: ../source/userdoc/export.rst:12
 msgid ""
-"There are essentially four ways to view the result of getfem computations:"
+"There are essentially four ways to view the results of |gf| computations:"
 msgstr ""
 
 #: ../source/userdoc/export.rst:14
-msgid "Scilab, Octave or Matlab, with the interface."
+msgid "Python, Scilab, Octave or Matlab, with the interfaces."
 msgstr ""
 
 #: ../source/userdoc/export.rst:15
 msgid ""
-"The open-source Paraview, Mayavi2, PyVista or any other VTK/VTU file viewer."
+"The open-source ParaView, Mayavi2, PyVista or any other VTK/VTU file viewer."
 msgstr ""
 
 #: ../source/userdoc/export.rst:16
@@ -44,42 +44,43 @@ msgid "The open-source Gmsh program."
 msgstr ""
 
 #: ../source/userdoc/export.rst:19
-msgid "The objects that can be exported are, |m|, |mf| objects, and |smsl|."
+msgid ""
+"The objects which can be exported are |m| and |mf| objects, and |smsl|."
 msgstr ""
 
 #: ../source/userdoc/export.rst:22
-msgid "Saving mesh and mesh_fem objects for the Matlab interface"
+msgid "Saving mesh and mesh_fem objects for the interfaces"
 msgstr ""
 
 #: ../source/userdoc/export.rst:24
 msgid ""
 "If you have installed the Scilab, Octave or Matlab interface, you can simply"
-" use ``mesh_fem::write_to_file`` and save the solution as a plain text file,"
-" and then, load them with the interface. For example, supposing you have a "
-"solution ``U`` on a |mf| ``mf``,::"
+" use ``mesh_fem::write_to_file``, save the solution as a plain text file, "
+"and then load them with the interface. For example, assuming you have a "
+"solution ``U`` on a |mf| ``mf``::"
 msgstr ""
 
 #: ../source/userdoc/export.rst:36
-msgid "and then, under Scilab, Octave or Matlab:"
+msgid "and then, in Scilab, Octave or Matlab:"
 msgstr ""
 
 #: ../source/userdoc/export.rst:44
-msgid "See the getfem-matlab interface documentation for more details."
+msgid "See the documentation of the Matlab interface for more details."
 msgstr ""
 
 #: ../source/userdoc/export.rst:46
 msgid ""
 "Four file formats are supported for export: the `VTK`_ and `VTU`_ file "
-"formats, the`OpenDX`_ file format and the `Gmsh`_ post-processing file "
-"format. All four can be used for exporting either a |gf_m| or |gf_mf|, and "
-"all except `VTU`_ can be used for exporting the more versatile |gf_smsl|. "
-"The corresponding four classes: |gf_vtk_export|, |gf_vtu_export|, "
-"|gf_dx_export| and |gf_pos_export| are contained in the file "
+"formats, the `OpenDX`_ file format and the `Gmsh`_ post-processing file "
+"format. All four can be used to export either a |gf_m| or a |gf_mf|, and all"
+" except `VTU`_ can be used to export the more versatile |gf_smsl|. The "
+"corresponding four classes |gf_vtk_export|, |gf_vtu_export|, |gf_dx_export| "
+"and |gf_pos_export| are contained in the file "
 ":file:`getfem/getfem_export.h`."
 msgstr ""
 
 #: ../source/userdoc/export.rst:54
-msgid "Examples of use can be found in the examples of the tests directory."
+msgid "Examples of use can be found in the programs of the tests directory."
 msgstr ""
 
 #: ../source/userdoc/export.rst:59
@@ -88,24 +89,24 @@ msgstr ""
 
 #: ../source/userdoc/export.rst:61
 msgid ""
-"|gf| provides \"slicers\" objects which are dedicated to generating post-"
-"treatment data from meshes and solutions. These slicers, defined in the file"
-" :file:`getfem/getfem_mesh_slicers.h` take a |m| (and sometimes a |mf| with "
-"a solution field) on input, and produce a set of simplices after applying "
-"some operations such as *intersection with a plane*, *extraction of the mesh"
-" boundary*, *refinement of each convex*, *extraction of isosurfaces*, etc. "
-"The output of these slicers can be stored in a |gf_smsl| object (see the "
-"file :file:`getfem/getfem_mesh_slice.h`). A |smsl| object may be considered "
-"as a P1 discontinuous FEM on a non-conformal mesh with fast interpolation "
-"ability. Slices are made of segments, triangles and tetrahedrons, so the "
-"convexes of the original mesh are always simplexified."
+"|gf| provides \"slicer\" objects, dedicated to the generation of post-"
+"processing data from meshes and solutions. These slicers, defined in the "
+"file :file:`getfem/getfem_mesh_slicers.h`, take a |m| (and sometimes a |mf| "
+"with a solution field) as input, and produce a set of simplices after "
+"applying some operations such as *intersection with a plane*, *extraction of"
+" the mesh boundary*, *refinement of each convex*, *extraction of "
+"isosurfaces*, etc. The output of these slicers can be stored in a |gf_smsl| "
+"object (see the file :file:`getfem/getfem_mesh_slice.h`). A |smsl| object "
+"may be considered as a P1 discontinuous FEM on a non-conforming mesh, with "
+"fast interpolation. Slices are made of segments, triangles and tetrahedra, "
+"so the convexes of the original mesh are always simplexified."
 msgstr ""
 
 #: ../source/userdoc/export.rst:73
 msgid ""
-"All slicer operation inherit from |gf_sl_a|, it is very easy to create a new"
-" slicer. Example of slicers are (some of them use a |gf_sl_ddb| which is "
-"just a reference to a |mf| ``mf`` and a field ``U`` on this |mf|)."
+"All slicer operations inherit from |gf_sl_a|, and it is very easy to create "
+"a new slicer. Examples of slicers are (some of them use a |gf_sl_ddb|, which"
+" is just a reference to a |mf| ``mf`` and a field ``U`` on this |mf|):"
 msgstr ""
 
 #: ../source/userdoc/export.rst:79
@@ -118,50 +119,50 @@ msgstr ""
 
 #: ../source/userdoc/export.rst:87
 msgid ""
-"apply a deformation to the mesh , the deformation field is defined on a "
+"applies a deformation to the mesh; the deformation field is defined on a "
 "|mf|."
 msgstr ""
 
 #: ../source/userdoc/export.rst:91
 msgid ""
-"cut the mesh with a half space (if ``orient`` = -1 or +1), or a plane (if "
+"cuts the mesh with a half space (if ``orient`` = -1 or +1), or a plane (if "
 "``orient`` = 0), ``x0`` being a node of the plane, and ``n`` being a normal "
 "of the plane."
 msgstr ""
 
 #: ../source/userdoc/export.rst:97
 msgid ""
-"cut with the interior (``orient``=-1), boundary (``orient``=0) or exterior "
-"(``orient``=+1) or a sphere of center ``x0`` and radius ``R``."
+"cuts with the interior (``orient``=-1), the boundary (``orient``=0) or the "
+"exterior (``orient``=+1) of a sphere of center ``x0`` and radius ``R``."
 msgstr ""
 
 #: ../source/userdoc/export.rst:102
 msgid ""
-"slice with the interior/boundary/exterior of a cylinder of axis ``(x0,x1)`` "
-"and radius ``R``."
+"slices with the interior/boundary/exterior of a cylinder of axis ``(x0,x1)``"
+" and radius ``R``."
 msgstr ""
 
 #: ../source/userdoc/export.rst:107
 msgid ""
-"cut with the isosurface defined by the scalar field ``mfU`` and ``val``. "
-"Keep only simplices where ::math:`u(x)<val` (``orient``=-1), "
-":math:`u(x)=val` (``orient=0`` or :math:`u(x)>val`."
+"cuts with the isosurface defined by the scalar field ``mfU`` and ``val``. "
+"Keeps only the simplices where :math:`u(x)<val` (``orient`` =-1), "
+":math:`u(x)=val` (``orient`` =0) or :math:`u(x)>val` (``orient`` =+1)."
 msgstr ""
 
 #: ../source/userdoc/export.rst:113
-msgid "cut the convexes with the convexes of the mesh ``m2``."
+msgid "cuts the convexes with the convexes of the mesh ``m2``."
 msgstr ""
 
 #: ../source/userdoc/export.rst:117
-msgid "merges the output of two slicer operations."
+msgid "merges the outputs of two slicer operations."
 msgstr ""
 
 #: ../source/userdoc/export.rst:121
-msgid "intersect the output of two slicer operations."
+msgid "intersects the outputs of two slicer operations."
 msgstr ""
 
 #: ../source/userdoc/export.rst:125
-msgid "return the complementary of a slicer operation."
+msgid "returns the complement of a slicer operation."
 msgstr ""
 
 #: ../source/userdoc/export.rst:129
@@ -172,26 +173,26 @@ msgstr ""
 
 #: ../source/userdoc/export.rst:134
 msgid ""
-"in some (rare) occasions , it might be useful to build a mesh from a slice. "
-"Note however that there is absolutely no guaranty that the mesh will be "
-"conformal (although it is often the case)."
+"on some (rare) occasions, it might be useful to build a mesh from a slice. "
+"Note however that there is absolutely no guarantee that the mesh will be "
+"conforming (although it is often the case)."
 msgstr ""
 
 #: ../source/userdoc/export.rst:140
 msgid ""
-"record the output of the slicing operation into a |smsl| object. Note that "
-"it is often more convenient to use the ``stored_mesh_slice::build(...)`` "
+"records the output of the slicing operation in a |smsl| object. Note that it"
+" is often more convenient to use the ``stored_mesh_slice::build(...)`` "
 "method to achieve the same result."
 msgstr ""
 
 #: ../source/userdoc/export.rst:146
-msgid "shrink or expand each convex with respect to its gravity center."
+msgid "shrinks or expands each convex with respect to its center of gravity."
 msgstr ""
 
 #: ../source/userdoc/export.rst:148
 msgid ""
-"In order to apply these slicers, a ``getfem::mesh_slicer(mesh&)`` object "
-"should be created, and the |gf_sl_a| are then stacked with "
+"To apply these slicers, a ``getfem::mesh_slicer(mesh&)`` object has to be "
+"created, and the |gf_sl_a| are then stacked with "
 "``mesh_slicer::push_back_action(slicer_action&)`` and "
 "``mesh_slicer::push_front_action(slicer_action&)``. The slicing operation is"
 " finally executed with ``mesh_slicer::exec(int nrefine)`` (or "
@@ -202,28 +203,27 @@ msgstr ""
 #: ../source/userdoc/export.rst:156
 msgid ""
 "The ``nrefine`` parameter is very important, as the \"precision\" of the "
-"final result will depend on it: if the data that is represented on the final"
-" slice is just P1 data on convexes with a linear geometric transformation, "
-"``nrefine = 1`` is the right choice, but for P2, P3, non linear "
-"transformation etc, it is better to refine each convex of the original mesh "
-"during the slicing operation. This allows an accurate representation of any "
-"finite element field onto a very simple structure (linear "
-"segment/triangles/tetrahedrons with P1 discontinuous data on them) which is "
-"what most visualization programs (gmsh, mayavi, opendx, scilab, octave, "
-"matlab, etc.) expect."
+"final result depends on it: if the data represented on the final slice is "
+"just P1 data on convexes with a linear geometric transformation, ``nrefine ="
+" 1`` is the right choice, but for P2, P3, nonlinear transformations, etc., "
+"it is better to refine each convex of the original mesh during the slicing "
+"operation. This allows an accurate representation of any finite element "
+"field on a very simple structure (linear segments/triangles/tetrahedra with "
+"P1 discontinuous data on them), which is what most visualization programs "
+"(Gmsh, Mayavi, OpenDX, Scilab, Octave, Matlab, etc.) expect."
 msgstr ""
 
 #: ../source/userdoc/export.rst:165
 msgid ""
-"Example of use (cut the boundary of a mesh ``m`` with a half-space, and save"
-" the result into a |smsl|)::"
+"Example of use (cuts the boundary of a mesh ``m`` with a half-space, and "
+"saves the result in a |smsl|)::"
 msgstr ""
 
 #: ../source/userdoc/export.rst:178
 msgid ""
 "In order to build a |gf_smsl| object during the slicing operation, the "
-"``stored_mesh_slice::build()`` method is often more convenient than using "
-"explicitly the ``slicer_build_stored_mesh_slice`` slicer::"
+"``stored_mesh_slice::build()`` method is often more convenient than the "
+"explicit use of the ``slicer_build_stored_mesh_slice`` slicer::"
 msgstr ""
 
 #: ../source/userdoc/export.rst:185
@@ -238,18 +238,18 @@ msgstr ""
 
 #: ../source/userdoc/export.rst:192
 msgid ""
-"VTK/VTU files can handle data on segment, triangles, quadrangles, "
-"tetrahedrons and hexahedrons of first or second degree."
+"VTK/VTU files can handle data on segments, triangles, quadrangles, "
+"tetrahedra and hexahedra of first or second degree."
 msgstr ""
 
 #: ../source/userdoc/export.rst:195
-msgid "For example, supposing that a |smsl| ``sl`` has already been built::"
+msgid "For example, assuming that a |smsl| ``sl`` has already been built::"
 msgstr ""
 
 #: ../source/userdoc/export.rst:204
 msgid ""
 "In this example, the fields ``P`` and ``U`` are interpolated on the slice "
-"nodes and then written into the VTK field."
+"nodes and then written in the VTK file."
 msgstr ""
 
 #: ../source/userdoc/export.rst:207
@@ -265,9 +265,9 @@ msgstr ""
 #: ../source/userdoc/export.rst:223
 msgid ""
 "Note however that when exporting a |mf| with ``vtk_export`` or "
-"``vtu_export`` each convex/fem of ``mfu`` will be mapped to a VTK/VTU "
-"element type. As VTK/VTU does not handle elements of degree greater than 2, "
-"there will be a loss of precision for higher degree FEMs."
+"``vtu_export``, each convex/fem of ``mfu`` is mapped to a VTK/VTU element "
+"type. As VTK/VTU does not handle elements of degree greater than 2, there is"
+" a loss of precision for higher degree FEMs."
 msgstr ""
 
 #: ../source/userdoc/export.rst:229
@@ -276,14 +276,14 @@ msgstr ""
 
 #: ../source/userdoc/export.rst:231
 msgid ""
-"The OpenDX data file is more versatile than the VTK one. It is able to store"
-" more that one mesh, any number of fields on these meshes etc. However, it "
-"does only handle elements of degree 1 and 0 (segments, triangles, "
-"tetrahedrons, quadrangles etc.). And each mesh can only be made of one type "
-"of element, it cannot mix triangles and quadrangles in a same object. For "
-"that reason, it is generally preferable to export |gf_smsl| objects (in "
-"which non simplex elements are simplexified, and which allows refinement of "
-"elements) than |gf_mf| and |gf_m| objects."
+"The OpenDX data file is more versatile than the VTK one. It can store more "
+"than one mesh, any number of fields on these meshes, etc. However, it only "
+"handles elements of degree 1 and 0 (segments, triangles, tetrahedra, "
+"quadrangles, etc.), and each mesh can only be made of one type of element: "
+"it cannot mix triangles and quadrangles in the same object. For that reason,"
+" it is generally preferable to export |gf_smsl| objects (in which non-"
+"simplex elements are simplexified, and which allow the refinement of "
+"elements) rather than |gf_mf| and |gf_m| objects."
 msgstr ""
 
 #: ../source/userdoc/export.rst:240
@@ -292,10 +292,10 @@ msgstr ""
 
 #: ../source/userdoc/export.rst:246
 msgid ""
-"Moreover, |gf_dx_export| is able to reopen a '.dx' file and append new data "
-"into it. Hence it is possible, if many time-steps are to be saved, to view "
-"intermediate results in OpenDX during the computations. The prototype of the"
-" constructor is::"
+"Moreover, |gf_dx_export| can reopen a '.dx' file and append new data to it. "
+"Hence, if many time steps are saved, it is possible to view intermediate "
+"results in OpenDX during the computations. The prototype of the constructor "
+"is::"
 msgstr ""
 
 #: ../source/userdoc/export.rst:253
@@ -306,7 +306,7 @@ msgstr ""
 
 #: ../source/userdoc/export.rst:274
 msgid ""
-"In this example, an OpenDX \"time series\" is created, for each time step, "
+"In this example, an OpenDX \"time series\" is created; for each time step, "
 "two data fields are saved: a vector field called \"deformation\", and a "
 "scalar field called \"von_mises_stress\"."
 msgstr ""
@@ -314,15 +314,15 @@ msgstr ""
 #: ../source/userdoc/export.rst:278
 msgid ""
 "Note also that the ``dx_export::exporting_mesh_edges()`` function has been "
-"called. It implies that for each mesh exported, the edges of the original "
-"mesh are also exported (into another OpenDX mesh). In this example, you have"
-" access in OpenDX to 4 data fields: \"deformation\", \"deformation_edges\", "
+"called. It implies that for each exported mesh, the edges of the original "
+"mesh are also exported (in another OpenDX mesh). In this example, you have "
+"access in OpenDX to 4 data fields: \"deformation\", \"deformation_edges\", "
 "\"von_mises_stress\" and \"von_mises_stress_edges\"."
 msgstr ""
 
 #: ../source/userdoc/export.rst:284
 msgid ""
-"The ``tests/dynamic_friction.net`` is an example of OpenDX program for these"
-" data (run it with ``cd tests; dx -edit dynamic_friction.net`` , menu "
-"\"Execute/sequencer\")."
+"The file ``tests/dynamic_friction.net`` is an example of an OpenDX program "
+"for these data (run it with ``cd tests; dx -edit dynamic_friction.net``, "
+"menu \"Execute/sequencer\")."
 msgstr ""

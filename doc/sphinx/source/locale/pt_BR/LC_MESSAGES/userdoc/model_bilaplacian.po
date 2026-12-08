@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 06:18+0000\n"
+"POT-Creation-Date: 2026-12-08 10:20+0000\n"
 "PO-Revision-Date: 2018-07-16 07:04+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -28,30 +28,30 @@ msgstr ""
 #: ../source/userdoc/model_bilaplacian.rst:20
 msgid ""
 "adds a bilaplacian brick on the variable `varname` and on the mesh region "
-"`region`. This represent a term :math:`\\Delta(D \\Delta u)`. where "
-":math:`D(x)` is a coefficient determined by `dataname` which could be "
-"constant or described on a f.e.m. The corresponding weak form is "
-":math:`\\int D(x)\\Delta u(x) \\Delta v(x) dx`."
+"`region`. This represents a term :math:`\\Delta(D \\Delta u)`, where "
+":math:`D(x)` is a coefficient determined by `dataname` which can be constant"
+" or described on a FEM. The corresponding weak form is :math:`\\int "
+"D(x)\\Delta u(x) \\Delta v(x) dx`."
 msgstr ""
 
 #: ../source/userdoc/model_bilaplacian.rst:23
 msgid ""
 "For the Kirchhoff-Love plate model, the weak form is a bit different (and "
-"more stable than the previous one). the function to add that term is ::"
+"more stable than the previous one). The function to add that term is ::"
 msgstr ""
 
 #: ../source/userdoc/model_bilaplacian.rst:28
 msgid ""
 "It adds a bilaplacian brick on the variable `varname` and on the mesh region"
-" `region`. This represent a term :math:`\\Delta(D \\Delta u)` where "
-":math:`D(x)` is a the flexion modulus determined by `dataname1`. The term is"
-" integrated by part following a Kirchhoff-Love plate model with `dataname2` "
-"the poisson ratio."
+" `region`. This represents a term :math:`\\Delta(D \\Delta u)` where "
+":math:`D(x)` is the flexion modulus determined by `dataname1`. The term is "
+"integrated by parts following a Kirchhoff-Love plate model, with `dataname2`"
+" the Poisson ratio."
 msgstr ""
 
 #: ../source/userdoc/model_bilaplacian.rst:34
 msgid ""
-"There is specific bricks to add appropriate boundary conditions for fourth "
+"There are specific bricks to add appropriate boundary conditions for fourth "
 "order partial differential equations. The first one is ::"
 msgstr ""
 
@@ -64,20 +64,20 @@ msgid ""
 msgstr ""
 
 #: ../source/userdoc/model_bilaplacian.rst:45
-msgid "A Neumann term can be added thanks to the following bricks ::"
+msgid "A Neumann term can be added with the following brick ::"
 msgstr ""
 
 #: ../source/userdoc/model_bilaplacian.rst:50
 msgid ""
 "which adds a Neumann term brick for Kirchhoff-Love model on the variable "
 "`varname` and the mesh region `region`. `dataname1` represents the bending "
-"moment tensor and  `dataname2` its divergence."
+"moment tensor and `dataname2` its divergence."
 msgstr ""
 
 #: ../source/userdoc/model_bilaplacian.rst:55
 msgid ""
-"And a Dirichlet condition on the normal derivative can be prescribed thanks "
-"to the following bricks ::"
+"And a Dirichlet condition on the normal derivative can be prescribed with "
+"the following bricks ::"
 msgstr ""
 
 #: ../source/userdoc/model_bilaplacian.rst:69
@@ -92,12 +92,12 @@ msgid ""
 " a Lagrange finite element method of degree `degree` (third version) on the "
 "part of boundary determined by `region`. `dataname` is an optional parameter"
 " which represents the right hand side of the Dirichlet condition. If "
-"`R_must_be_derivated` is set to `true` then the normal derivative of "
+"`R_must_be_derivated` is set to `true`, then the normal derivative of "
 "`dataname` is considered."
 msgstr ""
 
 #: ../source/userdoc/model_bilaplacian.rst:81
 msgid ""
-"The test program :file:`bilaplacian.cc` is a good example of the use of the "
-"previous bricks."
+"The test program :file:`tests/bilaplacian.cc` is a good example of the use "
+"of the previous bricks."
 msgstr ""

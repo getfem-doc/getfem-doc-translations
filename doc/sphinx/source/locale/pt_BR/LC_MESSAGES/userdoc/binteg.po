@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 15:20+0000\n"
+"POT-Creation-Date: 2026-12-08 10:20+0000\n"
 "PO-Revision-Date: 2018-07-16 07:05+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -23,25 +23,23 @@ msgstr ""
 
 #: ../source/userdoc/binteg.rst:12
 msgid ""
-"The description of an integration method on a whole mesh is done thanks to "
-"the structure |gf_mim|, defined in the file :file:`getfem/getfem_mesh_im.h`."
-" Basically, this structure describes the integration method on each element "
+"The description of an integration method on a whole mesh is done with the "
+"structure |gf_mim|, defined in the file :file:`getfem/getfem_mesh_im.h`. "
+"Basically, this structure describes the integration method on each element "
 "of the mesh. One can instantiate a |gf_mim| object as follows::"
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:19
 msgid ""
-"where ``mymesh`` is an already existing mesh. The structure will be linked "
-"to this mesh and will react when modifications will be done on it (for "
-"example when the mesh is refined, the integration method will be also "
-"refined)."
+"where ``mymesh`` is an already existing mesh. The structure is linked to "
+"this mesh and reacts to its modifications (for example, when the mesh is "
+"refined, the integration method is also refined)."
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:23
 msgid ""
-"It is possible to specify element by element the integration method, so that"
-" element of mixed types can be treated, even if the dimensions are "
-"different."
+"The integration method can be specified element by element, so that elements"
+" of mixed types can be treated, even if their dimensions are different."
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:26
@@ -57,42 +55,42 @@ msgstr ""
 
 #: ../source/userdoc/binteg.rst:37
 msgid ""
-"which set the integration method for either the convexes listed in the |bv| "
+"which set the integration method either for the convexes listed in the |bv| "
 "cvs, or all the convexes of the mesh."
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:40
 msgid ""
-"The list of all available descriptors of integration methods is in the file "
-":file:`getfem/getfem_integration.h`. Descriptors for integration methods are"
-" available thanks to the following function::"
+"The list of all the available descriptors of integration methods is in the "
+"file :file:`getfem/getfem_integration.h`. The descriptors of integration "
+"methods are obtained with the following function::"
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:46
 msgid ""
-"where ``\"name of method\"`` is to be chosen among the existing methods. A "
-"name of a method can be retrieved with::"
+"where ``\"name of method\"`` is to be chosen among the existing methods. The"
+" name of a method can be retrieved with::"
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:51
 msgid ""
-"A non exhaustive list (see :ref:`ud-appendixb` or "
+"A non-exhaustive list (see :ref:`ud-appendixb` or "
 ":file:`getfem/getfem_integration.h` for exhaustive lists) of integration "
 "methods is given below."
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:55
-msgid "``\"IM_NONE()\"``: Dummy integration method (new in getfem++-1.7)."
+msgid "``\"IM_NONE()\"``: Dummy integration method."
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:58
 msgid ""
 "``\"IM_PRODUCT(a, b)\"``: Description of the integration on the convex which"
-" is the direct product of the convex in ``a`` and in ``b``."
+" is the direct product of the convexes of ``a`` and ``b``."
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:62
-msgid "Examples of approximated integration methods:"
+msgid "Examples of approximate integration methods:"
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:64
@@ -103,15 +101,15 @@ msgstr ""
 
 #: ../source/userdoc/binteg.rst:68
 msgid ""
-"``\"IM_NC(n,k)\"``: Description of the integration on a simplex of reference"
-" of dimension ``n`` for polynomials of degree ``k`` with the Newton Cotes "
+"``\"IM_NC(n,k)\"``: Description of the integration on the reference simplex "
+"of dimension ``n`` for polynomials of degree ``k`` with the Newton-Cotes "
 "method (based on Lagrange interpolation)."
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:73
 msgid ""
-"``\"IM_PRODUCT(a,b)\"``: Build a method doing the direct product of methods "
-"``a`` and ``b``."
+"``\"IM_PRODUCT(a,b)\"``: Builds the direct product of the methods ``a`` and "
+"``b``."
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:76
@@ -150,23 +148,23 @@ msgstr ""
 
 #: ../source/userdoc/binteg.rst:97
 msgid ""
-"Note that ``\"IM_QUAD(3)\"`` is not able to integrate exactly the base "
-"functions of the ``\"FEM_QK(2,3)\"`` finite element! Since its base function"
-" are tensorial product of 1D polynomials of degree 3, one would need to use "
+"Note that ``\"IM_QUAD(3)\"`` cannot integrate exactly the basis functions of"
+" the ``\"FEM_QK(2,3)\"`` finite element! Since its basis functions are "
+"tensor products of 1D polynomials of degree 3, one would need to use "
 "``\"IM_QUAD(7)\"`` (6 is not available). Hence "
-"``\"IM_GAUSS_PARALLELEPIPED(2,k)\"`` should always be preferred over "
-"``\"IM_QUAD(2*k)\"`` since it has less integration points."
+"``\"IM_GAUSS_PARALLELEPIPED(2,k)\"`` should always be preferred to "
+"``\"IM_QUAD(2*k)\"``, since it has fewer integration points."
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:103
-msgid "An alternative way to obtain integration methods::"
+msgid "An alternative way to obtain integration methods is::"
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:111
 msgid ""
 "These functions return an exact (i.e. analytical) integration method, or "
-"select an approximate integration method which is able to integrate exactly "
-"polynomials of degree <= ``d`` (at least) for convexes defined with the "
+"select an approximate integration method which integrates exactly the "
+"polynomials of degree <= ``d`` (at least) on convexes defined with the "
 "specified geometric transformation."
 msgstr ""
 
@@ -181,7 +179,9 @@ msgid ""
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:125
-msgid "Set of indexes (a |dal_bv|) on which an integration method is defined."
+msgid ""
+"Set of the indices (a |dal_bv|) of the elements on which an integration "
+"method is defined."
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:129
@@ -190,12 +190,11 @@ msgstr ""
 
 #: ../source/userdoc/binteg.rst:133
 msgid ""
-"Gives a descriptor on the integration method defined on element of index "
-"``i``."
+"Gives the descriptor of the integration method defined on the element of "
+"index ``i``."
 msgstr ""
 
 #: ../source/userdoc/binteg.rst:137
 msgid ""
-"Clear the structure. There are no further integration method defined on the "
-"mesh."
+"Clears the structure. No integration method is defined on the mesh any more."
 msgstr ""

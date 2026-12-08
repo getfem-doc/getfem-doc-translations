@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 07:00+0000\n"
+"POT-Creation-Date: 2026-12-08 10:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,7 +21,7 @@ msgid "Example of Thermo-elastic and electrical coupling (simple nonlinear coupl
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:10
-msgid "This example aims to present a simple example of a multiphysics problem with a nonlinear coupling of a displacement field, a temperature field and an electric potential field. It also aims to compare the use of the GetFEM C++ API and the GetFEM scripting interfaces. The corresponding demo files are available in the test directories of |gf| (`tests/`, `interface/tests/python`, `interface/scr/scilab/demos` and `interface/tests/matlab`)."
+msgid "This example presents a simple multiphysics problem with a nonlinear coupling of a displacement field, a temperature field and an electric potential field. It also compares the use of the |gf| C++ API and of the |gf| scripting interfaces. The corresponding demo files are available in the test directories of |gf| (`tests/`, `interface/tests/python`, `interface/src/scilab/demos` and `interface/tests/matlab-octave`)."
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:13
@@ -38,7 +38,7 @@ msgid "Thermal problem"
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:20
-msgid "The left and right sides of the plate as well as the hole surfaces, altogether denoted with :math:`\\Gamma_i`, are supposed to be in thermal insulation. The bottom and top sides, denoted with :math:`\\Gamma_c`, as well as the front and back faces of the plate are supposed to be in thermal exchange with surrounding air at temperature :math:`T_{air} = 20` |degreC|) with a heat transfer coefficient :math:`D`."
+msgid "The left and right sides of the plate as well as the hole surfaces, altogether denoted with :math:`\\Gamma_i`, are supposed to be in thermal insulation. The bottom and top sides, denoted with :math:`\\Gamma_c`, as well as the front and back faces of the plate are supposed to be in thermal exchange with the surrounding air at temperature :math:`T_{air} = 20` |degreC|, with a heat transfer coefficient :math:`D`."
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:22
@@ -129,7 +129,7 @@ msgid "An important step is to obtain the weak formulation of the coupled system
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:90
-msgid "Weak formulation of each partial differential equation is obtained by multiplying the equation with a test function corresponding to the main unknown. The test function needs to satisfy homogeneous Dirichlet conditions everywhere where the main unknown is prescribed by a Dirichlet condition. Then integrating over the domain :math:`\\Omega` and performing some integrations by parts (using Green's formula) leads to the weak formulation of the system of partial differential in the form:"
+msgid "The weak formulation of each partial differential equation is obtained by multiplying the equation with a test function corresponding to the main unknown. The test function needs to satisfy homogeneous Dirichlet conditions everywhere where the main unknown is prescribed by a Dirichlet condition. Then integrating over the domain :math:`\\Omega` and performing some integrations by parts (using Green's formula) leads to the weak formulation of the system of partial differential equations in the form:"
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:92
@@ -156,7 +156,7 @@ msgid "Initialization"
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:111
-msgid "First, in C++, ones has to include a certain number of headers for the model object, the generic assembly, the experimental mesher, and the export functionality. For Python, |gf| can just be imported globally, and typically numpy needs to be imported as well. The module `getfem_plot` (see :ref:`py-plot`) and matplotlib are imported for the graphical output. For Scilab, the library has first to be loaded in the Scilab console (this is not described here) and for Matlab/Octave, it is only recommended to call `gf_workspace('clear all')` to ensure there are no leftover |gf| variables in memory."
+msgid "First, in C++, one has to include a number of headers for the model object, the generic assembly, the experimental mesher, and the export functionality. For Python, |gf| can just be imported globally, and typically numpy needs to be imported as well. The module `getfem_plot` (see :ref:`py-plot`) and matplotlib are imported for the graphical output. For Scilab, the library has first to be loaded in the Scilab console (this is not described here) and for Matlab/Octave, it is only recommended to call `gf_workspace('clear all')` to ensure there are no leftover |gf| variables in memory."
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:118
@@ -221,11 +221,11 @@ msgid "Mesh generation"
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:191
-msgid "|gf| has some limited mesh generation capabilities which are described here. However, GetFEM is not meant to be used as a general purpose mesher, there is no guaranty of the quality and conformity of the obtained mesh. You should better always verify the quality of the generated mesh if you use |gf|'s built-in meshing tools. You can also use external meshers like GMSH, ANSYS, or GiD, and import the generated meshes (see :ref:`ud-load_save_mesh`)."
+msgid "|gf| has some limited mesh generation capabilities which are described here. However, |gf| is not meant to be used as a general purpose mesher, and there is no guarantee on the quality and conformity of the meshes it builds. You should always check the quality of the meshes generated by the built-in meshing tools of |gf|. You can also use external meshers like GMSH, ANSYS, or GiD, and import the generated meshes (see :ref:`ud-load_save_mesh`)."
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:196
-msgid "The geometry of the domain in the present example is a rectangle with three circular holes (see :ref:`tut-fig-meshthermo`). The mesh for this geometry is produced by combining geometrical primitives with boolean operations (see :file:`src/getfem/getfem_mesher.h` file). In the following, `h` stands for the mesh size and `2` is the degree of the mesh (this means that the transformation is of degree two, we used curved edges). In order to get isoparametric elements, the parameter `elements_degree`, used later in the definition of finite element spaces, needs also to be set equal to 2. Otherwise subparametric or superparametric elements will be produced."
+msgid "The geometry of the domain in the present example is a rectangle with three circular holes (see :ref:`tut-fig-meshthermo`). The mesh for this geometry is produced by combining geometrical primitives with boolean operations (see :file:`src/getfem/getfem_mesher.h` file). In the following, `h` stands for the mesh size and `2` is the degree of the mesh (this means that the transformation is of degree two, we used curved edges). In order to get isoparametric elements, the parameter `elements_degree`, used later in the definition of finite element spaces, also needs to be set to 2. Otherwise subparametric or superparametric elements will be produced."
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:248
@@ -237,7 +237,7 @@ msgid "Boundary selection"
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:257
-msgid "Since we have different boundary conditions on the different parts of the boundary, we have to number different parts of the boundary accordingly. Sets of elements or element faces on the mesh are defined in so called mesh regions (see :ref:`ud-mesh_regions`) with a unique integer identifier. Regions with identifiers 1, 2, 3, and 4 are defined for the right, left, top and bottom sides, respectively. These boundary numbers will be used in the definitions of different terms in the model equations."
+msgid "Since we have different boundary conditions on the different parts of the boundary, we have to number the different parts of the boundary accordingly. Sets of elements or element faces on the mesh are defined in so called mesh regions (see :ref:`ud-mesh_regions`) with a unique integer identifier. Regions with identifiers 1, 2, 3, and 4 are defined for the right, left, top and bottom sides, respectively. These boundary numbers will be used in the definitions of different terms in the model equations."
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:331
@@ -281,7 +281,7 @@ msgid "The third finite element method, `mfvm`, is a discontinuous Lagrange one 
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:398
-msgid "The last thing to define is an integration method `mim`. There is no default integration method in |gf|, so it is mandatory to define an integration method. Of course, the order of the integration method has to be chosen sufficient large to provide full integration of the relevant finite element terms. In the present example, a polynomial order equal to the double of `elements_degree` is sufficient."
+msgid "The last thing to define is an integration method `mim`. There is no default integration method in |gf|, so it is mandatory to define an integration method. Of course, the order of the integration method has to be chosen sufficiently large to provide a full integration of the relevant finite element terms. In the present example, a polynomial order equal to twice `elements_degree` is sufficient."
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:443
@@ -297,7 +297,7 @@ msgid "For each model object, the user can add predefined PDE terms, so-called m
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:453
-msgid "The alternative to using the model object is to use lower-level assembly procedures directly and incorporate their results into the overall (tangent) linear system manually. However, it is generally highly recommended to use the framework of the model object, as it allows for rapid implementation of a model. All common boundary conditions, PDE terms, multiplier- enforced constraints, etc., can be easily provided in a very compact form as GWFL expressions. Many common terms are predefined in so-called bricks; however, nowadays these are somewhat obsolete, as the use of GWFL is almost as compact and at the same time more transparent. There are a few specific model bricks that act directly on the discretized system, such as the explicit matrix brick and the explicit rhs brick, which provide operations that cannot be expressed in GWFL."
+msgid "The alternative to using the model object is to use lower-level assembly procedures directly and incorporate their results into the overall (tangent) linear system manually. However, it is generally highly recommended to use the framework of the model object, as it allows for rapid implementation of a model. All common boundary conditions, PDE terms, multiplier-enforced constraints, etc., can be easily provided in a very compact form as GWFL expressions. Many common terms are predefined in so-called bricks; however, nowadays these are somewhat obsolete, as the use of GWFL is almost as compact and at the same time more transparent. There are a few specific model bricks that act directly on the discretized system, such as the explicit matrix brick and the explicit rhs brick, which provide operations that cannot be expressed in GWFL."
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:459
@@ -313,7 +313,7 @@ msgid "Plane stress elastic deformation problem"
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:497
-msgid "Let us now begin by the elastic deformation problem. We will use the `add_linear_term` function of the model object to add a linear term to the model by means of a GWFL symbolic expression. Specifically for the plane stress problem we will add the term"
+msgid "Let us now begin with the elastic deformation problem. We will use the `add_linear_term` function of the model object to add a linear term to the model by means of a GWFL symbolic expression. Specifically for the plane stress problem we will add the term"
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:501
@@ -329,7 +329,7 @@ msgid "\\sigma = \\dfrac{E\\nu}{1\\!+\\!\\nu}\\left(\\dfrac{\\nu}{1\\!-\\!\\nu} 
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:511
-msgid "In order to add this term, global scalar data corresponding to the elastic constants :math:`E` and :math:`\\nu`, as well as the constants :math:`t`, :math:`T_0`, and :math:`\\alpha_{th}`, have to be added to the model first. If any of these data were not constant, it is also possible to define them as a finite element field or at integration points directly (not shown here). Note that this term, already incorporates the thermomechanical coupling between the displacement and temperature fields. For the isothermal case, one could alternatively also use a predefined brick, a black-box term, added to the model with the `add_isotropic_linearized_elasticity_brick` function. Terms provided by GWFL expressions are unambiguous, and they are compiled into a list of optimized assembly instructions which are executed on each Gauss point."
+msgid "In order to add this term, global scalar data corresponding to the elastic constants :math:`E` and :math:`\\nu`, as well as the constants :math:`t`, :math:`T_0`, and :math:`\\alpha_{th}`, have to be added to the model first. If any of these data were not constant, it is also possible to define them as a finite element field or at integration points directly (not shown here). Note that this term already incorporates the thermomechanical coupling between the displacement and temperature fields. For the isothermal case, one could alternatively also use a predefined brick, a black-box term, added to the model with the `add_isotropic_linearized_elasticity_brick` function. Terms provided by GWFL expressions are unambiguous, and they are compiled into a list of optimized assembly instructions which are executed at each Gauss point."
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:517
@@ -341,7 +341,7 @@ msgid "- \\int_{\\Gamma_N} t\\ F\\cdot \\delta u\\ d\\Gamma"
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:523
-msgid "This term is added to the model using the `add_linear_term` function with the GWFL expression `\"-t*F*Test_u(1)\"`, and the region number `RIGHT_BOUND=1`. The predefined brick term alternative to this expression would be by using the function `add_source_term_brick` (not used here)."
+msgid "This term is added to the model using the `add_linear_term` function with the GWFL expression `\"-t*F*Test_u(1)\"`, and the region number `RIGHT_BOUND=1`. The predefined brick alternative to this expression would be the function `add_source_term_brick` (not used here)."
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:526
@@ -353,7 +353,7 @@ msgid "The following snippets show the definition of the entire elastic deformat
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:591
-msgid "Similarly, the following snippets define the electric potential equations. Note the definition of the electric resistivity function :math:`\\rho(T)` as a macro, and again the heavy use of GWFL expression inside the functions `add_linear_term` and `add_nonlinear_term`."
+msgid "Similarly, the following snippets define the electric potential equations. Note the definition of the electric resistivity function :math:`\\rho(T)` as a macro, and again the heavy use of GWFL expressions inside the functions `add_linear_term` and `add_nonlinear_term`."
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:637
@@ -369,7 +369,7 @@ msgid "Once the model is correctly defined, we can simply solve it by:"
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:703
-msgid "Since the problem has some nonlinear terms, a Newton method is used to iteratively solve the problem. It takes just a few iterations (about 4 in this case) to converge at the prescribed residual threshold."
+msgid "Since the problem has some nonlinear terms, a Newton method is used to iteratively solve the problem. It takes just a few iterations (about 4 in this case) to reach the prescribed residual threshold."
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:708
@@ -377,7 +377,7 @@ msgid "Model solve with two steps"
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:710
-msgid "Another option to solve the problem is to solve first the thermal and electric potential problems. Indeed, in our model, the thermal and electric potential equations do not depend on the deformation. Once the thermal and electric potential problems are solved, then we can solve the deformation problem. This can be done as follows:"
+msgid "Another option is to first solve the thermal and electric potential problems. Indeed, in our model, the thermal and electric potential equations do not depend on the deformation. Once the thermal and electric potential problems are solved, then we can solve the deformation problem. This can be done as follows:"
 msgstr ""
 
 #: ../source/tutorial/thermo_coupling.rst:752
