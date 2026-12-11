@@ -307,7 +307,7 @@ lose heat to the air by convection (``h_conv`` = 10 W/(m²·K)). The
 conductivity of copper decreases with the temperature,
 :math:`\sigma_0/(1 + \alpha_R(T - T_0))` (:math:`\sigma_0` = 5.8e7 S/m,
 :math:`\alpha_R` = 0.00393 /K), so the two problems are coupled both ways
-and solved together by Newton's method (6 iterations). The maximum
+and solved together by Newton's method (4 iterations). The maximum
 temperature is about 35.7 °C (36.2 °C with :math:`\alpha_R` = 0, a larger
 current); the resistance per unit depth, ``V0`` over the current
 (``currents``), is some 15 % above that of the bar without hole, cold,
@@ -318,6 +318,148 @@ by the hole, and along its edge; the current density across the bar through
 the hole, concentrated at its rim. Its graphic ``T`` shows the temperature
 with two layers: the arrows of the current density, going round the hole, and
 the equipotentials (isolines of ``V``) bent by it.
+
+.. _lab-example-electromagnet:
+
+Electromagnet (``electromagnet.json``)
+--------------------------------------
+
+.. image:: images/electromagnet.png
+   :width: 100%
+   :alt: The flux density of the electromagnet and its flux lines
+
+A U-shaped iron core (``W`` = 10 cm wide, ``H`` = 8 cm high, legs, yoke
+and armature ``w`` = 2 cm wide, :math:`\mu_r` = 1000) and its armature,
+across two air gaps of ``g`` = 2 mm, in a box of air whose boundary is a
+flux line. A coil around the yoke, 800 ampere-turns (``J0`` = 1 A/mm² in
+its two sides, of opposite signs). The ``magnetostatics`` module finds an
+attraction of the armature of 909 N per metre of depth (``forces``; 898
+with a mesh twice as fine), the opposite one on the core. The magnetic
+circuit, :math:`B = \mu_0 NI/(2g + l/\mu_r)` in the gaps (:math:`l` the
+mean path in the iron) and the force :math:`B^2 w/\mu_0`, gives 868 N/m:
+the fringing field around the gaps widens them, some 4 % more. Its graphic shows
+the flux density with the flux lines (isolines of ``A``), nearly all in
+the iron. Replacing ``mu_iron`` by a function of ``B_norm`` saturates the
+iron.
+
+.. _lab-example-busbars_ac:
+
+Busbars in alternating current (``busbars_ac.json``)
+----------------------------------------------------
+
+.. image:: images/busbars_ac.png
+   :width: 100%
+   :alt: The amplitude of the current density in two busbars and the flux lines
+
+Two copper busbars (``e`` = 10 mm thick, ``b`` = 50 mm high, ``g`` = 10 mm
+apart, the copper of the library: 58 MS/m) carry 1000 A at 50 Hz in
+opposite directions (two ``conductor`` conditions, of phases 0 and 180°),
+in a disk of air whose boundary is a flux line. The ``eddy_currents``
+module finds a resistance per unit length 1.053 times the one in direct
+current, :math:`1/(\sigma_e e b)` (unchanged with a mesh twice as fine):
+the skin depth, 9.3 mm, is that of the thickness of a bar, and the
+currents crowd on the faces that face each other (the proximity effect) and
+the corners. The losses are 18.2 W/m per bar, the bars repel each other by
+3.16 N/m on average. Its graphic shows the amplitude of the current
+density, with the flux lines of the real part.
+
+.. _lab-example-cylinder_flow:
+
+Flow around a cylinder (``cylinder_flow.json``)
+-----------------------------------------------
+
+The benchmark 2D-1 of Schäfer and Turek: a channel of length ``L`` = 2.2 m
+and height ``H`` = 0.41 m, a cylinder of diameter ``D`` = 0.1 m slightly
+off its axis, a parabolic inflow of maximum velocity ``Um`` = 0.3 m/s
+(mean ``U`` = 0.2 m/s), a fluid of density :math:`\rho` = 1 kg/m³ and of
+viscosity ``mu0`` = 0.001 Pa·s: :math:`Re = \rho UD/\mu = 20`, a steady
+flow. The
+``incompressible_flow`` module (Navier-Stokes, Taylor-Hood elements on a
+mesh of the |gf| mesher, refined on the cylinder by a local size) has
+walls on the sides of the channel and on the cylinder, the velocity
+imposed at the inlet and a ``pressure`` outlet; Newton's method converges in
+5 iterations. The force on the cylinder (``forces``) gives the drag and lift
+coefficients :math:`2F/(\rho U^2 D)`, 5.579 and 0.0105, for the reference
+values 5.5795 and 0.0106. Its graphics: the velocity with the isobars, the
+vorticity; its plot: the pressure along the axis of the cylinder.
+
+.. _lab-example-cylinder_wake:
+
+Von Kármán vortex street (``cylinder_wake.json``)
+-------------------------------------------------
+
+.. image:: images/cylinder_wake.png
+   :width: 100%
+   :alt: The vorticity behind the cylinder: the vortices shed alternately
+
+The benchmark 2D-2 of Schäfer and Turek: the channel and the cylinder of
+``cylinder_flow.json``, a faster inflow (``Um`` = 1.5 m/s, a mean velocity
+``U`` = 1 m/s): :math:`Re = 100`, an unsteady flow. Vortices are shed
+alternately from both sides of the cylinder, a periodic wake. The transient
+solver goes from the fluid at rest to :math:`t` = 6 s by steps of 0.01 s
+(BDF2, the inflow imposed from the start; Newton's method, 3 iterations a
+step), on a mesh refined on the cylinder and in its wake (local sizes on
+the cylinder and on a domain selection ``wake``): about 15 minutes. It
+saves the fields every 5 steps (the vorticity, to be animated with the
+slider of the times) and the curves at each step (``"save": {"every": 5,
+"series": 1}``): among them, the force on the cylinder
+(``forces.cylinder.x``, ``forces.cylinder.y``), 20 times the drag and lift
+coefficients :math:`2F/(\rho U^2 D)`. The shedding grows from
+:math:`t \approx` 1.5 s (the asymmetry of the cylinder in the channel starts it)
+and is nearly periodic from 5 s: then the drag coefficient oscillates up to 3.215 (reference: 3.22 to 3.24),
+the lift coefficient between −0.985 and 0.955 (its maximum: 0.99 to 1.01),
+at a frequency :math:`f` giving the Strouhal number :math:`St = fD/U` =
+0.297 (0.295 to 0.305), the drag at twice that frequency.
+
+.. _lab-example-backward_step:
+
+Turbulent flow over a backward-facing step (``backward_step.json``)
+-------------------------------------------------------------------
+
+.. image:: images/backward_step.png
+   :width: 100%
+   :alt: The velocity behind the step: the recirculation under the shear layer
+
+The experiment of Driver and Seegmiller, a classical test of the turbulence
+models: a channel of height 8 :math:`h` widening suddenly to 9 :math:`h`
+by a step of height :math:`h`, at a Reynolds number :math:`Uh/\nu` =
+36000. Dimensionless here (:math:`h` = 1, :math:`U` = 1, :math:`\rho` =
+1), from 4 :math:`h` upstream of the step (the inflow: boundary layers of
+thickness 1.5 :math:`h`, a 1/7 power law, ramped up during the first 10
+time units) to 30 :math:`h` downstream. The ``incompressible_flow``
+module has the k-omega SST model (``"turbulence": "k_omega_sst"``, the
+stabilization, wall functions on the walls), solved in time to the steady
+state (implicit Euler, 60 steps, about 10 minutes here). The plot of the
+velocity along the floor (at the wall functions) changes sign at the
+reattachment of the flow: 6.5 step heights behind the step, the
+experiment at 6.26 :math:`\pm` 0.1. With ``"k_epsilon"`` (the variable
+``lneps`` in place of ``lnomega``), it is at 5.3 (5.25 with the limiter of
+Kato and Launder): the k-epsilon models are known to find it too short
+(they overestimate the turbulent mixing in the shear layer, where
+:math:`k` peaks, at the corner of the step). Its
+graphics: the velocity, the turbulent viscosity.
+
+.. _lab-example-natural_convection:
+
+Natural convection in a cavity (``natural_convection.json``)
+-------------------------------------------------------------
+
+The benchmark of de Vahl Davis: a square cavity, its left side hot
+(:math:`T` = 1), its right side cold (:math:`T` = 0), the others
+insulated, filled with a fluid at rest on its walls. In dimensionless
+form (the side, the temperature difference, the density, the heat
+capacity and the conductivity equal to 1), the viscosity is the Prandtl
+number ``Pr`` = 0.71 and the buoyancy :math:`\beta g` the product
+``Ra*Pr`` of the Rayleigh number ``Ra`` = :math:`10^4` and of ``Pr``. The
+``incompressible_flow`` module, with ``"heat": "boussinesq"``, and the
+``heat_conduction`` module of the same model are solved together by
+Newton's method (6 iterations, P2/P1 elements and P2 temperature on a
+structured mesh of 24 × 24 squares). The mean Nusselt number, the heat
+flux through the hot side (the output ``Nu_hot``, equal to ``Nu_cold``),
+is 2.249 (2.246 on 36 × 36 squares), for the reference value 2.243; the
+maximum velocity 19.6, as the reference vertical velocity 19.62. Its
+graphic: the temperature and the velocity, a clockwise circulation; its
+plot: the velocity profiles across the middle of the cavity.
 
 .. _lab-example-tuning_fork:
 

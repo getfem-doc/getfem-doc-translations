@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 15:20+0000\n"
+"POT-Creation-Date: 2026-12-11 14:11+0000\n"
 "PO-Revision-Date: 2018-07-16 07:17+0000\n"
 "Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/87607/ja/)\n"
@@ -3062,8 +3062,8 @@ msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.solve:1
-msgid "Synopsis: (nbit, converged) = Model.solve(self[, ...])"
-msgstr "概要: (nbit, converged) = Model.solve(self[, ...])"
+msgid "Synopsis: (nbit, converged, info) = Model.solve(self[, ...])"
+msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
 #: of getfem.getfem.Model.solve:3
@@ -3161,22 +3161,66 @@ msgstr ""
 "'systematic' ， 'quadratic' ，または 'basic' です．"
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.solve:31
-msgid ""
-"Return the number of iterations, if an iterative method is used, and whether"
-" the solver converged. For a linear problem, `converged` is 0 when the "
-"linear solver failed: singular matrix detected by the solver (zero pivot), "
-"or computed solution whose normwise backward error :math:`\\|K U - F\\| / "
-"(\\|K\\| \\|U\\| + \\|F\\|)` exceeds max(`max_res`, 1e-8) (for instance a "
-"solver leaving a zero solution). On a singular but compatible system, a "
-"solution may be found while `converged` is 0: it is then not unique. A "
-"numerically singular or very ill-conditioned matrix is not always detected, "
-"since the backward error of a stable direct solver remains small: check "
-":math:`\\|K U - F\\| / \\|F\\|` if needed."
+#: of getfem.getfem.Model.solve:30
+msgid "'rtol', scalar RTOL"
 msgstr ""
 
 #: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
-#: of getfem.getfem.Model.solve:43
+#: of getfem.getfem.Model.solve:31
+msgid ""
+"use Newton's method with a scaled residual norm (see the user documentation,"
+" section on the model solvers) and set its relative tolerance: the solve "
+"converges when :math:`\\|R\\|_D \\le RTOL\\, \\|R_0\\|_D`, the residual norm"
+" scaled by the diagonal of the tangent matrix (default 1e-8). It does not "
+"depend on the units of the variables. For real models."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
+#: of getfem.getfem.Model.solve:37
+msgid "'atol', scalar ATOL"
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
+#: of getfem.getfem.Model.solve:38
+msgid ""
+"the same solver; it also converges when :math:`\\|R\\| \\le` ATOL (default "
+"0: no absolute test)."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
+#: of getfem.getfem.Model.solve:40
+msgid "'methods', string METHODS"
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
+#: of getfem.getfem.Model.solve:41
+msgid ""
+"the same solver; the methods tried in turn, each one from the initial "
+"values, separated by commas, among 'newton' (full Newton steps), 'nleq_err' "
+"and 'nleq_res' (damped Newton methods of Deuflhard, error and residual "
+"oriented). Default 'newton,nleq_err,nleq_res'. `max_iter` is then a cap on "
+"the linear solves of all the methods (default 1000)."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
+#: of getfem.getfem.Model.solve:48
+msgid ""
+"Return the number of iterations (with the scaled solver: of linear solves), "
+"whether the solver converged and, with the scaled solver, a message: why it "
+"did not converge, or a remark on a converged solve (for instance a "
+"convergence at the rounding level), empty otherwise. For a linear problem, "
+"`converged` is 0 when the linear solver failed: singular matrix detected by "
+"the solver (zero pivot), or computed solution whose normwise backward error "
+":math:`\\|K U - F\\| / (\\|K\\| \\|U\\| + \\|F\\|)` exceeds max(`max_res`, "
+"1e-8) (for instance a solver leaving a zero solution). On a singular but "
+"compatible system, a solution may be found while `converged` is 0: it is "
+"then not unique. A numerically singular or very ill-conditioned matrix is "
+"not always detected, since the backward error of a stable direct solver "
+"remains small: check :math:`\\|K U - F\\| / \\|F\\|` if needed."
+msgstr ""
+
+#: ../../../../../../venv/lib/python3.12/site-packages/getfem/getfem.pydocstring
+#: of getfem.getfem.Model.solve:62
 msgid ""
 "Note that it is possible to disable some variables (see "
 "Model.disable_variable() ) in order to solve the problem only with respect "

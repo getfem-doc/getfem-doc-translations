@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 15:20+0000\n"
+"POT-Creation-Date: 2026-12-11 14:11+0000\n"
 "PO-Revision-Date: 2018-07-16 07:00+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -242,7 +242,7 @@ msgid ""
 msgstr ""
 
 #: ../source/scilab/cmdref_gf_model_get.rst:192
-msgid "``{nbit, converged} = gf_model_get(model M, 'solve'[, ...])``"
+msgid "``{nbit, converged, info} = gf_model_get(model M, 'solve'[, ...])``"
 msgstr ""
 
 #: ../source/scilab/cmdref_gf_model_get.rst:194
@@ -318,23 +318,63 @@ msgid ""
 "'quadratic' or 'basic'."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:222
-msgid ""
-"Return the number of iterations, if an iterative method is used, and whether"
-" the solver converged. For a linear problem, <literal>converged</literal> is"
-" 0 when the linear solver failed: singular matrix detected by the solver "
-"(zero pivot), or computed solution whose normwise backward error <latex "
-"style=\"text\"><![CDATA[\\|K U - F\\| / (\\|K\\| \\|U\\| + "
-"\\|F\\|)]]></latex> exceeds max(<literal>max_res</literal>, 1e-8) (for "
-"instance a solver leaving a zero solution). On a singular but compatible "
-"system, a solution may be found while <literal>converged</literal> is 0: it "
-"is then not unique. A numerically singular or very ill-conditioned matrix is"
-" not always detected, since the backward error of a stable direct solver "
-"remains small: check <latex style=\"text\"><![CDATA[\\|K U - F\\| / "
-"\\|F\\|]]></latex> if needed."
+#: ../source/scilab/cmdref_gf_model_get.rst:221
+msgid "'rtol', scalar RTOL"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:234
+#: ../source/scilab/cmdref_gf_model_get.rst:222
+msgid ""
+"use Newton's method with a scaled residual norm (see the user documentation,"
+" section on the model solvers) and set its relative tolerance: the solve "
+"converges when <latex style=\"text\"><![CDATA[\\|R\\|_D \\le RTOL\\, "
+"\\|R_0\\|_D]]></latex>, the residual norm scaled by the diagonal of the "
+"tangent matrix (default 1e-8). It does not depend on the units of the "
+"variables. For real models."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_model_get.rst:228
+msgid "'atol', scalar ATOL"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_model_get.rst:229
+msgid ""
+"the same solver; it also converges when <latex "
+"style=\"text\"><![CDATA[\\|R\\| \\le]]></latex> ATOL (default 0: no absolute"
+" test)."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_model_get.rst:231
+msgid "'methods', string METHODS"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_model_get.rst:232
+msgid ""
+"the same solver; the methods tried in turn, each one from the initial "
+"values, separated by commas, among 'newton' (full Newton steps), 'nleq_err' "
+"and 'nleq_res' (damped Newton methods of Deuflhard, error and residual "
+"oriented). Default 'newton,nleq_err,nleq_res'. <literal>max_iter</literal> "
+"is then a cap on the linear solves of all the methods (default 1000)."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_model_get.rst:239
+msgid ""
+"Return the number of iterations (with the scaled solver: of linear solves), "
+"whether the solver converged and, with the scaled solver, a message: why it "
+"did not converge, or a remark on a converged solve (for instance a "
+"convergence at the rounding level), empty otherwise. For a linear problem, "
+"<literal>converged</literal> is 0 when the linear solver failed: singular "
+"matrix detected by the solver (zero pivot), or computed solution whose "
+"normwise backward error <latex style=\"text\"><![CDATA[\\|K U - F\\| / "
+"(\\|K\\| \\|U\\| + \\|F\\|)]]></latex> exceeds "
+"max(<literal>max_res</literal>, 1e-8) (for instance a solver leaving a zero "
+"solution). On a singular but compatible system, a solution may be found "
+"while <literal>converged</literal> is 0: it is then not unique. A "
+"numerically singular or very ill-conditioned matrix is not always detected, "
+"since the backward error of a stable direct solver remains small: check "
+"<latex style=\"text\"><![CDATA[\\|K U - F\\| / \\|F\\|]]></latex> if needed."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_model_get.rst:253
 msgid ""
 "Note that it is possible to disable some variables (see gf_model_set(model "
 "M, 'disable variable') ) in order to solve the problem only with respect to "
@@ -342,13 +382,13 @@ msgid ""
 "for instance to replace the global Newton strategy with a fixed point one."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:241
+#: ../source/scilab/cmdref_gf_model_get.rst:260
 msgid ""
 "``gf_model_get(model M, 'test tangent matrix'[, scalar EPS[, int NB[, scalar"
 " scale]]])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:243
+#: ../source/scilab/cmdref_gf_model_get.rst:262
 msgid ""
 "Test the consistency of the tangent matrix in some random positions and "
 "random directions (useful to test newly created bricks). "
@@ -360,13 +400,13 @@ msgid ""
 "random position is chosen in the range [current-scale, current+scale]."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:254
+#: ../source/scilab/cmdref_gf_model_get.rst:273
 msgid ""
 "``gf_model_get(model M, 'test tangent matrix term', string varname1, string "
 "varname2[, scalar EPS[, int NB[, scalar scale]]])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:256
+#: ../source/scilab/cmdref_gf_model_get.rst:275
 msgid ""
 "Test the consistency of a part of the tangent matrix in some random "
 "positions and random directions (useful to test newly created bricks). The "
@@ -382,12 +422,12 @@ msgid ""
 "random position is chosen in the range [current-scale, current+scale]."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:271
+#: ../source/scilab/cmdref_gf_model_get.rst:290
 msgid ""
 "``expr = gf_model_get(model M, 'Neumann term', string varname, int region)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:273
+#: ../source/scilab/cmdref_gf_model_get.rst:292
 msgid ""
 "Gives the assembly string corresponding to the Neumann term of the fem "
 "variable <literal>varname</literal> on <literal>region</literal>. It is "
@@ -398,14 +438,14 @@ msgid ""
 " omit to declare an assembly string."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:282
+#: ../source/scilab/cmdref_gf_model_get.rst:301
 msgid ""
 "``V = gf_model_get(model M, 'compute isotropic linearized Von Mises or "
 "Tresca', string varname, string dataname_lambda, string dataname_mu, "
 "mesh_fem mf_vm[, string version])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:284
+#: ../source/scilab/cmdref_gf_model_get.rst:303
 msgid ""
 "Compute the Von-Mises stress or the Tresca stress of a field (only valid for"
 " isotropic linearized elasticity in 3D). <literal>version</literal> should "
@@ -413,39 +453,39 @@ msgid ""
 "Lame coefficients."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:290
+#: ../source/scilab/cmdref_gf_model_get.rst:309
 msgid ""
 "``V = gf_model_get(model M, 'compute isotropic linearized Von Mises "
 "pstrain', string varname, string data_E, string data_nu, mesh_fem mf_vm)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:292
+#: ../source/scilab/cmdref_gf_model_get.rst:311
 msgid ""
 "Compute the Von-Mises stress  of a displacement field for isotropic "
 "linearized elasticity in 3D or in 2D with plane strain assumption. "
 "Parametrized by Young's modulus and Poisson ratio."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:297
+#: ../source/scilab/cmdref_gf_model_get.rst:316
 msgid ""
 "``V = gf_model_get(model M, 'compute isotropic linearized Von Mises "
 "pstress', string varname, string data_E, string data_nu, mesh_fem mf_vm)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:299
+#: ../source/scilab/cmdref_gf_model_get.rst:318
 msgid ""
 "Compute the Von-Mises stress  of a displacement field for isotropic "
 "linearized elasticity in 3D or in 2D with plane stress assumption. "
 "Parametrized by Young's modulus and Poisson ratio."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:304
+#: ../source/scilab/cmdref_gf_model_get.rst:323
 msgid ""
 "``V = gf_model_get(model M, 'compute Von Mises or Tresca', string varname, "
 "string lawname, string dataname, mesh_fem mf_vm[, string version])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:306
+#: ../source/scilab/cmdref_gf_model_get.rst:325
 msgid ""
 "Compute on <literal>mf_vm</literal> the Von-Mises stress or the Tresca "
 "stress of a field for nonlinear elasticity in 3D. <literal>lawname</literal>"
@@ -458,14 +498,14 @@ msgid ""
 "is the default)."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:316
+#: ../source/scilab/cmdref_gf_model_get.rst:335
 msgid ""
 "``V = gf_model_get(model M, 'compute finite strain elasticity Von Mises',  "
 "string lawname, string varname, string params, mesh_fem mf_vm[, int "
 "region])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:318
+#: ../source/scilab/cmdref_gf_model_get.rst:337
 msgid ""
 "Compute on <literal>mf_vm</literal> the Von-Mises stress of a field "
 "<literal>varname</literal> for nonlinear elasticity in 3D. "
@@ -475,13 +515,13 @@ msgid ""
 "Uses the high-level generic assembly."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:326
+#: ../source/scilab/cmdref_gf_model_get.rst:345
 msgid ""
 "``V = gf_model_get(model M, 'compute second Piola Kirchhoff tensor', string "
 "varname, string lawname, string dataname, mesh_fem mf_sigma)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:328
+#: ../source/scilab/cmdref_gf_model_get.rst:347
 msgid ""
 "Compute on <literal>mf_sigma</literal> the second Piola Kirchhoff stress "
 "tensor of a field for nonlinear elasticity in 3D. <literal>lawname</literal>"
@@ -492,7 +532,7 @@ msgid ""
 "described on a finite element method for variable coefficients."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:338
+#: ../source/scilab/cmdref_gf_model_get.rst:357
 msgid ""
 "``gf_model_get(model M, 'small strain elastoplasticity next iter', mesh_im "
 "mim,  string lawname, string unknowns_type [, string varnames, ...] [, "
@@ -500,7 +540,7 @@ msgid ""
 " region = -1])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:340
+#: ../source/scilab/cmdref_gf_model_get.rst:359
 msgid ""
 "Function that allows to pass from a time step to another for the small "
 "strain plastic brick. The parameters have to be exactly the same than the "
@@ -513,7 +553,7 @@ msgid ""
 "<literal>compute_small_strain_elastoplasticity_Von_Mises</literal>."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:352
+#: ../source/scilab/cmdref_gf_model_get.rst:371
 msgid ""
 "``V = gf_model_get(model M, 'small strain elastoplasticity Von Mises', "
 "mesh_im mim, mesh_fem mf_vm, string lawname, string unknowns_type [, string "
@@ -521,7 +561,7 @@ msgid ""
 "'timestep']] [, int region])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:354
+#: ../source/scilab/cmdref_gf_model_get.rst:373
 msgid ""
 "This function computes the Von Mises stress field with respect to a small "
 "strain elastoplasticity term, approximated on <literal>mf_vm</literal>, and "
@@ -532,14 +572,14 @@ msgid ""
 "before any call of this function."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:362
+#: ../source/scilab/cmdref_gf_model_get.rst:381
 msgid ""
 "``gf_model_get(model M, 'finite strain elastoplasticity next iter', mesh_im "
 "mim, string lawname, string unknowns_type, [, string varnames, ...] [, "
 "string params, ...] [, int region = -1])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:364
+#: ../source/scilab/cmdref_gf_model_get.rst:383
 msgid ""
 "Function that allows to pass from a time step to another for the finite "
 "strain plastic brick. The parameters have to be exactly the same than the "
@@ -552,94 +592,94 @@ msgid ""
 "multiplier field given as the second entry of <literal>varnames</literal>."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:376
+#: ../source/scilab/cmdref_gf_model_get.rst:395
 msgid ""
 "``V = gf_model_get(model M, 'compute finite strain elastoplasticity Von "
 "Mises', mesh_im mim, mesh_fem mf_vm, string lawname, string unknowns_type, "
 "[, string varnames, ...] [, string params, ...] [, int region = -1])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:378
+#: ../source/scilab/cmdref_gf_model_get.rst:397
 msgid ""
 "Compute on <literal>mf_vm</literal> the Von-Mises or the Tresca stress of a "
 "field for plasticity and return it into the vector V. The first input "
 "parameters ar as in the function 'finite strain elastoplasticity next iter'."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:383
+#: ../source/scilab/cmdref_gf_model_get.rst:402
 msgid ""
 "``V = gf_model_get(model M, 'sliding data group name of large sliding "
 "contact brick', int indbrick)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:385
-#: ../source/scilab/cmdref_gf_model_get.rst:391
-#: ../source/scilab/cmdref_gf_model_get.rst:397
-#: ../source/scilab/cmdref_gf_model_get.rst:403
-#: ../source/scilab/cmdref_gf_model_get.rst:409
-#: ../source/scilab/cmdref_gf_model_get.rst:415
+#: ../source/scilab/cmdref_gf_model_get.rst:404
+#: ../source/scilab/cmdref_gf_model_get.rst:410
+#: ../source/scilab/cmdref_gf_model_get.rst:416
+#: ../source/scilab/cmdref_gf_model_get.rst:422
+#: ../source/scilab/cmdref_gf_model_get.rst:428
+#: ../source/scilab/cmdref_gf_model_get.rst:434
 msgid ""
 "Gives the name of the group of variables corresponding to the sliding data "
 "for an existing large sliding contact brick."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:389
+#: ../source/scilab/cmdref_gf_model_get.rst:408
 msgid ""
 "``V = gf_model_get(model M, 'displacement group name of large sliding "
 "contact brick', int indbrick)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:395
+#: ../source/scilab/cmdref_gf_model_get.rst:414
 msgid ""
 "``V = gf_model_get(model M, 'transformation name of large sliding contact "
 "brick', int indbrick)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:401
+#: ../source/scilab/cmdref_gf_model_get.rst:420
 msgid ""
 "``V = gf_model_get(model M, 'sliding data group name of Nitsche large "
 "sliding contact brick', int indbrick)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:407
+#: ../source/scilab/cmdref_gf_model_get.rst:426
 msgid ""
 "``V = gf_model_get(model M, 'displacement group name of Nitsche large "
 "sliding contact brick', int indbrick)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:413
+#: ../source/scilab/cmdref_gf_model_get.rst:432
 msgid ""
 "``V = gf_model_get(model M, 'transformation name of Nitsche large sliding "
 "contact brick', int indbrick)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:419
+#: ../source/scilab/cmdref_gf_model_get.rst:438
 msgid ""
 "``M = gf_model_get(model M, 'matrix term', int ind_brick, int ind_term)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:421
+#: ../source/scilab/cmdref_gf_model_get.rst:440
 msgid "Gives the matrix term ind_term of the brick ind_brick if it exists"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:424
+#: ../source/scilab/cmdref_gf_model_get.rst:443
 msgid "``s = gf_model_get(model M, 'char')``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:426
+#: ../source/scilab/cmdref_gf_model_get.rst:445
 msgid "Output a (unique) string representation of the model."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:428
+#: ../source/scilab/cmdref_gf_model_get.rst:447
 msgid ""
 "This can be used to perform comparisons between two different model objects."
 " This function is to be completed."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:433
+#: ../source/scilab/cmdref_gf_model_get.rst:452
 msgid "``gf_model_get(model M, 'display')``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_model_get.rst:435
+#: ../source/scilab/cmdref_gf_model_get.rst:454
 msgid "displays a short summary for a model object."
 msgstr ""

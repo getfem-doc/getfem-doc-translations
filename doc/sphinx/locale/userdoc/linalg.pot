@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 13:39+0000\n"
+"POT-Creation-Date: 2026-12-11 14:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,25 +25,25 @@ msgid "The linear algebra library used by |gf| is |gmm|, which is now a separate
 msgstr ""
 
 #: ../source/userdoc/linalg.rst:16
-msgid "Note that |gf| includes (since release 1.7) its own version of |sLU| 3.0 (see `SuperLU web site <http://crd.lbl.gov/~xiaoye/SuperLU>`_) hence a direct sparse solver is available out of the box. Note that an option of the ``./configure`` script disables the included version of |sLU|, to use a pre-installed version."
+msgid "Note that |gf| includes (since release 1.7) its own version of |sLU| 3.0 (see `SuperLU web site <https://portal.nersc.gov/project/sparse/superlu/>`_) hence a direct sparse solver is available out of the box. Note that an option of the ``./configure`` script disables the included version of |sLU|, to use a pre-installed version."
 msgstr ""
 
 #: ../source/userdoc/linalg.rst:22
-msgid "A small interface to |mumps| is also provided (see `MUMPS web1 <http://graal.ens-lyon.fr/MUMPS>`_ or `MUMPS web2 <http://www.enseeiht.fr/apo/MUMPS>`_). See the file :file:`gmm/gmm_MUMPS_interface.h`. To use |mumps|, you have to give some options to the configure script::"
+msgid "A small interface to |mumps| is also provided (see `MUMPS web site <https://mumps-solver.org>`_). See the file :file:`gmm/gmm_MUMPS_interface.h`. To use |mumps|, you have to give some options to the configure script::"
 msgstr ""
 
-#: ../source/userdoc/linalg.rst:31
+#: ../source/userdoc/linalg.rst:30
 msgid "Alternatively, the option ``--enable-mumps`` searches for an installed MUMPS library. Note that if both the sequential and the parallel versions are installed on your system (especially on Debian and Ubuntu), the default version is the parallel one. To select the sequential one, it is necessary to add the option ``--with-mumps=\"-lsmumps_seq -ldmumps_seq -lcmumps_seq -lzmumps_seq\"``."
 msgstr ""
 
-#: ../source/userdoc/linalg.rst:33
+#: ../source/userdoc/linalg.rst:32
 msgid "For instance, if you want to use the sequential version of |mumps| with double and complex double::"
 msgstr ""
 
-#: ../source/userdoc/linalg.rst:40
+#: ../source/userdoc/linalg.rst:39
 msgid "where ``...F90libs...`` are the libraries of the Fortran compiler used to compile |mumps| (they highly depend on the Fortran 90 compiler used; the ``./configure`` script should detect the options of the default Fortran 90 compiler on your machine and display them -- for example, with the Intel ``ifort`` compiler, it is ``-L/opt/icc8.0/lib -lifport -lifcoremt -limf -lm -lcxa -lunwind -lpthread``)"
 msgstr ""
 
-#: ../source/userdoc/linalg.rst:47
+#: ../source/userdoc/linalg.rst:46
 msgid "An interface to the eigensolver of |arpack| (ARPACK-ng, see `ARPACK-ng <https://github.com/opencollab/arpack-ng>`_) is also provided, see the file :file:`gmm/gmm_arpack_interface.h` and :ref:`gmm-arpack`: the eigenvalues of a large sparse symmetric generalized eigenproblem nearest to a shift (the eigenmodes of a structure, for instance). It is used if ARPACK-ng (with its ISO C binding) is found by the ``./configure`` script (``--enable-arpack`` to require it, ``--with-arpack=<lib>`` to give the library, ``--disable-arpack`` to build without it) or by cmake (``-DENABLE_ARPACK=ON``, the default, and ``-DARPACK_LIB_DIR=<dir>`` to help find it). The scripting interfaces then provide ``gf_linsolve('eigsh', ...)`` (``getfem.eigsh`` in Python)."
 msgstr ""

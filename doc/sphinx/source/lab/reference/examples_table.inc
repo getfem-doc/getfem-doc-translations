@@ -15,6 +15,11 @@
      - box
      - structured
      - heat_conduction
+   * - :ref:`backward_step.json <lab-example-backward_step>`
+     - Turbulent flow over a backward-facing step (k-omega SST, wall functions; the experiment of Driver and Seegmiller at Re = 36000 based on the step height: reattachment at 6.26 step heights)
+     - csg 2D
+     - getfem
+     - incompressible_flow
    * - :ref:`beam_vibration.json <lab-example-beam_vibration>`
      - Beam vibration: a steel cantilever struck at its tip by a short force pulse (elastodynamics, generalized-alpha)
      - box
@@ -30,6 +35,11 @@
      - csg 2D
      - getfem
      - electric_currents, heat_conduction
+   * - :ref:`busbars_ac.json <lab-example-busbars_ac>`
+     - Two busbars at 50 Hz: skin and proximity effects (eddy currents, 2D)
+     - csg 2D
+     - getfem
+     - eddy_currents
    * - :ref:`coax_cable.json <lab-example-coax_cable>`
      - Coaxial cable: the capacitance per unit length, 2 pi eps0 eps\_r / ln(b/a) (electrostatics)
      - csg 2D
@@ -40,6 +50,21 @@
      - box
      - structured
      - pde
+   * - :ref:`cylinder_flow.json <lab-example-cylinder_flow>`
+     - Flow around a cylinder in a channel at Re = 20 (Navier-Stokes, the benchmark 2D-1 of Schäfer and Turek: the drag and lift coefficients 2 F/(rho U² D), 5.5795 and 0.0106, from the force F on the cylinder)
+     - csg 2D
+     - getfem
+     - incompressible_flow
+   * - :ref:`cylinder_wake.json <lab-example-cylinder_wake>`
+     - Von Kármán vortex street behind a cylinder at Re = 100 (Navier-Stokes in time, the benchmark 2D-2 of Schäfer and Turek: the drag and lift coefficients 2 F/(rho U² D) at most 3.23 and 1.0, the Strouhal number 0.30)
+     - csg 2D
+     - getfem
+     - incompressible_flow
+   * - :ref:`electromagnet.json <lab-example-electromagnet>`
+     - Electromagnet: the force on its armature across two air gaps (magnetostatics, 2D)
+     - csg 2D
+     - getfem
+     - magnetostatics
    * - :ref:`flange_2d.json <lab-example-flange_2d>`
      - Flange: a circular array of bolt holes (2D)
      - csg 2D
@@ -80,6 +105,11 @@
      - box
      - structured
      - pde
+   * - :ref:`natural_convection.json <lab-example-natural_convection>`
+     - Natural convection in a square cavity heated on a side (Boussinesq, the benchmark of de Vahl Davis at Ra = 1e4: mean Nusselt number 2.243)
+     - box
+     - structured
+     - heat_conduction, incompressible_flow
    * - :ref:`pin_fin_heat_sink_3d.json <lab-example-pin_fin_heat_sink_3d>`
      - Pin fin heat sink: an array of pins (3D)
      - csg 3D

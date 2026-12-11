@@ -30,7 +30,7 @@ gf_model_get
   I = gf_model_get(model M, 'interval of variable', string varname)
   V = gf_model_get(model M, 'from variables'[, bool with_internal])
   gf_model_get(model M, 'assembly'[, string option])
-  {nbit, converged} = gf_model_get(model M, 'solve'[, ...])
+  {nbit, converged, info} = gf_model_get(model M, 'solve'[, ...])
   gf_model_get(model M, 'test tangent matrix'[, scalar EPS[, int NB[, scalar scale]]])
   gf_model_get(model M, 'test tangent matrix term', string varname1, string varname2[, scalar EPS[, int NB[, scalar scale]]])
   expr = gf_model_get(model M, 'Neumann term', string varname, int region)
@@ -189,7 +189,7 @@ gf_model_get
     This function is useful to solve your problem with you own solver.
 
 
-  ``{nbit, converged} = gf_model_get(model M, 'solve'[, ...])``
+  ``{nbit, converged, info} = gf_model_get(model M, 'solve'[, ...])``
 
     Run the standard getfem solver.
     
@@ -218,9 +218,28 @@ gf_model_get
        select explicitely the line search method used for the linear systems (the
        default value is 'default').
        Possible values are 'simplest', 'systematic', 'quadratic' or 'basic'.
+    - 'rtol', scalar RTOL
+       use Newton's method with a scaled residual norm (see the user
+       documentation, section on the model solvers) and set its relative
+       tolerance: the solve converges when <latex style="text"><![CDATA[\|R\|_D \le
+       RTOL\, \|R_0\|_D]]></latex>, the residual norm scaled by the diagonal of the
+       tangent matrix (default 1e-8). It does not depend on the units of
+       the variables. For real models.
+    - 'atol', scalar ATOL
+       the same solver; it also converges when <latex style="text"><![CDATA[\|R\| \le]]></latex> ATOL
+       (default 0: no absolute test).
+    - 'methods', string METHODS
+       the same solver; the methods tried in turn, each one from the
+       initial values, separated by commas, among 'newton' (full Newton
+       steps), 'nleq_err' and 'nleq_res' (damped Newton methods of
+       Deuflhard, error and residual oriented). Default
+       'newton,nleq_err,nleq_res'. <literal>max_iter</literal> is then a cap on the linear
+       solves of all the methods (default 1000).
     
-      Return the number of iterations, if an iterative method is used, and
-      whether the solver converged. For a linear problem, <literal>converged</literal> is 0
+      Return the number of iterations (with the scaled solver: of linear
+      solves), whether the solver converged and, with the scaled solver,
+      a message: why it did not converge, or a remark on a converged solve
+      (for instance a convergence at the rounding level), empty otherwise. For a linear problem, <literal>converged</literal> is 0
       when the linear solver failed: singular matrix detected by the solver
       (zero pivot), or computed solution whose normwise backward error
       <latex style="text"><![CDATA[\|K U - F\| / (\|K\| \|U\| + \|F\|)]]></latex>

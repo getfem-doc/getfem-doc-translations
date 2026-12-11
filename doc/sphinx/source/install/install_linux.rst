@@ -63,8 +63,6 @@ and finally install with::
 
   $ make install
 
-Additional help on how to build the Matlab interface on Ubuntu can be found on the page of `Mirko Windhoff <http://windhoff.net/wiki/how_to/build_getfem_matlab_toolbox_on_ubuntu_linux>`_.
-
 
 
 Configure options
@@ -262,7 +260,7 @@ How to use the Docker images of the Python interface
 
 Docker images of |gf| are published on `Docker Hub <https://hub.docker.com/>`_:
 
-- `getfemdoc/getfem <https://hub.docker.com/repository/docker/getfemdoc/getfem>`_
+- `getfemdoc/getfem <https://hub.docker.com/r/getfemdoc/getfem>`_
 
 .. hint::
 

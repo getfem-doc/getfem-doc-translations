@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 10:20+0000\n"
+"POT-Creation-Date: 2026-12-11 14:11+0000\n"
 "PO-Revision-Date: 2018-07-16 07:04+0000\n"
 "Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/87607/ja/)\n"
@@ -90,4 +90,99 @@ msgid ""
 "bricks) and :math:`u` is the current state of the searched variable. The "
 "maximum taken with :math:`10^{-25}` avoids pathological cases when :math:`L`"
 " and/or :math:`u` vanish."
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:50
+msgid "Newton's method with a scaled residual norm"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:52
+msgid ""
+"The test above compares norms of residuals whose rows may have very "
+"different units: the equations of a temperature and of a magnetic potential,"
+" of a displacement and of a multiplier. A residual dominated by one of them "
+"can make the line search refuse a correct step, and an absolute tolerance "
+"can be out of reach for the others (the rounding errors of a large source "
+"term). A second solver, adapted from GetFEM-rs "
+"(https://github.com/getfem/getfem-rs), measures the residual in a norm "
+"scaled by the diagonal of the tangent matrix::"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:66
+msgid "For real models. The norm is"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:68
+msgid "\\|R\\|_D^2 = \\sum_i \\frac{R_i^2}{|D_{ii}|},"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:72
+msgid ""
+"where :math:`D` is the diagonal of the tangent matrix at the initial values:"
+" each row is in units of energy, whatever the unit of its variable. A row "
+"without diagonal (a multiplier) gets the Schur complement estimate "
+":math:`\\sum_j K_{ij}^2/|K_{jj}|` over the columns :math:`j` with one; a row"
+" without either has no weight and is tested per variable, relatively to its "
+"largest residual in the solve. The rows of condensed internal variables "
+"count by their own block, :math:`\\sum_i |R_i\\,(K_{QQ}^{-1}R_Q)_i|`. The "
+"solve converges when"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:81
+msgid "\\|R\\|_D \\le \\texttt{rtol}\\,\\|R_0\\|_D \\quad \\text{or} \\quad \\|R\\| \\le \\texttt{atol},"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:85
+msgid ""
+":math:`R_0` the residual at the initial values (``rtol`` = :math:`10^{-8}` "
+"by default, ``atol`` = 0: no absolute test), or when a step no longer halves"
+" :math:`\\|R\\|_D` while it is at the rounding level of the terms, "
+":math:`\\|R\\|_D \\le "
+"10^3\\,\\varepsilon\\,\\big\\|\\,|K|\\,|u|\\,\\big\\|_D` "
+"(:math:`\\varepsilon` the machine precision; the report then says so: the "
+"relative tolerance was below round-off, for instance with a small initial "
+"residual). The methods are tried in turn, each one from the initial values "
+"(``opt.methods``):"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:94
+msgid ""
+"full Newton steps, halved only to keep the residual finite, abandoned when "
+":math:`\\|R\\|_D` grows after 10 steps;"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:96
+msgid ""
+"NLEQ-ERR, the error oriented global Newton method of Deuflhard "
+"([Deuflhard2004]_, chapter 3): the damping factor is predicted and corrected"
+" from the simplified Newton correction :math:`J_k^{-1}R(u_k + \\lambda h_k)`"
+" (smooth problems);"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:100
+msgid ""
+"NLEQ-RES, the residual based one, in the norm :math:`\\|\\cdot\\|_D` (non-"
+"smooth problems: contact)."
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:103
+msgid ""
+"A damped method is abandoned when its damping factor falls below "
+":math:`10^{-8}` or :math:`\\|R\\|_D` is not halved in 20 steps. ``max_iter``"
+" (1000 by default) caps the linear solves of all the methods; an iterative "
+"linear solver has a relative tolerance of ``rtol``/100 and at most 10000 "
+"iterations; when the tangent matrix is singular, the state is perturbed (as "
+"by the standard solver) and the linear solve repeated, 4 times at most. A "
+"linear model is solved by one linear solve. The report gives the number of "
+"linear solves, the method that converged, the residuals and, when the solve "
+"does not converge, the reasons."
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:114
+msgid ""
+"In the Python, Matlab and Scilab interfaces, the options ``'rtol'``, "
+"``'atol'`` or ``'methods'`` of the solve command of the model select this "
+"solver, for instance ``md.solve('rtol', 1e-10)`` or ``md.solve('rtol', 1e-8,"
+" 'methods', 'newton,nleq_res')``; the third output is the message of the "
+"solver."
 msgstr ""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 18:48+0000\n"
+"POT-Creation-Date: 2026-12-11 14:11+0000\n"
 "PO-Revision-Date: 2026-11-30 18:48+0000\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/87607/ja/)\n"
 "MIME-Version: 1.0\n"
@@ -56,17 +56,18 @@ msgstr ""
 
 #: ../source/lab/models.rst:31
 msgid ""
-"stationary heat conduction, of conductivity ``k``; conditions "
-"``temperature``, ``heat_flux``, ``convection``; macro ``q`` (the heat flux)."
-" With its option ``\"conductivity\": \"anisotropic\"``, ``k`` is a matrix "
-"(see below)."
-msgstr ""
-
-#: ../source/lab/models.rst:35
-msgid "``linear_elasticity``"
+"heat conduction, of conductivity ``k`` (convected by the flow of an "
+"``incompressible_flow`` module of the model with its option ``heat``); "
+"conditions ``temperature``, ``heat_flux``, ``convection``; macro ``q`` (the "
+"heat flux). With its option ``\"conductivity\": \"anisotropic\"``, ``k`` is "
+"a matrix (see below)."
 msgstr ""
 
 #: ../source/lab/models.rst:36
+msgid "``linear_elasticity``"
+msgstr ""
+
+#: ../source/lab/models.rst:37
 msgid ""
 "of Young's modulus ``E`` and Poisson's ratio ``nu``, in plane strain or "
 "plane stress in 2D; conditions ``fixed``, ``displacement``, ``roller`` "
@@ -75,33 +76,33 @@ msgid ""
 "``von_mises``..."
 msgstr ""
 
-#: ../source/lab/models.rst:41
+#: ../source/lab/models.rst:42
 msgid "``thermal_expansion``"
 msgstr ""
 
-#: ../source/lab/models.rst:42
+#: ../source/lab/models.rst:43
 msgid ""
 "coupling of a temperature (a variable of the model, or imported from another"
 " model) with a linear elasticity module: it adds :math:`-\\beta\\alpha(T - "
 "T_{ref})I` to the stress."
 msgstr ""
 
-#: ../source/lab/models.rst:45
+#: ../source/lab/models.rst:46
 msgid "``electrostatics``"
 msgstr ""
 
-#: ../source/lab/models.rst:46
+#: ../source/lab/models.rst:47
 msgid ""
 "the electric potential ``V``, :math:`-\\mathrm{div}(\\varepsilon_0 "
 "\\varepsilon_r \\nabla V) = \\rho_v`, of relative permittivity ``eps_r`` "
 "(see below)."
 msgstr ""
 
-#: ../source/lab/models.rst:49
+#: ../source/lab/models.rst:50
 msgid "``electric_currents``"
 msgstr ""
 
-#: ../source/lab/models.rst:50
+#: ../source/lab/models.rst:51
 msgid ""
 "the electric potential ``V`` of a steady current, "
 ":math:`-\\mathrm{div}(\\sigma \\nabla V) = Q_j`, of electrical conductivity "
@@ -109,17 +110,52 @@ msgid ""
 "the model (see below)."
 msgstr ""
 
-#: ../source/lab/models.rst:54
+#: ../source/lab/models.rst:55
+msgid "``magnetostatics``"
+msgstr ""
+
+#: ../source/lab/models.rst:56
+msgid ""
+"the potential ``A`` (2D), :math:`-\\mathrm{div}((\\nabla A - "
+"B_r^\\perp)/(\\mu_0\\mu_r)) = J_z`, of relative permeability ``mu_r`` "
+"(possibly of :math:`|B|`) and remanent flux density ``B_r`` (magnets); the "
+"forces on the parts (see below)."
+msgstr ""
+
+#: ../source/lab/models.rst:60
+msgid "``eddy_currents``"
+msgstr ""
+
+#: ../source/lab/models.rst:61
+msgid ""
+"the potential ``Ar`` + i ``Ai`` (2D, time harmonic), "
+":math:`-\\mathrm{div}(\\nabla A/(\\mu_0\\mu_r)) = J_z + \\sigma_e(-i\\omega "
+"A + U)`; the conductors of given currents, their impedance, the Joule heat "
+"(induction heating), the mean forces (see below)."
+msgstr ""
+
+#: ../source/lab/models.rst:65
+msgid "``incompressible_flow``"
+msgstr ""
+
+#: ../source/lab/models.rst:66
+msgid ""
+"the velocity ``u`` and the pressure ``p`` of an incompressible Newtonian "
+"fluid (Navier-Stokes, or Stokes), of density ``rho`` and dynamic viscosity "
+"``mu`` (see below)."
+msgstr ""
+
+#: ../source/lab/models.rst:69
 msgid "``pde``"
 msgstr ""
 
-#: ../source/lab/models.rst:55
+#: ../source/lab/models.rst:70
 msgid ""
 "a partial differential equation of a scalar or vector unknown, in "
 "coefficient or general form, of order 0, 1 or 2 in time (see below)."
 msgstr ""
 
-#: ../source/lab/models.rst:58
+#: ../source/lab/models.rst:73
 msgid ""
 "The form of a module is in sections, opened or closed by a click on their "
 "title: *Equation* (the equation it solves, with the options which change it:"
@@ -144,15 +180,15 @@ msgid ""
 "solution (no imposed temperature, no displacement constraint)."
 msgstr ""
 
-#: ../source/lab/models.rst:81
+#: ../source/lab/models.rst:96
 msgid "Anisotropic properties"
 msgstr ""
 
-#: ../source/lab/models.rst:83
+#: ../source/lab/models.rst:98
 msgid "The temperature in a fibre composite plate: isotherms along the fibres"
 msgstr ""
 
-#: ../source/lab/models.rst:87
+#: ../source/lab/models.rst:102
 msgid ""
 "Some properties are tensors for an option of their module: the conductivity "
 "of a heat conduction module with ``\"conductivity\": \"anisotropic\"`` is a "
@@ -168,30 +204,30 @@ msgid ""
 "of the fibres:"
 msgstr ""
 
-#: ../source/lab/models.rst:105
+#: ../source/lab/models.rst:120
 msgid ""
 "The heat conduction module can be *unfolded* (tree action) into the "
 "equivalent terms and generic conditions, a starting point to write a "
 "variant."
 msgstr ""
 
-#: ../source/lab/models.rst:112
+#: ../source/lab/models.rst:127
 msgid "Electrostatics module"
 msgstr ""
 
-#: ../source/lab/models.rst:114
+#: ../source/lab/models.rst:129
 msgid ""
 "The ``electrostatics`` module computes the electric potential :math:`V` of a"
 " static distribution of charges,"
 msgstr ""
 
-#: ../source/lab/models.rst:117
+#: ../source/lab/models.rst:132
 msgid ""
 "-\\mathrm{div}(\\varepsilon_0 \\varepsilon_r \\nabla V) = \\rho_v, \\qquad\n"
 "E = -\\nabla V, \\qquad D = \\varepsilon_0 \\varepsilon_r E,"
 msgstr ""
 
-#: ../source/lab/models.rst:122
+#: ../source/lab/models.rst:137
 msgid ""
 "in SI units: :math:`\\varepsilon_0 = 8.8541878128\\,10^{-12}` F/m (the data "
 "``eps0`` of the model), the relative permittivity ``eps_r`` (a property: a "
@@ -202,22 +238,22 @@ msgid ""
 "``electric_displacement``. Its conditions:"
 msgstr ""
 
-#: ../source/lab/models.rst:130
+#: ../source/lab/models.rst:145
 msgid "``potential``: the potential of a conductor, :math:`V = V_0`;"
 msgstr ""
 
-#: ../source/lab/models.rst:131 ../source/lab/models.rst:177
+#: ../source/lab/models.rst:146 ../source/lab/models.rst:192
 msgid "``ground``: :math:`V = 0`;"
 msgstr ""
 
-#: ../source/lab/models.rst:132
+#: ../source/lab/models.rst:147
 msgid ""
 "``surface_charge``: a charge density on the boundary, :math:`-D\\cdot n = "
 "\\sigma_s` (C/m²); a boundary without condition has no charge, "
 ":math:`D\\cdot n = 0` (a plane of symmetry, an insulator);"
 msgstr ""
 
-#: ../source/lab/models.rst:135
+#: ../source/lab/models.rst:150
 msgid ""
 "``floating``: a conductor of unknown potential, constant on its boundary, "
 "and of given total charge ``charge`` (C, 0 for an isolated conductor). The "
@@ -226,7 +262,7 @@ msgid ""
 "(``potentials``)."
 msgstr ""
 
-#: ../source/lab/models.rst:141
+#: ../source/lab/models.rst:156
 msgid ""
 "At least one ``potential`` or ``ground`` condition fixes the potential (a "
 "floating conductor alone leaves it defined up to a constant). The results "
@@ -242,23 +278,23 @@ msgid ""
 " computes the capacitance of a coaxial cable."
 msgstr ""
 
-#: ../source/lab/models.rst:157
+#: ../source/lab/models.rst:172
 msgid "Electric currents module"
 msgstr ""
 
-#: ../source/lab/models.rst:159
+#: ../source/lab/models.rst:174
 msgid ""
 "The ``electric_currents`` module computes the electric potential :math:`V` "
 "of a steady (direct) current in a conductor,"
 msgstr ""
 
-#: ../source/lab/models.rst:162
+#: ../source/lab/models.rst:177
 msgid ""
 "-\\mathrm{div}(\\sigma \\nabla V) = Q_j, \\qquad E = -\\nabla V, \\qquad\n"
 "J = \\sigma E,"
 msgstr ""
 
-#: ../source/lab/models.rst:167
+#: ../source/lab/models.rst:182
 msgid ""
 "of electrical conductivity :math:`\\sigma`, the property ``sigma_e`` "
 "(``sigma`` is the stress of the elasticity module; S/m: a number, or a "
@@ -269,18 +305,18 @@ msgid ""
 "``current_density`` and ``joule_heat``. Its conditions:"
 msgstr ""
 
-#: ../source/lab/models.rst:176
+#: ../source/lab/models.rst:191
 msgid "``potential``: an electrode at the potential :math:`V_0`;"
 msgstr ""
 
-#: ../source/lab/models.rst:178
+#: ../source/lab/models.rst:193
 msgid ""
 "``current_density``: a current density entering through the boundary, "
 ":math:`-J\\cdot n = j` (A/m²); a boundary without condition is insulated, "
 ":math:`J\\cdot n = 0`;"
 msgstr ""
 
-#: ../source/lab/models.rst:181
+#: ../source/lab/models.rst:196
 msgid ""
 "``terminal``: an electrode of unknown potential, constant on its boundary, "
 "through which a given total current ``current`` (A) enters. As for a "
@@ -289,7 +325,7 @@ msgid ""
 " the boundary."
 msgstr ""
 
-#: ../source/lab/models.rst:187
+#: ../source/lab/models.rst:202
 msgid ""
 "At least one ``potential`` or ``ground`` condition fixes the potential. The "
 "results give the Joule power :math:`P = \\int J\\cdot E` (``joule_power``) "
@@ -302,7 +338,7 @@ msgid ""
 "2D, the currents and the power are per unit length along :math:`z`."
 msgstr ""
 
-#: ../source/lab/models.rst:197
+#: ../source/lab/models.rst:212
 msgid ""
 "With ``\"joule_heating\": \"heat_conduction\"``, the Joule heat ``Q_joule`` "
 "is a source of the heat conduction module of the same model, whose "
@@ -312,21 +348,467 @@ msgid ""
 "method. ``examples/busbar_joule.json`` heats a copper bar."
 msgstr ""
 
-#: ../source/lab/models.rst:207
+#: ../source/lab/models.rst:222
+msgid "Magnetostatics module"
+msgstr ""
+
+#: ../source/lab/models.rst:224
+msgid ""
+"The ``magnetostatics`` module computes the magnetic field of steady currents"
+" and of permanent magnets in 2D, in a plane section (the fields independent "
+"of :math:`z`). The vector potential is :math:`A\\,e_z`, its component "
+":math:`A` the variable of the module (Wb/m), and"
+msgstr ""
+
+#: ../source/lab/models.rst:229
+msgid ""
+"B = \\mathrm{curl}(A\\,e_z) = \\left(\\frac{\\partial A}{\\partial y},\n"
+"-\\frac{\\partial A}{\\partial x}\\right), \\qquad\n"
+"H = \\frac{B - B_r}{\\mu_0\\mu_r}, \\qquad \\mathrm{curl}\\,H = J_z, \\qquad\n"
+"\\text{that is} \\quad\n"
+"-\\mathrm{div}\\left(\\frac{\\nabla A - B_r^\\perp}{\\mu_0\\mu_r}\\right) = J_z,"
+msgstr ""
+
+#: ../source/lab/models.rst:237
+msgid ""
+":math:`B_r^\\perp = (-B_{r,y}, B_{r,x})`, in SI units: :math:`\\mu_0 = "
+"1.25663706212\\,10^{-6}` H/m (the data ``mu_0`` of the model), the relative "
+"permeability ``mu_r`` (a property), the remanent flux density ``B_r`` (a "
+"vector property, T, zero but in the permanent magnets, whose ``mu_r`` is "
+"then their recoil permeability, close to 1), the current density :math:`J_z`"
+" (its source, A/m², positive out of the plane). The permeability of an iron "
+"may depend on :math:`|B|`, the macro ``B_norm``: ``1 + 999/(1 + "
+"pow(B_norm/1.5, 6))`` saturates above 1.5 T, for instance (the problem is "
+"then solved by Newton's method; :math:`H = B/(\\mu_0\\mu_r)` should increase"
+" with :math:`B`). The macros ``B_field`` and ``H_field`` are exported as "
+"``magnetic_flux_density`` and ``magnetic_field``. The isolines of :math:`A` "
+"are the flux lines (:math:`B` is tangent to them), and the flux between two "
+"points, per unit length, is the difference of the values of :math:`A`. Its "
+"conditions:"
+msgstr ""
+
+#: ../source/lab/models.rst:252
+msgid ""
+"``flux_line``: :math:`A = 0`, the boundary is a flux line (:math:`B` "
+"tangent): the far boundary of the air around a device, a plane of "
+"antisymmetry;"
+msgstr ""
+
+#: ../source/lab/models.rst:255
+msgid ""
+"``potential``: :math:`A = A_0` (:math:`A = -B_0 x`: a uniform field "
+":math:`B_0` along :math:`y`);"
+msgstr ""
+
+#: ../source/lab/models.rst:257
+msgid ""
+"``surface_current``: a current density on the boundary, :math:`-n\\times H ="
+" K_z` (A/m), with no field outside; a boundary without condition has "
+":math:`n\\times H = 0`, :math:`B` normal to it (a plane of symmetry, the "
+"face of an iron of infinite permeability)."
+msgstr ""
+
+#: ../source/lab/models.rst:262
+msgid ""
+"At least one ``flux_line`` or ``potential`` condition fixes the potential. "
+"The results give the energy :math:`W = \\frac12\\int H\\cdot B` "
+"(``magnetic_energy``, for linear materials without magnets), the mean of "
+":math:`A` on each domain of a source (``mean_A``: the flux linking a turn of"
+" a coil is the difference of the means on its two sides; with :math:`N` "
+"turns and a current :math:`I`, :math:`J_z = NI/S`, its inductance is "
+":math:`N(\\bar A_+ - \\bar A_-)/I`), and the force and the torque about the "
+"origin (``forces``, ``torques``, by selection) on each part: the domain "
+"selections of its properties and sources but ``all``. They come from the "
+"Maxwell stress tensor of the air, :math:`T = (B\\otimes B - \\frac12|B|^2 "
+"I)/\\mu_0`, as :math:`F = -\\int T\\nabla\\varphi` and :math:`\\tau = -\\int"
+" x\\times T\\nabla\\varphi`, :math:`\\varphi` equal to 1 on the nodes of the"
+" part and 0 elsewhere: the integral of :math:`T n` around the part, on the "
+"layer of elements that surrounds it, as accurate as the energy (the virtual "
+"work). A part should then be surrounded by air (no current, :math:`\\mu_r` ="
+" 1), not touch another one. Two wires of opposite currents repel each other "
+"by :math:`\\mu_0 I^2/(2\\pi d)` per unit length, and the torque on a magnet "
+"in a uniform field is :math:`m B_0`: both found within :math:`4\\,10^{-4}` "
+"(``tests/test_magnetostatics.py``). The equation is written multiplied by "
+":math:`\\mu_0` in the script (its matrix of order 1), so are the sources. "
+"The quantities are per unit length along :math:`z`. "
+"``examples/electromagnet.json`` computes the force of an electromagnet on "
+"its armature."
+msgstr ""
+
+#: ../source/lab/models.rst:289
+msgid "Eddy currents module"
+msgstr ""
+
+#: ../source/lab/models.rst:291
+msgid ""
+"The ``eddy_currents`` module computes the magnetic field of alternating "
+"currents and the currents it induces in the conductors, in 2D (a plane "
+"section) and in the time harmonic regime: the fields are phasors, a quantity"
+" :math:`a(t) = \\mathrm{Re}(\\hat a\\,e^{i\\omega t})`, :math:`\\omega = "
+"2\\pi f` (``frequency``: :math:`f` in Hz). With :math:`A = A_r + iA_i` the "
+"potential (the variables ``Ar`` and ``Ai``, its real and imaginary parts),"
+msgstr ""
+
+#: ../source/lab/models.rst:298
+msgid ""
+"-\\mathrm{div}\\left(\\frac{\\nabla A}{\\mu_0\\mu_r}\\right) = J_z + \\sigma_e E,\n"
+"\\qquad E = -i\\omega A + U,"
+msgstr ""
+
+#: ../source/lab/models.rst:303
+msgid ""
+":math:`\\sigma_e` the electrical conductivity (a property, 0 in the air and "
+"the coils), :math:`J_z` the amplitude of the current density in the coils "
+"(its source, with its ``phase`` in degrees, :math:`J_z e^{i\\varphi}`: "
+"polyphase coils), :math:`U` the voltage per unit length of a conductor (its "
+"source along :math:`z`, uniform on it). GWFL is real: the script writes the "
+"real and imaginary parts of the equation, two coupled real equations "
+"(``B_re``, ``B_im``, ``E_re``, ``E_im`` the parts of :math:`B = "
+"\\mathrm{curl}(A\\,e_z)` and :math:`E`). The relative permeability ``mu_r`` "
+"may depend on ``B_norm``, :math:`(|B_r|^2 + |B_i|^2)^{1/2}`: an effective "
+"permeability, an approximation of a saturation (the transient eddy currents "
+"describe it exactly). Its conditions: ``flux_line``, ``potential`` and "
+"``surface_current`` as in magnetostatics (of phase 0), and ``conductor``, on"
+" a domain: :math:`U` is an unknown of the conductor (two of the problem), "
+"such that its net current :math:`\\int\\sigma_e E` is :math:`I "
+"e^{i\\varphi}` (``current``, the amplitude, along :math:`z`; ``phase`` in "
+"degrees). A conducting domain without such a condition has :math:`U = 0`: "
+"its net current is free (a conductor short-circuited at its ends); an "
+"isolated conductor needs one, with a zero current. Without a flux line or an"
+" imposed potential, the conductivity fixes the potential. The results give "
+"the extreme values of ``Ar`` and ``Ai``, the mean Joule power "
+"(``joule_power``, of the mean Joule heat :math:`\\frac12\\sigma_e|E|^2`, the"
+" macro ``Q_joule``), on each conductor its voltage per unit length ``U`` "
+"(its parts), its losses, and with a current its impedance per unit length "
+":math:`Z = U/I`, as its resistance (:math:`\\Omega`/m) and its inductance "
+"(:math:`X/\\omega`, H/m), and the mean forces and torques on the parts, from"
+" the mean Maxwell stress :math:`\\frac{1}{2\\mu_0}(B_r\\otimes B_r + "
+"B_i\\otimes B_i - \\frac12(|B_r|^2 + |B_i|^2)I)` (as in magnetostatics; the "
+"parts: the domain selections of the properties, the sources and the "
+"conductors). The option ``joule_heating`` makes the mean Joule heat a source"
+" of the heat conduction of the model (the induction heating). Exported: the "
+"parts of :math:`B` and of the eddy currents :math:`\\sigma_e E`, their "
+"amplitudes, the Joule heat."
+msgstr ""
+
+#: ../source/lab/models.rst:335
+msgid ""
+"``tests/test_eddy_currents.py`` checks the skin effect in a plate (the "
+"analytical losses within :math:`2\\,10^{-3}`), the phase of a source, the "
+"impedance of a round wire of radius :math:`2\\delta` (the Bessel functions: "
+":math:`R_{ac}/R_{dc}` = 1.265, its resistance and inductance within "
+":math:`5\\,10^{-3}`), the mean force between two conductors of opposite "
+"currents and the induction heating of the plate (the heat flowing out, the "
+"Joule power)."
+msgstr ""
+
+#: ../source/lab/models.rst:345
+msgid "Incompressible flow module"
+msgstr ""
+
+#: ../source/lab/models.rst:347
+msgid ""
+"The ``incompressible_flow`` module computes the velocity :math:`u` and the "
+"pressure :math:`p` of an incompressible Newtonian fluid,"
+msgstr ""
+
+#: ../source/lab/models.rst:350
+msgid ""
+"\\rho\\left(\\frac{\\partial u}{\\partial t} + (\\nabla u)\\,u\\right)\n"
+"- \\mathrm{div}\\,\\sigma = f, \\qquad \\mathrm{div}\\,u = 0, \\qquad\n"
+"\\sigma = -p I + 2\\mu D(u), \\quad D(u) = \\frac{\\nabla u + \\nabla u^T}{2},"
+msgstr ""
+
+#: ../source/lab/models.rst:356
+msgid ""
+"of density ``rho`` (kg/m³) and dynamic viscosity ``mu`` (Pa·s; the fluids of"
+" the library give both), the volume force :math:`f` its source (N/m³, "
+":math:`\\rho g` for the gravity). With ``\"convection\": \"stokes\"``, the "
+"convection term :math:`(\\nabla u)\\,u` is left out: a creeping flow, a "
+"linear problem, the density then only needed in time; otherwise (the "
+"default, ``navier_stokes``) the problem is solved by Newton's method. The "
+"module acts on two variables of the model, created with it: the velocity "
+"(``variable``, a vector of degree 2) and the pressure (``pressure``, a "
+"scalar of degree 1): the Taylor-Hood elements, stable (the degree of the "
+"velocity must be above that of the pressure, unless the flow is stabilized, "
+"see below). The macros ``strain_rate`` (:math:`D(u)`), ``sigma_f`` "
+"(:math:`\\sigma`) and ``vorticity`` (the curl of :math:`u`, a scalar in 2D, "
+"a vector in 3D, exported) can be used in the expressions. Its conditions:"
+msgstr ""
+
+#: ../source/lab/models.rst:371
+msgid "``wall``: :math:`u = 0` (no-slip);"
+msgstr ""
+
+#: ../source/lab/models.rst:372
+msgid ""
+"``velocity``: an imposed velocity (an inlet, a moving wall); an expression "
+"of the coordinates and of the time, ``[4*Um*y*(H-y)/sqr(H), 0]`` for a "
+"parabolic profile;"
+msgstr ""
+
+#: ../source/lab/models.rst:375
+msgid ""
+"``slip``: :math:`u\\cdot n = 0` without tangential stress (a plane of "
+"symmetry, a free surface that does not move), imposed by Nitsche's method;"
+msgstr ""
+
+#: ../source/lab/models.rst:377
+msgid ""
+"``pressure``: an outlet, :math:`\\mu \\nabla u\\, n - p n = -p_0 n` (the "
+"\"do-nothing\" condition: a developed flow leaves the domain unchanged, the "
+"Poiseuille flow being exact);"
+msgstr ""
+
+#: ../source/lab/models.rst:380
+msgid "``traction``: an imposed stress vector, :math:`\\sigma n = g`."
+msgstr ""
+
+#: ../source/lab/models.rst:382
+msgid ""
+"A boundary without condition is a ``traction`` with :math:`g = 0`. When the "
+"velocity is imposed on the whole boundary (a closed cavity), the pressure is"
+" only defined up to a constant: the script then fixes it at a node (a "
+"multiplier of a single node: the mean as a constraint would fill the "
+"factorization of the matrix), then sets its mean to zero after the solve. "
+"The results give the maximum velocity, the extreme pressures, the flow rate "
+":math:`\\int_\\Gamma u\\cdot n` through each boundary of imposed velocity, "
+"pressure or traction (``flow_rates``, positive when leaving), and the force "
+"of the fluid on each boundary of imposed velocity (``forces``, "
+":math:`-\\int_\\Gamma \\sigma n`, a vector), computed as the charges of the "
+"electrostatics module from the momentum equation tested by the functions "
+"equal to :math:`e_k` on its nodes (much more accurate than the stress "
+"integrated on the boundary; at a node shared with another boundary of "
+"imposed velocity, the force is split between both)."
+msgstr ""
+
+#: ../source/lab/models.rst:397
+msgid ""
+"In time (a transient solver), the velocity has a time derivative of the "
+"first order, the pressure none: the implicit schemes only (theta-method, "
+"BDF2). The Newton iterations start from the solution of the previous step; a"
+" stationary Navier-Stokes flow, from zero: at higher Reynolds numbers, a "
+"transient solver run up to the steady state helps them converge."
+msgstr ""
+
+#: ../source/lab/models.rst:403
+msgid ""
+"With ``\"stabilization\": \"supg_pspg\"``, the script adds to the equations "
+"the residual of the momentum equation, :math:`r = \\rho(\\partial "
+"u/\\partial t + (\\nabla u)\\,u) + \\nabla p - \\mu\\Delta u - f` (the macro"
+" ``res_flow``; :math:`\\mu\\Delta u` from degree 2, for "
+":math:`\\mathrm{div}\\,2\\mu D(u)`, :math:`\\mu` constant on each element), "
+"tested on each element by :math:`\\tau(\\rho(\\nabla v)\\,u - \\nabla q)`, "
+":math:`v` and :math:`q` the test functions of the velocity and of the "
+"pressure (SUPG, which stabilizes a dominant convection, and PSPG, which "
+"makes equal degrees stable: P1/P1, P2/P2), and a grad-div term "
+":math:`\\tau_C\\rho\\,\\mathrm{div}\\,u\\,\\mathrm{div}\\,v` (better mass "
+"conservation), with"
+msgstr ""
+
+#: ../source/lab/models.rst:415
+msgid ""
+"\\tau = \\frac{\\tau_M}{\\rho}, \\quad\n"
+"\\tau_M = \\left(\\frac{4}{\\Delta t^2} + \\frac{4|u|^2}{h^2}\n"
+"+ 9\\left(\\frac{4\\nu}{h^2}\\right)^2\\right)^{-1/2}, \\quad\n"
+"\\tau_C = \\frac{h^2}{4 d\\,\\tau_M}"
+msgstr ""
+
+#: ../source/lab/models.rst:422
+msgid ""
+"(``tau_flow``; :math:`\\nu = \\mu/\\rho`, :math:`h` the size of the element "
+"over the degree of the velocity, :math:`d` the dimension, the first term in "
+"time only, the second with the convection only). The method is consistent: "
+"the exact solution satisfies the stabilized equations, the Poiseuille flow "
+"stays exact with P2 elements. With P1/P1 elements, the viscous term of the "
+"residual vanishes, and the pressure converges at first order only. The "
+"stabilization makes the flow somewhat more diffusive on a coarse mesh: on "
+"the cylinder of the example, the drag coefficient 5.590 with P2/P1, 5.581 "
+"with P2/P2, 5.601 with P1/P1 (for 5.579 without)."
+msgstr ""
+
+#: ../source/lab/models.rst:432
+msgid ""
+"The option ``heat`` couples the flow with the ``heat_conduction`` module of "
+"the same model (its temperature :math:`T`, solved together with the flow by "
+"Newton's method):"
+msgstr ""
+
+#: ../source/lab/models.rst:436
+msgid ""
+"``convection``: the heat is carried by the flow (forced convection), the "
+"term :math:`\\rho c_p\\, u\\cdot\\nabla T` added to the heat equation, its "
+"density (that of the fluid, the same data ``rho``) and its heat capacity "
+"``cp`` then needed; with the stabilization of the flow, the heat equation "
+"gets its SUPG term too, :math:`\\tau_T (u\\cdot\\nabla w)` times its "
+"residual, :math:`\\tau_T` as :math:`\\tau_M` with the thermal diffusivity "
+":math:`\\kappa = k/(\\rho c_p)` for :math:`\\nu` (the macro ``tau_heat``; "
+"the temperature does not then oscillate at the boundary layers that the mesh"
+" does not resolve);"
+msgstr ""
+
+#: ../source/lab/models.rst:445
+msgid ""
+"``boussinesq``: besides, the buoyancy (natural convection), the volume force"
+" :math:`-\\rho\\beta(T - T_{ref})\\,g`, of volumetric thermal expansion "
+"coefficient ``beta`` (a property, 1/K), gravity ``gravity`` (a vector, "
+":math:`[0, -9.81]` by default, along :math:`-z` in 3D) and reference "
+"temperature ``T_ref`` (Boussinesq's approximation: the density varies with "
+"the temperature in this term only; the pressure is that without the "
+"hydrostatic part :math:`\\rho\\, g\\cdot x`)."
+msgstr ""
+
+#: ../source/lab/models.rst:453
+msgid ""
+"``examples/cylinder_flow.json`` is the benchmark 2D-1 of Schäfer and Turek, "
+"the flow around a cylinder in a channel at :math:`Re = 20`: its drag and "
+"lift coefficients :math:`2F/(\\rho U^2 D)` (500 times the components of the "
+"force on the cylinder), 5.5795 and 0.0106, within :math:`10^{-3}` on the "
+"mesh of the example. ``examples/cylinder_wake.json``, the benchmark 2D-2, is"
+" the same flow at :math:`Re = 100`, in time: the von Kármán vortex street."
+msgstr ""
+
+#: ../source/lab/models.rst:462
+msgid "Turbulence: the k-epsilon and k-omega SST models"
+msgstr ""
+
+#: ../source/lab/models.rst:464
+msgid ""
+"With ``\"turbulence\": \"k_epsilon\"`` (and the stabilization), the flow is "
+"turbulent, described by its mean (Reynolds averaged) velocity and pressure "
+"and by the standard k-epsilon model of Launder and Spalding: the turbulent "
+"kinetic energy :math:`k` (m²/s²) and its dissipation rate "
+":math:`\\varepsilon` (m²/s³) give a turbulent viscosity :math:`\\mu_t = "
+"\\rho C_\\mu k^2/\\varepsilon` (the macro ``mu_t``), added to :math:`\\mu` "
+"in :math:`\\sigma` (``mu_eff``; the pressure includes :math:`2\\rho k/3`), "
+"and"
+msgstr ""
+
+#: ../source/lab/models.rst:473
+msgid ""
+"\\rho\\left(\\frac{\\partial k}{\\partial t} + u\\cdot\\nabla k\\right)\n"
+"- \\mathrm{div}\\left(\\left(\\mu + \\frac{\\mu_t}{\\sigma_k}\\right)\\nabla k\\right)\n"
+"= P - \\rho\\varepsilon, \\qquad\n"
+"\\rho\\left(\\frac{\\partial \\varepsilon}{\\partial t} + u\\cdot\\nabla \\varepsilon\\right)\n"
+"- \\mathrm{div}\\left(\\left(\\mu + \\frac{\\mu_t}{\\sigma_\\varepsilon}\\right)\\nabla \\varepsilon\\right)\n"
+"= \\left(C_1 P - C_2\\rho\\varepsilon\\right)\\frac{\\varepsilon}{k},"
+msgstr ""
+
+#: ../source/lab/models.rst:482
+msgid ""
+":math:`P = 2\\mu_t D(u):D(u)` the production, :math:`C_\\mu` = 0.09, "
+":math:`C_1` = 1.44, :math:`C_2` = 1.92, :math:`\\sigma_k` = 1, "
+":math:`\\sigma_\\varepsilon` = 1.3 (data of the model: ``C_mu``, ``C1_eps``,"
+" ``C2_eps``, ``sigma_k``, ``sigma_eps``). With the option ``\"production\": "
+"\"kato_launder\"``, :math:`P = \\mu_t S\\Omega` (the limiter of Kato and "
+"Launder, :math:`S^2 = 2D(u):D(u)`, :math:`\\Omega^2 = 2W(u):W(u)`, :math:`W`"
+" the rotation rate): no production where the flow is a pure strain, as at a "
+"stagnation point, where the standard model overproduces :math:`k`. The "
+"module creates two more variables, of degree 1, the logarithms ``lnk`` and "
+"``lneps`` of :math:`k` and :math:`\\varepsilon`: positive by construction, "
+"whatever Newton's iterations do (dividing each equation by its unknown, "
+":math:`\\mathrm{div}(a\\nabla k)/k = \\mathrm{div}(a\\nabla \\ln k) + "
+"a|\\nabla \\ln k|^2`); :math:`k`, :math:`\\varepsilon` and :math:`\\mu_t` "
+"are exported (``k_turb``, ``eps_turb``, ``mu_t``). Both equations get their "
+"SUPG term, as the heat (:math:`\\tau` with the diffusivity :math:`(\\mu + "
+"\\mu_t/\\sigma)/\\rho`)."
+msgstr ""
+
+#: ../source/lab/models.rst:500
+msgid ""
+"The walls (``wall``) are treated by wall functions, as in most codes: the "
+"mesh does not resolve the viscous sublayer; its boundary is taken at the "
+"distance :math:`\\delta_w` from the wall, half the height of the elements "
+"there, at least 11.06 viscous lengths (``delta_w``), where the velocity "
+"follows the log law :math:`u^+ = \\ln(\\delta_w^+)/\\kappa + B` "
+"(:math:`\\kappa` = 0.41, :math:`B` = 5.2): :math:`u\\cdot n = 0` (by "
+"Nitsche's method), the friction :math:`\\rho u_\\tau u/u^+` with "
+":math:`u_\\tau = C_\\mu^{1/4}k^{1/2}`, :math:`\\nabla k\\cdot n = 0`, "
+":math:`\\varepsilon = C_\\mu^{3/4}k^{3/2}/(\\kappa\\delta_w)`. The mesh "
+"there should then not be too fine (the first nodes at :math:`y^+` of 30 to "
+"some hundreds). At an imposed velocity (an inlet), :math:`k = "
+"\\frac{3}{2}(IU)^2` and :math:`\\varepsilon = C_\\mu^{3/4}k^{3/2}/l`, "
+":math:`U` the mean of :math:`|u|` there, :math:`I` the turbulence intensity "
+"(``intensity``, 0.05 by default) and :math:`l` its length scale "
+"(``length_scale``, about 7 % of the hydraulic diameter); the reference "
+"velocity ``U_ref`` gives the first values of :math:`k` and "
+":math:`\\varepsilon` everywhere. Outlets, slip conditions: zero normal "
+"gradients. With the heat convected, its conductivity gets the turbulent part"
+" :math:`c_p\\mu_t/Pr_t`, :math:`Pr_t` = 0.85."
+msgstr ""
+
+#: ../source/lab/models.rst:520
+msgid ""
+"The steady state is reached in time: Newton's method alone does not converge"
+" from the first values. A transient solver (implicit Euler, steps of about "
+"the time the flow takes to cross some elements), the inflow ramped up in "
+"time (``min(1, t/10)*...``), runs until nothing changes. Like any k-epsilon "
+"model, it is fair for attached flows, less so for separated ones: on a plane"
+" channel at :math:`Re = 10^5` (on its height), the developed flow has a "
+"friction coefficient of 0.0036 with 10 elements across (0.0038 with 20, 20 "
+"to 30 heights from the inlet, nearly developed), for 0.0041 by the "
+"correlation of Dean; behind a backward-facing step, the reattachment is at "
+"5.3 step heights (5.25 with Kato-Launder), the experiment at 6.26 (the "
+"k-epsilon models are known to find it too short)."
+msgstr ""
+
+#: ../source/lab/models.rst:532
+msgid ""
+"With ``\"turbulence\": \"k_omega_sst\"``, the model is the k-omega SST of "
+"Menter (in its 2003 form): :math:`\\varepsilon` is replaced by the specific "
+"dissipation rate :math:`\\omega` (1/s, the variable ``lnomega``, its "
+"logarithm, :math:`\\omega` exported as ``omega_turb``),"
+msgstr ""
+
+#: ../source/lab/models.rst:537
+msgid ""
+"\\rho\\left(\\frac{\\partial k}{\\partial t} + u\\cdot\\nabla k\\right)\n"
+"- \\mathrm{div}\\left(\\left(\\mu + \\sigma_k\\mu_t\\right)\\nabla k\\right)\n"
+"= \\tilde P - \\beta^*\\rho\\omega k, \\qquad\n"
+"\\rho\\left(\\frac{\\partial \\omega}{\\partial t} + u\\cdot\\nabla \\omega\\right)\n"
+"- \\mathrm{div}\\left(\\left(\\mu + \\sigma_\\omega\\mu_t\\right)\\nabla \\omega\\right)\n"
+"= \\gamma\\rho S^2 - \\beta\\rho\\omega^2\n"
+"+ 2(1 - F_1)\\rho\\sigma_{\\omega 2}\\frac{\\nabla k\\cdot\\nabla\\omega}{\\omega},"
+msgstr ""
+
+#: ../source/lab/models.rst:547
+msgid ""
+":math:`\\mu_t = \\rho a_1 k/\\max(a_1\\omega, SF_2)`, :math:`\\tilde P = "
+"\\min(\\mu_t S^2, 10\\beta^*\\rho\\omega k)`; the coefficients "
+":math:`\\sigma_k`, :math:`\\sigma_\\omega`, :math:`\\beta`, :math:`\\gamma` "
+"blend those of a k-omega model near the walls and those of a k-epsilon model"
+" away, by the function :math:`F_1` (``F1_sst``), of the distance to the "
+"walls. That distance (``wall_dist``, exported) is computed first, by a "
+"Poisson problem: :math:`-\\Delta\\varphi = 1`, :math:`\\varphi = 0` on the "
+"walls, :math:`y = \\sqrt{|\\nabla\\varphi|^2 + 2\\varphi} - "
+"|\\nabla\\varphi|` (exact for a plane wall). Constants: :math:`\\beta^*` = "
+"0.09, :math:`a_1` = 0.31, :math:`\\sigma_{k1}` = 0.85, :math:`\\sigma_{k2}` "
+"= 1, :math:`\\sigma_{\\omega 1}` = 0.5, :math:`\\sigma_{\\omega 2}` = 0.856,"
+" :math:`\\beta_1` = 0.075, :math:`\\beta_2` = 0.0828, :math:`\\gamma_1` = "
+"5/9, :math:`\\gamma_2` = 0.44 (``beta_star``, ``a1``, ``sigma_k1``...). The "
+"wall functions are those above, with :math:`\\omega = "
+"u_\\tau/(\\sqrt{\\beta^*}\\kappa\\delta_w)` at the walls, :math:`\\omega = "
+"\\varepsilon/(\\beta^* k)` at the inlets. Its friction on the channel above "
+"is 0.0038 (10 elements across), and it finds the reattachment behind the "
+"step at 6.5 step heights (``examples/backward_step.json``): the SST model is"
+" meant for the separated flows."
+msgstr ""
+
+#: ../source/lab/models.rst:570
 msgid "PDE module"
 msgstr ""
 
-#: ../source/lab/models.rst:209
+#: ../source/lab/models.rst:572
 msgid "The ``pde`` module solves an equation given by its coefficients:"
 msgstr ""
 
-#: ../source/lab/models.rst:211
+#: ../source/lab/models.rst:574
 msgid ""
 "m \\frac{\\partial^2 u}{\\partial t^2} + d \\frac{\\partial u}{\\partial t}\n"
 "- \\mathrm{div}(K \\nabla u + b\\, u - j) + v\\cdot\\nabla u + r u = f,"
 msgstr ""
 
-#: ../source/lab/models.rst:216
+#: ../source/lab/models.rst:579
 msgid ""
 "of coefficients ``K`` (the diffusion: a number or, with ``\"diffusion\": "
 "\"anisotropic\"``, a matrix), ``b`` (a conservative convection, a vector), "
@@ -335,13 +817,13 @@ msgid ""
 "\"general\"``),"
 msgstr ""
 
-#: ../source/lab/models.rst:222
+#: ../source/lab/models.rst:585
 msgid ""
 "m \\frac{\\partial^2 u}{\\partial t^2} + d \\frac{\\partial u}{\\partial t}\n"
 "- \\mathrm{div}\\,F = f,"
 msgstr ""
 
-#: ../source/lab/models.rst:227
+#: ../source/lab/models.rst:590
 msgid ""
 "of flux ``F``: any expression of ``u`` and of its gradient, ``(1 + "
 "sqr(u))*Grad_u`` for instance (the model is then nonlinear, solved by "
@@ -358,11 +840,11 @@ msgid ""
 "two unknowns, have their own coefficients."
 msgstr ""
 
-#: ../source/lab/models.rst:242
+#: ../source/lab/models.rst:605
 msgid "Its options:"
 msgstr ""
 
-#: ../source/lab/models.rst:244
+#: ../source/lab/models.rst:607
 msgid ""
 "``unknown``: ``scalar``, or ``vector`` (as many components as the dimension:"
 " changing it changes the variable). For a vector, ``K`` is the same for each"
@@ -372,7 +854,7 @@ msgid ""
 "component, as ``Grad_u``), and there is no ``b``."
 msgstr ""
 
-#: ../source/lab/models.rst:250
+#: ../source/lab/models.rst:613
 msgid ""
 "``time_order``: ``0``, ``1`` (:math:`d\\,\\partial u/\\partial t`, as the "
 "heat), ``2`` (:math:`m\\,\\partial^2 u/\\partial t^2`, a wave, and :math:`d`"
@@ -382,7 +864,7 @@ msgid ""
 "solves it with zero time derivatives."
 msgstr ""
 
-#: ../source/lab/models.rst:256
+#: ../source/lab/models.rst:619
 msgid ""
 "``stabilization``: ``none`` or ``supg``, for a scalar unknown in coefficient"
 " form. When the convection dominates (:math:`|v| h / K` large, h the size of"
@@ -395,7 +877,7 @@ msgid ""
 "solution satisfies it."
 msgstr ""
 
-#: ../source/lab/models.rst:267
+#: ../source/lab/models.rst:630
 msgid ""
 "Its conditions: ``imposed_value``, ``flux`` (:math:`F\\cdot n = g`, with "
 ":math:`F = K \\nabla u + b\\, u - j` in coefficient form, the flux of the "
@@ -404,7 +886,7 @@ msgid ""
 " coefficient form, exported as the field ``flux_u`` for a scalar unknown."
 msgstr ""
 
-#: ../source/lab/models.rst:273
+#: ../source/lab/models.rst:636
 msgid ""
 "A model may have several ``pde`` modules, each one on its own unknown (*Add "
 "pde* in its modules adds one on a new variable): a system of equations, "
@@ -416,11 +898,11 @@ msgid ""
 "``examples/membrane_wave.json`` use it."
 msgstr ""
 
-#: ../source/lab/models.rst:284
+#: ../source/lab/models.rst:647
 msgid "Materials"
 msgstr ""
 
-#: ../source/lab/models.rst:286
+#: ../source/lab/models.rst:649
 msgid ""
 "*Add from a library* (on the *Materials* node, a menu by category) copies a "
 "material of the built-in library (:ref:`lab-ref-materials`) or of your own "
@@ -431,48 +913,57 @@ msgid ""
 "materials and of the properties asked by the modules of the file."
 msgstr ""
 
-#: ../source/lab/models.rst:295
+#: ../source/lab/models.rst:658
 msgid "Terms"
 msgstr ""
 
-#: ../source/lab/models.rst:297
+#: ../source/lab/models.rst:660
 msgid ""
 "A term is a GWFL weak form integrated on a selection. The terms of a model "
 "sum to zero: a source is written ``\"-f*Test_u\"``::"
 msgstr ""
 
-#: ../source/lab/models.rst:302
+#: ../source/lab/models.rst:665
 msgid ""
 "A term that |gf| does not accept as linear is added as a nonlinear one, and "
 "the model is then solved by Newton's method."
 msgstr ""
 
-#: ../source/lab/models.rst:306
+#: ../source/lab/models.rst:669
 msgid "Generic conditions"
 msgstr ""
 
-#: ../source/lab/models.rst:308
+#: ../source/lab/models.rst:671
 msgid ""
 "Conditions on any variable (:ref:`lab-ref-conditions`): ``dirichlet`` (by "
 "simplification, multipliers or penalization), ``normal_dirichlet``, "
 "``neumann``, ``robin``."
 msgstr ""
 
-#: ../source/lab/models.rst:313
+#: ../source/lab/models.rst:676
 msgid "Solvers"
 msgstr ""
 
-#: ../source/lab/models.rst:315
+#: ../source/lab/models.rst:678
 msgid ""
 "The solver of a model is ``auto`` (linear or Newton, depending on the "
-"terms), ``linear`` or ``newton`` (maximum number of iterations, residual "
-"tolerance). For a linear model, the solve script checks the relative "
-"residual :math:`|KU - F|/|F|` and stops with an explicit error when it "
-"exceeds :math:`10^{-6}` (a singular system); when the system is singular but"
-" compatible, it is solved, with a warning."
+"terms), ``linear`` or ``newton``. Newton's method is the one of GetFEM with "
+"a scaled residual norm (see :ref:`ud-model-solvers-scaled`): its residual, "
+"scaled by the diagonal of the tangent matrix, does not depend on the units "
+"of the variables (a temperature and a magnetic potential, a velocity and a "
+"turbulent energy...), and it converges when it is reduced by the relative "
+"tolerance ``rtol`` (:math:`10^{-8}` by default) or is at the rounding level;"
+" full Newton steps first, then damped ones (NLEQ-ERR, NLEQ-RES) if they "
+"fail. ``max_iter`` caps its linear solves (100 by default), ``max_res`` adds"
+" an absolute tolerance on the norm of the residual (none by default). A "
+"remark of the solver, a convergence at the rounding level for instance, is "
+"in the ``notes`` of the results of the model. For a linear model, the solve "
+"script checks the relative residual :math:`|KU - F|/|F|` and stops with an "
+"explicit error when it exceeds :math:`10^{-6}` (a singular system); when the"
+" system is singular but compatible, it is solved, with a warning."
 msgstr ""
 
-#: ../source/lab/models.rst:322
+#: ../source/lab/models.rst:694
 msgid ""
 "The **linear solver** of a model solves its linear systems (the system of a "
 "linear model, the one of each Newton iteration otherwise): ``auto`` "
@@ -488,7 +979,7 @@ msgid ""
 " so (choose a direct solver or another preconditioner)."
 msgstr ""
 
-#: ../source/lab/models.rst:336
+#: ../source/lab/models.rst:708
 msgid ""
 "Several models are solved by a global **solver**: ``sequence`` (in order), "
 "or ``staggered`` (iterated until the relative change of the variables is "
@@ -496,13 +987,13 @@ msgid ""
 " by an **import**, on the same mesh for now::"
 msgstr ""
 
-#: ../source/lab/models.rst:343
+#: ../source/lab/models.rst:715
 msgid ""
 "Without a global solver, the models are solved in an order compatible with "
 "their imports. See ``examples/thermoelastic_plate.json``."
 msgstr ""
 
-#: ../source/lab/models.rst:346
+#: ../source/lab/models.rst:718
 msgid ""
 "**Several global solvers** run one after the other (*Compute*), in the order"
 " of the list. Each one starts from the initial values of the variables "
@@ -512,7 +1003,7 @@ msgid ""
 "initial values). A static preload, then a dynamics:"
 msgstr ""
 
-#: ../source/lab/models.rst:360
+#: ../source/lab/models.rst:732
 msgid ""
 "The beam starts at the static equilibrium (its initial acceleration, from "
 "the equation, is zero) and stays there. Each solver has its results, in its "
@@ -525,7 +1016,7 @@ msgid ""
 " script.py --solver preloaded`` one of them (after those it starts from)."
 msgstr ""
 
-#: ../source/lab/models.rst:371
+#: ../source/lab/models.rst:743
 msgid ""
 "A step may also solve **some of the variables of a model**: ``\"model/u\"`` "
 "(or ``\"model/u,p\"``) solves ``u`` (and ``p``), the other variables of the "
@@ -541,7 +1032,7 @@ msgid ""
 "side."
 msgstr ""
 
-#: ../source/lab/models.rst:384
+#: ../source/lab/models.rst:756
 msgid ""
 "The properties of the modules are data of the model: a property given by two"
 " modules of a model (the density ``rho`` of a heat conduction and of an "
@@ -549,17 +1040,17 @@ msgid ""
 "are used, must be the same)."
 msgstr ""
 
-#: ../source/lab/models.rst:390
+#: ../source/lab/models.rst:762
 msgid "Transient problems"
 msgstr ""
 
-#: ../source/lab/models.rst:392
+#: ../source/lab/models.rst:764
 msgid ""
 "A ``transient`` global solver solves its models in time, from a start time "
 "to an end time by a fixed time step::"
 msgstr ""
 
-#: ../source/lab/models.rst:399
+#: ../source/lab/models.rst:771
 msgid ""
 "Whether a variable is solved in time, and how, is a choice of the solver, "
 "not of the physics: the same model may be solved stationary by one solver "
@@ -571,25 +1062,25 @@ msgid ""
 "parameters of the scheme):"
 msgstr ""
 
-#: ../source/lab/models.rst:408
+#: ../source/lab/models.rst:780
 msgid ""
 "``{\"type\": \"stationary\"}``: no time derivative, the equation solved at "
 "each time step (quasi-static: a heat conduction following imposed values "
 "that depend on the time, an elasticity driven by a temperature in time);"
 msgstr ""
 
-#: ../source/lab/models.rst:411
+#: ../source/lab/models.rst:783
 msgid "first order (the heat):"
 msgstr ""
 
-#: ../source/lab/models.rst:413
+#: ../source/lab/models.rst:785
 msgid ""
 "``{\"type\": \"theta\", \"theta\": 1}``: the :math:`\\theta`-method, "
 ":math:`\\theta = 1` implicit Euler (the default), :math:`\\theta = 1/2` "
 "Crank-Nicolson;"
 msgstr ""
 
-#: ../source/lab/models.rst:416
+#: ../source/lab/models.rst:788
 msgid ""
 "``{\"type\": \"bdf2\", \"start\": \"implicit_euler\"}``: BDF2, second order,"
 " its first step by implicit Euler (the default: monotone) or by Crank-"
@@ -597,18 +1088,18 @@ msgid ""
 " the initial values do not satisfy the conditions);"
 msgstr ""
 
-#: ../source/lab/models.rst:420
+#: ../source/lab/models.rst:792
 msgid ""
 "``{\"type\": \"rk2\"}``, ``{\"type\": \"rk4\"}``: the explicit Runge-Kutta "
 "schemes RK2 (Heun) and RK4 (the classical one), second and fourth order "
 "(:ref:`see below <lab-runge-kutta>`);"
 msgstr ""
 
-#: ../source/lab/models.rst:424
+#: ../source/lab/models.rst:796
 msgid "second order (the elastodynamics):"
 msgstr ""
 
-#: ../source/lab/models.rst:426
+#: ../source/lab/models.rst:798
 msgid ""
 "``{\"type\": \"newmark\", \"beta\": 0.25, \"gamma\": 0.5}``: Newmark's "
 "scheme, by default the average acceleration (second order, unconditionally "
@@ -616,7 +1107,7 @@ msgid ""
 ":math:`0 < \\beta \\le 1/2`;"
 msgstr ""
 
-#: ../source/lab/models.rst:430
+#: ../source/lab/models.rst:802
 msgid ""
 "``{\"type\": \"hht\", \"alpha\": -0.05}``: HHT-:math:`\\alpha` (Hilber-"
 "Hughes-Taylor), :math:`\\alpha \\in [-1/3, 0]`: second order, "
@@ -625,7 +1116,7 @@ msgid ""
 "acceleration);"
 msgstr ""
 
-#: ../source/lab/models.rst:435
+#: ../source/lab/models.rst:807
 msgid ""
 "``{\"type\": \"generalized_alpha\", \"rho_inf\": 0.8}``: the "
 "generalized-:math:`\\alpha` scheme (Chung and Hulbert), given by the "
@@ -636,7 +1127,7 @@ msgid ""
 "damped at once);"
 msgstr ""
 
-#: ../source/lab/models.rst:442
+#: ../source/lab/models.rst:814
 msgid ""
 "the explicit schemes (:ref:`see below <lab-explicit>`), after the implicit "
 "ones in the menu of the solver, their resolution being different (the "
@@ -644,7 +1135,7 @@ msgid ""
 " limit):"
 msgstr ""
 
-#: ../source/lab/models.rst:446
+#: ../source/lab/models.rst:818
 msgid ""
 "``{\"type\": \"explicit_newmark\", \"gamma\": 0.5}``: the explicit Newmark "
 "scheme (:math:`\\beta = 0`; :math:`\\gamma = 1/2`: the central difference "
@@ -652,7 +1143,7 @@ msgid ""
 "earlier file is made so at its opening;"
 msgstr ""
 
-#: ../source/lab/models.rst:450
+#: ../source/lab/models.rst:822
 msgid ""
 "``{\"type\": \"explicit_generalized_alpha\", \"rho_b\": 0.8}``: the explicit"
 " generalized-:math:`\\alpha` scheme of Hulbert and Chung (:ref:`see below "
@@ -661,7 +1152,7 @@ msgid ""
 "frequencies as :math:`\\rho_b` decreases (:math:`\\rho_b = 1`: none);"
 msgstr ""
 
-#: ../source/lab/models.rst:456
+#: ../source/lab/models.rst:828
 msgid ""
 "``{\"type\": \"rk4\"}``: the explicit Runge-Kutta scheme RK4, on the first "
 "order system of the displacement and its velocity, fourth order (:ref:`see "
@@ -670,14 +1161,14 @@ msgid ""
 "oscillations);"
 msgstr ""
 
-#: ../source/lab/models.rst:461
+#: ../source/lab/models.rst:833
 msgid ""
 "each with ``\"initial_acceleration\"``: ``\"equation\"`` (the default: from "
 "the equation at the start time, :math:`M a_0 = -G(u_0, v_0, t_0)`) or "
 "``\"zero\"`` (at rest)."
 msgstr ""
 
-#: ../source/lab/models.rst:465
+#: ../source/lab/models.rst:837
 msgid ""
 "In time, the heat conduction adds :math:`\\rho c_p \\partial T/\\partial t` "
 "(the term ``rho*cp*Dot_T*Test_T``), and its properties ``rho`` and ``cp`` "
@@ -698,20 +1189,20 @@ msgid ""
 "are solved together without difficulty, in one model or in coupled ones."
 msgstr ""
 
-#: ../source/lab/models.rst:484
+#: ../source/lab/models.rst:856
 msgid ""
 "The variables start from their **initial** value (a number or an expression "
 "of the coordinates and the parameters; 0 by default) and, second order in "
 "time, their **initial velocity** (``initial_velocity``, 0 by default)."
 msgstr ""
 
-#: ../source/lab/models.rst:488
+#: ../source/lab/models.rst:860
 msgid ""
 "The time ``t`` may appear in the expressions (sources, conditions, terms): "
 "the imposed values depending on it are interpolated again at each time step."
 msgstr ""
 
-#: ../source/lab/models.rst:491
+#: ../source/lab/models.rst:863
 msgid ""
 "At each time step, the models of the solver are solved in turn "
 "(``coupling``: ``sequence``) or by staggered iterations (``staggered``, with"
@@ -720,38 +1211,41 @@ msgid ""
 "elasticity) is then quasi-static."
 msgstr ""
 
-#: ../source/lab/models.rst:496
+#: ../source/lab/models.rst:868
 msgid "The time step is the same for all the variables of a solver."
 msgstr ""
 
-#: ../source/lab/models.rst:497
+#: ../source/lab/models.rst:869
 msgid ""
 "The results are saved every ``save.every`` steps and at the end: a |vtu| "
 "file each (``heat_00005.vtu``...), a ParaView collection ``heat.pvd``, and "
-"the scalar results (outputs, extrema) as series of the saved times "
-"(``series`` in the results); the final values are those shown as for a "
-"stationary model."
+"the scalar results (outputs, extrema, and those given per selection: the "
+"forces of a flow, ``forces.cylinder.x``...) as series of the saved times "
+"(``series`` in the results, curves in the window); the final values are "
+"those shown as for a stationary model. A model without |vtu| file "
+"(``\"vtu\": null``) saves its series without the fields, at every step with "
+"``\"save\": {\"every\": 1}``."
 msgstr ""
 
-#: ../source/lab/models.rst:503
+#: ../source/lab/models.rst:878
 msgid ""
 "See ``examples/plate_heating.json`` and ``examples/beam_vibration.json``."
 msgstr ""
 
-#: ../source/lab/models.rst:508
+#: ../source/lab/models.rst:883
 msgid "Time schemes: principle and implementation"
 msgstr ""
 
-#: ../source/lab/models.rst:510
+#: ../source/lab/models.rst:885
 msgid ""
 "**The principle.** Once discretized in space, a model in time is a system"
 msgstr ""
 
-#: ../source/lab/models.rst:512
+#: ../source/lab/models.rst:887
 msgid "M \\dot U + F(U, t) = 0,"
 msgstr ""
 
-#: ../source/lab/models.rst:516
+#: ../source/lab/models.rst:891
 msgid ""
 "where :math:`M` comes from the time derivative terms (the \"mass\": "
 ":math:`\\rho c_p` for the heat) and :math:`F` gathers all the other terms: "
@@ -761,11 +1255,11 @@ msgid ""
 "stationary problem,"
 msgstr ""
 
-#: ../source/lab/models.rst:523
+#: ../source/lab/models.rst:898
 msgid "M \\dot U_{n+1} + F(U_{n+1}, t_{n+1}) = 0,"
 msgstr ""
 
-#: ../source/lab/models.rst:527
+#: ../source/lab/models.rst:902
 msgid ""
 "and the scheme only gives :math:`\\dot U_{n+1}` as a function of the unknown"
 " :math:`U_{n+1}` and of the values of the previous steps. No term of "
@@ -777,17 +1271,17 @@ msgid ""
 "ones none."
 msgstr ""
 
-#: ../source/lab/models.rst:535
+#: ../source/lab/models.rst:910
 msgid "The schemes of first order equations all have the form"
 msgstr ""
 
-#: ../source/lab/models.rst:537
+#: ../source/lab/models.rst:912
 msgid ""
 "\\dot U_{n+1} = \\frac{c_0 U_{n+1} + c_1 U_n + c_2 U_{n-1}}{\\Delta t}\n"
 "+ c_3 \\dot U_n ."
 msgstr ""
 
-#: ../source/lab/models.rst:542
+#: ../source/lab/models.rst:917
 msgid ""
 "The :math:`\\theta`-method, :math:`(U_{n+1} - U_n)/\\Delta t = \\theta \\dot"
 " U_{n+1} + (1 - \\theta) \\dot U_n`: :math:`(c_0, c_1, c_2, c_3) = "
@@ -800,7 +1294,7 @@ msgid ""
 "conditionally stable."
 msgstr ""
 
-#: ../source/lab/models.rst:551
+#: ../source/lab/models.rst:926
 msgid ""
 "BDF2, :math:`\\dot U_{n+1} = (3 U_{n+1} - 4 U_n + U_{n-1})/(2 \\Delta t)`: "
 ":math:`(3/2, -2, 1/2, 0)`. Second order and L-stable (no oscillation, it "
@@ -815,7 +1309,7 @@ msgid ""
 "step, then BDF2 damps it."
 msgstr ""
 
-#: ../source/lab/models.rst:563
+#: ../source/lab/models.rst:938
 msgid ""
 "When the first step needs the initial derivative :math:`\\dot U_0` "
 "(:math:`c_3 \\neq 0`: :math:`\\theta < 1`, BDF2 started by Crank-Nicolson), "
@@ -823,7 +1317,7 @@ msgid ""
 "step of a tiny time step from the initial values)."
 msgstr ""
 
-#: ../source/lab/models.rst:569
+#: ../source/lab/models.rst:944
 msgid ""
 "**Second order equations** (the elastodynamics), :math:`M \\ddot U + G(U, "
 "\\dot U, t) = 0`, :math:`G` gathering all the terms but the inertia "
@@ -832,14 +1326,14 @@ msgid ""
 " :math:`U_{n+1}` and of :math:`U_n, V_n, A_n`:"
 msgstr ""
 
-#: ../source/lab/models.rst:575
+#: ../source/lab/models.rst:950
 msgid ""
 "A_{n+1} = \\frac{U_{n+1} - U_n}{\\beta \\Delta t^2} - \\frac{V_n}{\\beta \\Delta\n"
 "t} - \\frac{1 - 2\\beta}{2\\beta} A_n, \\qquad V_{n+1} = V_n + \\Delta t\n"
 "\\left((1 - \\gamma) A_n + \\gamma A_{n+1}\\right),"
 msgstr ""
 
-#: ../source/lab/models.rst:581
+#: ../source/lab/models.rst:956
 msgid ""
 "and Newmark's scheme is the equation written at :math:`t_{n+1}`, :math:`M "
 "A_{n+1} + G_{n+1} = 0`. The generalized-:math:`\\alpha` scheme (and HHT, "
@@ -847,26 +1341,26 @@ msgid ""
 "between the two times:"
 msgstr ""
 
-#: ../source/lab/models.rst:586
+#: ../source/lab/models.rst:961
 msgid ""
 "M \\left((1 - \\alpha_m) A_{n+1} + \\alpha_m A_n\\right) + (1 - \\alpha_f)\n"
 "G_{n+1} + \\alpha_f G_n = 0 ."
 msgstr ""
 
-#: ../source/lab/models.rst:591
+#: ../source/lab/models.rst:966
 msgid ""
 "It is written at :math:`t_{n+1}` too, without assembling :math:`G_n` again: "
 "with a **memory** :math:`m_n` such that :math:`G_n = -M m_n`, dividing by "
 ":math:`1 - \\alpha_f`,"
 msgstr ""
 
-#: ../source/lab/models.rst:595
+#: ../source/lab/models.rst:970
 msgid ""
 "M \\tilde A_{n+1} + G_{n+1} = 0, \\qquad \\tilde A_{n+1} = \\frac{(1 -\n"
 "\\alpha_m) A_{n+1} + \\alpha_m A_n - \\alpha_f m_n}{1 - \\alpha_f},"
 msgstr ""
 
-#: ../source/lab/models.rst:600
+#: ../source/lab/models.rst:975
 msgid ""
 "and the same equation gives :math:`G_{n+1} = -M \\tilde A_{n+1}`: the memory"
 " is updated by :math:`m_{n+1} = \\tilde A_{n+1}`. Only the inertia term "
@@ -884,7 +1378,7 @@ msgid ""
 "\\alpha_m + \\alpha_f)^2/4`."
 msgstr ""
 
-#: ../source/lab/models.rst:615
+#: ../source/lab/models.rst:990
 msgid ""
 "**The initial acceleration** :math:`A_0` solves :math:`M A_0 = -G(U_0, V_0, "
 "t_0)`: the residual :math:`r = -G` is assembled without inertia at the "
@@ -896,7 +1390,7 @@ msgid ""
 " rest instead."
 msgstr ""
 
-#: ../source/lab/models.rst:626
+#: ../source/lab/models.rst:1001
 msgid ""
 "**The explicit schemes.** The explicit Newmark scheme (``explicit_newmark``,"
 " Newmark with :math:`\\beta = 0`): the displacement at the new time is then "
@@ -905,14 +1399,14 @@ msgid ""
 "acceleration: the equation is still written at :math:`t_{n+1}`,"
 msgstr ""
 
-#: ../source/lab/models.rst:633
+#: ../source/lab/models.rst:1008
 msgid ""
 "M A_{n+1} = -G(U_{n+1}, V^*, t_{n+1}), \\qquad\n"
 "V^* = V_n + (1 - \\gamma) \\Delta t\\, A_n, \\qquad\n"
 "V_{n+1} = V^* + \\gamma \\Delta t\\, A_{n+1},"
 msgstr ""
 
-#: ../source/lab/models.rst:639
+#: ../source/lab/models.rst:1014
 msgid ""
 ":math:`G` (all the terms but the inertia, a damping taken at the predicted "
 "velocity :math:`V^*`) is only evaluated, never solved: no Newton iteration, "
@@ -936,7 +1430,7 @@ msgid ""
 "the same result in one model or in two (the temperature solved first)."
 msgstr ""
 
-#: ../source/lab/models.rst:661
+#: ../source/lab/models.rst:1036
 msgid ""
 "The **explicit generalized-**:math:`\\alpha` scheme (Hulbert and Chung, "
 "1996) adds a numerical damping of the high frequencies, as HHT and the "
@@ -944,7 +1438,7 @@ msgid ""
 "weights the stiffness at the new time: it is implicit),"
 msgstr ""
 
-#: ../source/lab/models.rst:666
+#: ../source/lab/models.rst:1041
 msgid ""
 "M \\big((1 - \\alpha_m) A_{n+1} + \\alpha_m A_n\\big) &= -G(U_n, V_n, t_n), \\\\\n"
 "U_{n+1} &= U_n + \\Delta t V_n + \\Delta t^2 \\big((\\tfrac12 - \\beta)\n"
@@ -952,7 +1446,7 @@ msgid ""
 "V_{n+1} &= V_n + \\Delta t \\big((1 - \\gamma) A_n + \\gamma A_{n+1}\\big),"
 msgstr ""
 
-#: ../source/lab/models.rst:673
+#: ../source/lab/models.rst:1048
 msgid ""
 "with :math:`\\alpha_m = (2\\rho_b - 1)/(1 + \\rho_b)`, :math:`\\beta = (5 - "
 "3\\rho_b)/((1 + \\rho_b)^2(2 - \\rho_b))`, :math:`\\gamma = 3/2 - "
@@ -966,7 +1460,7 @@ msgid ""
 "first order)."
 msgstr ""
 
-#: ../source/lab/models.rst:684
+#: ../source/lab/models.rst:1059
 msgid ""
 "An explicit scheme is stable if :math:`\\Delta t\\, \\omega_{max} \\le "
 "\\Omega`: :math:`1/\\sqrt{\\gamma/2}` for Newmark (2 for the central "
@@ -983,7 +1477,7 @@ msgid ""
 " a normal component."
 msgstr ""
 
-#: ../source/lab/models.rst:700
+#: ../source/lab/models.rst:1075
 msgid ""
 "**The explicit Runge-Kutta schemes** (``rk2``: Heun's, the explicit "
 "trapezoidal rule; ``rk4``: the classical one) integrate :math:`M \\dot U = "
@@ -1012,14 +1506,14 @@ msgid ""
 "the derivatives at the saved time (from the equation)."
 msgstr ""
 
-#: ../source/lab/models.rst:726
+#: ../source/lab/models.rst:1101
 msgid ""
 "**The implementation.** The scheme is written in the script with GWFL macros"
 " and data of the model, updated by the time loop (they can be read in the "
 "exported script):"
 msgstr ""
 
-#: ../source/lab/models.rst:730
+#: ../source/lab/models.rst:1105
 msgid ""
 "``T__prev``, ``T__rate`` and, for BDF2, ``T__prev2`` (data on the finite "
 "element method of ``T``): :math:`U_n`, :math:`\\dot U_n`, :math:`U_{n-1}`; "
@@ -1027,7 +1521,7 @@ msgid ""
 "step."
 msgstr ""
 
-#: ../source/lab/models.rst:734
+#: ../source/lab/models.rst:1109
 msgid ""
 "Second order: ``u__prev``, ``u__rate``, ``u__rate2`` and, for HHT and "
 "generalized-:math:`\\alpha`, ``u__mem`` (:math:`U_n, V_n, A_n, m_n`); the "
@@ -1040,7 +1534,7 @@ msgid ""
 "2*mu_L*Sym(Grad(Dot_u))):Grad_Test_u``."
 msgstr ""
 
-#: ../source/lab/models.rst:743
+#: ../source/lab/models.rst:1118
 msgid ""
 "The macros ``Previous_T`` (``T__prev``), ``Previous_Dot_T`` (``T__rate``) "
 "and ``Dot_T``: ``(T__scheme(1)*T + T__scheme(2)*T__prev + "
@@ -1050,7 +1544,7 @@ msgid ""
 "change)."
 msgstr ""
 
-#: ../source/lab/models.rst:749
+#: ../source/lab/models.rst:1124
 msgid ""
 "The time ``t`` and the time step ``timestep`` of the expressions are those "
 "of the ``gf.Model`` (``set_time``, ``set_time_step``: data of the model, so "
@@ -1059,7 +1553,7 @@ msgid ""
 "each step."
 msgstr ""
 
-#: ../source/lab/models.rst:754
+#: ../source/lab/models.rst:1129
 msgid ""
 "The loop: ``set_time(t, dt)`` (the time, the time step, the data depending "
 "on the time), the models solved (in turn, or by staggered iterations), then "
@@ -1072,7 +1566,7 @@ msgid ""
 "model, its VTU file, its scalar results appended to its series)."
 msgstr ""
 
-#: ../source/lab/models.rst:766
+#: ../source/lab/models.rst:1141
 msgid ""
 "A new scheme is thus new coefficients (or a new expression of ``Dot_u``, "
 "``Dot2_u``), its history and its update after each step "
@@ -1081,23 +1575,23 @@ msgid ""
 "not change."
 msgstr ""
 
-#: ../source/lab/models.rst:775
+#: ../source/lab/models.rst:1150
 msgid "Modal analysis"
 msgstr ""
 
-#: ../source/lab/models.rst:777
+#: ../source/lab/models.rst:1152
 msgid "A ``modal`` global solver computes the **eigenmodes** of one model::"
 msgstr ""
 
-#: ../source/lab/models.rst:781
+#: ../source/lab/models.rst:1156
 msgid "They are the solutions of"
 msgstr ""
 
-#: ../source/lab/models.rst:783
+#: ../source/lab/models.rst:1158
 msgid "K \\varphi = \\lambda M \\varphi,"
 msgstr ""
 
-#: ../source/lab/models.rst:787
+#: ../source/lab/models.rst:1162
 msgid ""
 "where :math:`K` is the tangent matrix of the model (at the initial values of"
 " its variables, or at the state left by the solver before it, ``\"start\": "
@@ -1113,7 +1607,7 @@ msgid ""
 "with a displacement) are quasi-static, without mass:"
 msgstr ""
 
-#: ../source/lab/models.rst:800
+#: ../source/lab/models.rst:1175
 msgid ""
 "second order (the elastodynamics, a PDE of order 2): :math:`\\lambda = "
 "\\omega^2`, the results give the frequencies :math:`f = \\omega/2\\pi` "
@@ -1125,14 +1619,14 @@ msgid ""
 "supports along that axis, its sum over the modes tends to 1);"
 msgstr ""
 
-#: ../source/lab/models.rst:809
+#: ../source/lab/models.rst:1184
 msgid ""
 "first order (the heat, a PDE of order 1): :math:`\\lambda` is a decay rate "
 "(1/s), a mode decreasing as :math:`e^{-\\lambda t}`; the results give the "
 "``time_constants`` :math:`1/\\lambda`."
 msgstr ""
 
-#: ../source/lab/models.rst:813
+#: ../source/lab/models.rst:1188
 msgid ""
 "The ``modes`` eigenvalues nearest to the **shift** are computed (a frequency"
 " in Hz at second order, a rate at first order; 0, the default: the lowest "
@@ -1147,7 +1641,7 @@ msgid ""
 "factorized. A small system is solved dense (LAPACK)."
 msgstr ""
 
-#: ../source/lab/models.rst:825
+#: ../source/lab/models.rst:1200
 msgid ""
 "Each mode is written to a VTU file (``fork_mode001.vtu``...), post-processed"
 " as a solution (its von Mises stress...), scaled to a largest value 1 of its"
@@ -1159,7 +1653,7 @@ msgid ""
 " solver after it starts from the same state)."
 msgstr ""
 
-#: ../source/lab/models.rst:834
+#: ../source/lab/models.rst:1209
 msgid ""
 "When the ``getfem`` module has an eigensolver, ``gf.eigsh(K, M, nev, "
 "sigma)`` (that of getfem-rs: ARPACK-ng, the shifted matrix factorized by "
@@ -1168,11 +1662,11 @@ msgid ""
 "``examples/tuning_fork.json``."
 msgstr ""
 
-#: ../source/lab/models.rst:841
+#: ../source/lab/models.rst:1216
 msgid "Outputs"
 msgstr ""
 
-#: ../source/lab/models.rst:843
+#: ../source/lab/models.rst:1218
 msgid ""
 "An output is an integral of a GWFL expression on a selection (a heat flow, a"
 " reaction force, an area); its value is given in *Messages* and in the table"

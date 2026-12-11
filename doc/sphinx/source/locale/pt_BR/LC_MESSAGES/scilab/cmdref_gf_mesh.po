@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 18:48+0000\n"
+"POT-Creation-Date: 2026-12-11 14:11+0000\n"
 "PO-Revision-Date: 2018-07-16 06:59+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -225,35 +225,39 @@ msgid "<literal>format</literal> may be:"
 msgstr ""
 
 #: ../source/scilab/cmdref_gf_mesh.rst:151
-msgid "'gmsh' for a mesh created with <literal>Gmsh</literal>"
+msgid ""
+"'gmsh' for a mesh created with <literal>Gmsh</literal>. The points are kept "
+"as in the file (3D) and the nodes are not merged: for a planar mesh, "
+"<literal></literal>M.transform([[1,0,0],[0,1,0]])<literal></literal> gives a"
+" 2D mesh."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:152
+#: ../source/scilab/cmdref_gf_mesh.rst:154
 msgid ""
 "'gmsh_with_lower_dim_elt' for a mesh created with <literal>Gmsh</literal> "
 "and including elements of lower dimension than the mesh"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:153
+#: ../source/scilab/cmdref_gf_mesh.rst:155
 msgid "'gid' for a mesh created with <literal>GiD</literal>"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:154
+#: ../source/scilab/cmdref_gf_mesh.rst:156
 msgid "'cdb' for a mesh created with <literal>ANSYS</literal>"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:155
+#: ../source/scilab/cmdref_gf_mesh.rst:157
 msgid "'am_fmt' for a mesh created with <literal>EMC2</literal>"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:156
+#: ../source/scilab/cmdref_gf_mesh.rst:158
 msgid ""
 "'structured' for a structured cartesian mesh. In this case "
 "<literal>filename</literal> is a string describing the mesh e.g. "
 "\"GT='GT_QK(2,2)';ORG=[0,0];SIZES=[1,1];NSUBDIV=[5,10]\""
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:159
+#: ../source/scilab/cmdref_gf_mesh.rst:161
 msgid ""
 "'structured_ball' for a structured mesh of a circular disc or a sphere. In "
 "this case <literal>filename</literal> is a string describing the mesh "
@@ -262,7 +266,7 @@ msgid ""
 "(2). Similarly a sphere can be divided with up to 3 symmetry planes."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:165
+#: ../source/scilab/cmdref_gf_mesh.rst:167
 msgid ""
 "'structured_ball_shell' for a structured mesh of a ball shell (a ring in "
 "2D), e.g. \"GT='GT_QK(2,2)';ORG=[0,0];SIZES=[4,1];NSUBDIV=[3,2]\" with SIZES"
@@ -273,11 +277,11 @@ msgid ""
 "\"GT='GT_QK(2,2)';ORG=[0,0,0];SIZES=[4];NSUBDIV=[3];SYMMETRIES=2\""
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:175
+#: ../source/scilab/cmdref_gf_mesh.rst:177
 msgid "``M = gf_mesh('faces', mesh m2[, imat CVFIDs])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:177
+#: ../source/scilab/cmdref_gf_mesh.rst:179
 msgid ""
 "Create the mesh of faces of <literal>m2</literal>: one element per face "
 "listed in <literal>CVFIDs</literal> (a two-rows matrix: convex #ids, face "
@@ -289,19 +293,19 @@ msgid ""
 "instance, the boundary of a 3D mesh as a surface mesh)."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:186
+#: ../source/scilab/cmdref_gf_mesh.rst:188
 msgid "``M = gf_mesh('clone', mesh m2)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:188
+#: ../source/scilab/cmdref_gf_mesh.rst:190
 msgid "Create a copy of a mesh."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:191
+#: ../source/scilab/cmdref_gf_mesh.rst:193
 msgid "``M = gf_mesh('parallelepipeds', mesh m2)``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:193
+#: ../source/scilab/cmdref_gf_mesh.rst:195
 msgid ""
 "Create a mesh of quadrilaterals (2D) or hexahedra (3D) by splitting each "
 "simplex of <literal>m2</literal> (a mesh of triangles or tetrahedra, "
@@ -315,11 +319,11 @@ msgid ""
 "optimal, shape: angles of about 120 degrees at the centers of gravity)."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:205
+#: ../source/scilab/cmdref_gf_mesh.rst:207
 msgid "``M = gf_mesh('quadrangles', mesh m2[, scalar qmin = 0.4])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:207
+#: ../source/scilab/cmdref_gf_mesh.rst:209
 msgid ""
 "Create a mesh of quadrilaterals from a mesh <literal>m2</literal> of "
 "triangles (possibly curved): the pairs of adjacent triangles making a convex"
@@ -335,13 +339,13 @@ msgid ""
 "no region)."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:220
+#: ../source/scilab/cmdref_gf_mesh.rst:222
 msgid ""
 "``M = gf_mesh('generate', mesher_object mo, scalar h[, int K = 1[, mat "
 "vertices[, mat size_points, vec sizes[, scalar growth = 1.3]]]])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:222
+#: ../source/scilab/cmdref_gf_mesh.rst:224
 msgid ""
 "Call the experimental mesher of GetFEM on the geometry represented by "
 "<literal>mo</literal>. Please control the conformity of the produced mesh. "
@@ -371,13 +375,13 @@ msgid ""
 "geometric primitives in order to describe the geometry."
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:245
+#: ../source/scilab/cmdref_gf_mesh.rst:247
 msgid ""
 "``M = gf_mesh('generate surface', mesher_object mo, scalar h[, int K = 1[, "
 "mat vertices[, mat size_points, vec sizes[, scalar growth = 1.3]]]])``"
 msgstr ""
 
-#: ../source/scilab/cmdref_gf_mesh.rst:247
+#: ../source/scilab/cmdref_gf_mesh.rst:249
 msgid ""
 "Mesh of the boundary only of the geometry represented by "
 "<literal>mo</literal>, with the experimental mesher of GetFEM (the arguments"
