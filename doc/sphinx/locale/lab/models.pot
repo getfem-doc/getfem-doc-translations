@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 12:17+0000\n"
+"POT-Creation-Date: 2026-12-14 13:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -125,7 +125,7 @@ msgid "The temperature in a fibre composite plate: isotherms along the fibres"
 msgstr ""
 
 #: ../source/lab/models.rst:102
-msgid "Some properties are tensors for an option of their module: the conductivity of a heat conduction module with ``\"conductivity\": \"anisotropic\"`` is a matrix of the dimension of the space. Each of its values is then ``[a, b; c, d]`` (by rows, as in GWFL), a matrix parameter, a GWFL matrix expression, a list of rows in the file, or a number, standing for that number times the identity; a material may give a matrix too. Choosing ``anisotropic`` in the form of the module turns the numbers into the matrices they stand for (``1`` becomes ``[1, 0; 0, 1]``), the field being labelled as a matrix; back to ``isotropic``, a multiple of the identity becomes a number again (an expression is left as it is). In ``examples/anisotropic_plate.json``, the conductivity tensor of a fibre composite is built from the direction ``d`` of the fibres:"
+msgid "Some properties are tensors for an option of their module: the conductivity of a heat conduction module with ``\"conductivity\": \"anisotropic\"`` is a matrix of the dimension of the space. Each of its values is then ``[a, b; c, d]`` (by rows, as in GWFL), a matrix parameter, a GWFL matrix expression, a list of rows in the file, or a number, standing for that number times the identity; a material may give a matrix too. Choosing ``anisotropic`` in the form of the module turns the numbers into the matrices they stand for (``1`` becomes ``[1, 0; 0, 1]``), the field being labelled as a matrix; back to ``isotropic``, a multiple of the identity becomes a number again (an expression is left as it is). In ``examples/anisotropic_plate.gflab``, the conductivity tensor of a fibre composite is built from the direction ``d`` of the fibres:"
 msgstr ""
 
 #: ../source/lab/models.rst:120
@@ -167,7 +167,7 @@ msgid "``floating``: a conductor of unknown potential, constant on its boundary,
 msgstr ""
 
 #: ../source/lab/models.rst:156
-msgid "At least one ``potential`` or ``ground`` condition fixes the potential (a floating conductor alone leaves it defined up to a constant). The results give the energy :math:`W = \\frac12\\int D\\cdot E` (``electric_energy``) and the charge of each conductor (``charges``, by its selection), :math:`Q = -\\int_\\Gamma D\\cdot n`, computed from the equation tested by the function equal to 1 on the nodes of the conductor and 0 elsewhere: as accurate as the energy (the flux :math:`D\\cdot n` integrated on the boundary is less). A capacitance follows: :math:`C = Q/\\Delta V = 2W/\\Delta V^2`. The equation is written divided by :math:`\\varepsilon_0` in the script (its matrix of order 1), so are the sources. In 2D, the quantities are per unit length along :math:`z`. ``examples/coax_cable.json`` computes the capacitance of a coaxial cable."
+msgid "At least one ``potential`` or ``ground`` condition fixes the potential (a floating conductor alone leaves it defined up to a constant). The results give the energy :math:`W = \\frac12\\int D\\cdot E` (``electric_energy``) and the charge of each conductor (``charges``, by its selection), :math:`Q = -\\int_\\Gamma D\\cdot n`, computed from the equation tested by the function equal to 1 on the nodes of the conductor and 0 elsewhere: as accurate as the energy (the flux :math:`D\\cdot n` integrated on the boundary is less). A capacitance follows: :math:`C = Q/\\Delta V = 2W/\\Delta V^2`. The equation is written divided by :math:`\\varepsilon_0` in the script (its matrix of order 1), so are the sources. In 2D, the quantities are per unit length along :math:`z`. ``examples/coax_cable.gflab`` computes the capacitance of a coaxial cable."
 msgstr ""
 
 #: ../source/lab/models.rst:172
@@ -204,7 +204,7 @@ msgid "At least one ``potential`` or ``ground`` condition fixes the potential. T
 msgstr ""
 
 #: ../source/lab/models.rst:212
-msgid "With ``\"joule_heating\": \"heat_conduction\"``, the Joule heat ``Q_joule`` is a source of the heat conduction module of the same model, whose temperature is then a variable of the model: the conductivity may depend on it, ``sigma0/(1 + alpha_R*(T - T0))`` for instance (the resistivity of a metal increasing linearly), the problem being then solved by Newton's method. ``examples/busbar_joule.json`` heats a copper bar."
+msgid "With ``\"joule_heating\": \"heat_conduction\"``, the Joule heat ``Q_joule`` is a source of the heat conduction module of the same model, whose temperature is then a variable of the model: the conductivity may depend on it, ``sigma0/(1 + alpha_R*(T - T0))`` for instance (the resistivity of a metal increasing linearly), the problem being then solved by Newton's method. ``examples/busbar_joule.gflab`` heats a copper bar."
 msgstr ""
 
 #: ../source/lab/models.rst:222
@@ -240,7 +240,7 @@ msgid "``surface_current``: a current density on the boundary, :math:`-n\\times 
 msgstr ""
 
 #: ../source/lab/models.rst:262
-msgid "At least one ``flux_line`` or ``potential`` condition fixes the potential. The results give the energy :math:`W = \\frac12\\int H\\cdot B` (``magnetic_energy``, for linear materials without magnets), the mean of :math:`A` on each domain of a source (``mean_A``: the flux linking a turn of a coil is the difference of the means on its two sides; with :math:`N` turns and a current :math:`I`, :math:`J_z = NI/S`, its inductance is :math:`N(\\bar A_+ - \\bar A_-)/I`), and the force and the torque about the origin (``forces``, ``torques``, by selection) on each part: the domain selections of its properties and sources but ``all``. They come from the Maxwell stress tensor of the air, :math:`T = (B\\otimes B - \\frac12|B|^2 I)/\\mu_0`, as :math:`F = -\\int T\\nabla\\varphi` and :math:`\\tau = -\\int x\\times T\\nabla\\varphi`, :math:`\\varphi` equal to 1 on the nodes of the part and 0 elsewhere: the integral of :math:`T n` around the part, on the layer of elements that surrounds it, as accurate as the energy (the virtual work). A part should then be surrounded by air (no current, :math:`\\mu_r` = 1), not touch another one. Two wires of opposite currents repel each other by :math:`\\mu_0 I^2/(2\\pi d)` per unit length, and the torque on a magnet in a uniform field is :math:`m B_0`: both found within :math:`4\\,10^{-4}` (``tests/test_magnetostatics.py``). The equation is written multiplied by :math:`\\mu_0` in the script (its matrix of order 1), so are the sources. The quantities are per unit length along :math:`z`. ``examples/electromagnet.json`` computes the force of an electromagnet on its armature."
+msgid "At least one ``flux_line`` or ``potential`` condition fixes the potential. The results give the energy :math:`W = \\frac12\\int H\\cdot B` (``magnetic_energy``, for linear materials without magnets), the mean of :math:`A` on each domain of a source (``mean_A``: the flux linking a turn of a coil is the difference of the means on its two sides; with :math:`N` turns and a current :math:`I`, :math:`J_z = NI/S`, its inductance is :math:`N(\\bar A_+ - \\bar A_-)/I`), and the force and the torque about the origin (``forces``, ``torques``, by selection) on each part: the domain selections of its properties and sources but ``all``. They come from the Maxwell stress tensor of the air, :math:`T = (B\\otimes B - \\frac12|B|^2 I)/\\mu_0`, as :math:`F = -\\int T\\nabla\\varphi` and :math:`\\tau = -\\int x\\times T\\nabla\\varphi`, :math:`\\varphi` equal to 1 on the nodes of the part and 0 elsewhere: the integral of :math:`T n` around the part, on the layer of elements that surrounds it, as accurate as the energy (the virtual work). A part should then be surrounded by air (no current, :math:`\\mu_r` = 1), not touch another one. Two wires of opposite currents repel each other by :math:`\\mu_0 I^2/(2\\pi d)` per unit length, and the torque on a magnet in a uniform field is :math:`m B_0`: both found within :math:`4\\,10^{-4}` (``tests/test_magnetostatics.py``). The equation is written multiplied by :math:`\\mu_0` in the script (its matrix of order 1), so are the sources. The quantities are per unit length along :math:`z`. ``examples/electromagnet.gflab`` computes the force of an electromagnet on its armature."
 msgstr ""
 
 #: ../source/lab/models.rst:289
@@ -338,7 +338,7 @@ msgid "``boussinesq``: besides, the buoyancy (natural convection), the volume fo
 msgstr ""
 
 #: ../source/lab/models.rst:453
-msgid "``examples/cylinder_flow.json`` is the benchmark 2D-1 of Schäfer and Turek, the flow around a cylinder in a channel at :math:`Re = 20`: its drag and lift coefficients :math:`2F/(\\rho U^2 D)` (500 times the components of the force on the cylinder), 5.5795 and 0.0106, within :math:`10^{-3}` on the mesh of the example. ``examples/cylinder_wake.json``, the benchmark 2D-2, is the same flow at :math:`Re = 100`, in time: the von Kármán vortex street."
+msgid "``examples/cylinder_flow.gflab`` is the benchmark 2D-1 of Schäfer and Turek, the flow around a cylinder in a channel at :math:`Re = 20`: its drag and lift coefficients :math:`2F/(\\rho U^2 D)` (500 times the components of the force on the cylinder), 5.5795 and 0.0106, within :math:`10^{-3}` on the mesh of the example. ``examples/cylinder_wake.gflab``, the benchmark 2D-2, is the same flow at :math:`Re = 100`, in time: the von Kármán vortex street."
 msgstr ""
 
 #: ../source/lab/models.rst:462
@@ -385,7 +385,7 @@ msgid "\\rho\\left(\\frac{\\partial k}{\\partial t} + u\\cdot\\nabla k\\right)\n
 msgstr ""
 
 #: ../source/lab/models.rst:547
-msgid ":math:`\\mu_t = \\rho a_1 k/\\max(a_1\\omega, SF_2)`, :math:`\\tilde P = \\min(\\mu_t S^2, 10\\beta^*\\rho\\omega k)`; the coefficients :math:`\\sigma_k`, :math:`\\sigma_\\omega`, :math:`\\beta`, :math:`\\gamma` blend those of a k-omega model near the walls and those of a k-epsilon model away, by the function :math:`F_1` (``F1_sst``), of the distance to the walls. That distance (``wall_dist``, exported) is computed first, by a Poisson problem: :math:`-\\Delta\\varphi = 1`, :math:`\\varphi = 0` on the walls, :math:`y = \\sqrt{|\\nabla\\varphi|^2 + 2\\varphi} - |\\nabla\\varphi|` (exact for a plane wall). Constants: :math:`\\beta^*` = 0.09, :math:`a_1` = 0.31, :math:`\\sigma_{k1}` = 0.85, :math:`\\sigma_{k2}` = 1, :math:`\\sigma_{\\omega 1}` = 0.5, :math:`\\sigma_{\\omega 2}` = 0.856, :math:`\\beta_1` = 0.075, :math:`\\beta_2` = 0.0828, :math:`\\gamma_1` = 5/9, :math:`\\gamma_2` = 0.44 (``beta_star``, ``a1``, ``sigma_k1``...). The wall functions are those above, with :math:`\\omega = u_\\tau/(\\sqrt{\\beta^*}\\kappa\\delta_w)` at the walls, :math:`\\omega = \\varepsilon/(\\beta^* k)` at the inlets. Its friction on the channel above is 0.0038 (10 elements across), and it finds the reattachment behind the step at 6.5 step heights (``examples/backward_step.json``): the SST model is meant for the separated flows."
+msgid ":math:`\\mu_t = \\rho a_1 k/\\max(a_1\\omega, SF_2)`, :math:`\\tilde P = \\min(\\mu_t S^2, 10\\beta^*\\rho\\omega k)`; the coefficients :math:`\\sigma_k`, :math:`\\sigma_\\omega`, :math:`\\beta`, :math:`\\gamma` blend those of a k-omega model near the walls and those of a k-epsilon model away, by the function :math:`F_1` (``F1_sst``), of the distance to the walls. That distance (``wall_dist``, exported) is computed first, by a Poisson problem: :math:`-\\Delta\\varphi = 1`, :math:`\\varphi = 0` on the walls, :math:`y = \\sqrt{|\\nabla\\varphi|^2 + 2\\varphi} - |\\nabla\\varphi|` (exact for a plane wall). Constants: :math:`\\beta^*` = 0.09, :math:`a_1` = 0.31, :math:`\\sigma_{k1}` = 0.85, :math:`\\sigma_{k2}` = 1, :math:`\\sigma_{\\omega 1}` = 0.5, :math:`\\sigma_{\\omega 2}` = 0.856, :math:`\\beta_1` = 0.075, :math:`\\beta_2` = 0.0828, :math:`\\gamma_1` = 5/9, :math:`\\gamma_2` = 0.44 (``beta_star``, ``a1``, ``sigma_k1``...). The wall functions are those above, with :math:`\\omega = u_\\tau/(\\sqrt{\\beta^*}\\kappa\\delta_w)` at the walls, :math:`\\omega = \\varepsilon/(\\beta^* k)` at the inlets. Its friction on the channel above is 0.0038 (10 elements across), and it finds the reattachment behind the step at 6.5 step heights (``examples/backward_step.gflab``): the SST model is meant for the separated flows."
 msgstr ""
 
 #: ../source/lab/models.rst:570
@@ -435,7 +435,7 @@ msgid "Its conditions: ``imposed_value``, ``flux`` (:math:`F\\cdot n = g`, with 
 msgstr ""
 
 #: ../source/lab/models.rst:636
-msgid "A model may have several ``pde`` modules, each one on its own unknown (*Add pde* in its modules adds one on a new variable): a system of equations, coupled through their coefficients and sources (a reaction ``r`` of one of them, a source ``f`` depending on the other unknowns...), solved together, each unknown with its order in time and its scheme. Their coefficients do not clash: ``K_u`` and ``K_w`` for two PDEs on ``u`` and ``w``. Its node in the tree reads *PDE on u*. ``examples/convection_diffusion.json`` and ``examples/membrane_wave.json`` use it."
+msgid "A model may have several ``pde`` modules, each one on its own unknown (*Add pde* in its modules adds one on a new variable): a system of equations, coupled through their coefficients and sources (a reaction ``r`` of one of them, a source ``f`` depending on the other unknowns...), solved together, each unknown with its order in time and its scheme. Their coefficients do not clash: ``K_u`` and ``K_w`` for two PDEs on ``u`` and ``w``. Its node in the tree reads *PDE on u*. ``examples/convection_diffusion.gflab`` and ``examples/membrane_wave.gflab`` use it."
 msgstr ""
 
 #: ../source/lab/models.rst:647
@@ -483,7 +483,7 @@ msgid "Several models are solved by a global **solver**: ``sequence`` (in order)
 msgstr ""
 
 #: ../source/lab/models.rst:715
-msgid "Without a global solver, the models are solved in an order compatible with their imports. See ``examples/thermoelastic_plate.json``."
+msgid "Without a global solver, the models are solved in an order compatible with their imports. See ``examples/thermoelastic_plate.gflab``."
 msgstr ""
 
 #: ../source/lab/models.rst:718
@@ -595,7 +595,7 @@ msgid "The results are saved every ``save.every`` steps and at the end: a |vtu| 
 msgstr ""
 
 #: ../source/lab/models.rst:878
-msgid "See ``examples/plate_heating.json`` and ``examples/beam_vibration.json``."
+msgid "See ``examples/plate_heating.gflab`` and ``examples/beam_vibration.gflab``."
 msgstr ""
 
 #: ../source/lab/models.rst:883
@@ -781,7 +781,7 @@ msgid "Each mode is written to a VTU file (``fork_mode001.vtu``...), post-proces
 msgstr ""
 
 #: ../source/lab/models.rst:1209
-msgid "When the ``getfem`` module has an eigensolver, ``gf.eigsh(K, M, nev, sigma)`` (that of getfem-rs: ARPACK-ng, the shifted matrix factorized by MUMPS; the same arguments as SciPy's), it is used for a symmetric problem; the results name the eigensolver used (``eigensolver``). See ``examples/tuning_fork.json``."
+msgid "When the ``getfem`` module has an eigensolver, ``gf.eigsh(K, M, nev, sigma)`` (that of getfem-rs: ARPACK-ng, the shifted matrix factorized by MUMPS; the same arguments as SciPy's), it is used for a symmetric problem; the results name the eigensolver used (``eigensolver``). See ``examples/tuning_fork.gflab``."
 msgstr ""
 
 #: ../source/lab/models.rst:1216

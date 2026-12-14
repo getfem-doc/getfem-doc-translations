@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 12:17+0000\n"
+"POT-Creation-Date: 2026-12-14 13:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -165,7 +165,7 @@ msgid "The handles of a polygon"
 msgstr ""
 
 #: ../source/lab/geometries.rst:131
-msgid "With a primitive selected in the tree, its handles move or resize it, snapped to the grid: corners and center of a rectangle; center and a point of the circle of a disk; center and the ends of the two semi-axes of an ellipse (the first one turns it); vertices, middles of the sides and center of a polygon (dragging the middle of a side adds a vertex). A value that is a number is changed; a value that is the name of a parameter changes the parameter (dragging the circle of the hole of ``examples/plate_hole_tension.json`` changes ``a``); a value given by an expression (``\"L/2\"``) is locked, and the status bar says so."
+msgid "With a primitive selected in the tree, its handles move or resize it, snapped to the grid: corners and center of a rectangle; center and a point of the circle of a disk; center and the ends of the two semi-axes of an ellipse (the first one turns it); vertices, middles of the sides and center of a polygon (dragging the middle of a side adds a vertex). A value that is a number is changed; a value that is the name of a parameter changes the parameter (dragging the circle of the hole of ``examples/plate_hole_tension.gflab`` changes ``a``); a value given by an expression (``\"L/2\"``) is locked, and the status bar says so."
 msgstr ""
 
 #: ../source/lab/geometries.rst:141
@@ -189,7 +189,7 @@ msgid "The radius of each vertex is the last column (*fillet*) of the table of t
 msgstr ""
 
 #: ../source/lab/geometries.rst:174
-msgid "The arcs are sides of the polygon, ``fillet1``, ``fillet2``... (the number of the vertex), selected as the other sides; the straight sides keep their names, between the ends of the arcs. In a profile, they give the faces of the extrusion or the revolution. The shape is exact for all the meshers: lines and arcs of circle for |gmsh| and Netgen; for the GetFEM mesher, the polygon cut or filled by disks and half planes (a reflex corner is filled by a polygon going about h into the shape, the disk then taken away), the ends of the arcs being given as vertices of the mesh (so that each face of the mesh lies on a side or on an arc). See ``examples/l_bracket.json``."
+msgid "The arcs are sides of the polygon, ``fillet1``, ``fillet2``... (the number of the vertex), selected as the other sides; the straight sides keep their names, between the ends of the arcs. In a profile, they give the faces of the extrusion or the revolution. The shape is exact for all the meshers: lines and arcs of circle for |gmsh| and Netgen; for the GetFEM mesher, the polygon cut or filled by disks and half planes (a reflex corner is filled by a polygon going about h into the shape, the disk then taken away), the ends of the arcs being given as vertices of the mesh (so that each face of the mesh lies on a side or on an arc). See ``examples/l_bracket.gflab``."
 msgstr ""
 
 #: ../source/lab/geometries.rst:187
@@ -289,7 +289,7 @@ msgid "The profile node, or one of its shapes, selected in the tree shows the pr
 msgstr ""
 
 #: ../source/lab/geometries.rst:338
-msgid "3D geometries are previewed without meshing: the surface of each primitive is clipped to its part on the boundary of the whole shape, so that the faces stay flat and the edges sharp. Their *faces* are those of the primitives: ``xmin``... ``zmax`` of a box, ``sphere``, the ``side`` and the ends ``start`` and ``end`` of a cylinder, ``bottom`` and ``top`` of an extrusion, and the face swept by each side of the profile of an extrusion or a revolution. They are picked in the view to define selections (see :ref:`lab-selections-faces`). See ``examples/heat_sink_3d.json`` and ``examples/pulley_3d.json``."
+msgid "3D geometries are previewed without meshing: the surface of each primitive is clipped to its part on the boundary of the whole shape, so that the faces stay flat and the edges sharp. Their *faces* are those of the primitives: ``xmin``... ``zmax`` of a box, ``sphere``, the ``side`` and the ends ``start`` and ``end`` of a cylinder, ``bottom`` and ``top`` of an extrusion, and the face swept by each side of the profile of an extrusion or a revolution. They are picked in the view to define selections (see :ref:`lab-selections-faces`). See ``examples/heat_sink_3d.gflab`` and ``examples/pulley_3d.gflab``."
 msgstr ""
 
 #: ../source/lab/geometries.rst:351
@@ -365,7 +365,7 @@ msgid "The sides and faces of a moved or copied shape keep their names and their
 msgstr ""
 
 #: ../source/lab/geometries.rst:449
-msgid "In 2D, the transformations are applied to the primitives themselves (a turned rectangle is meshed as a polygon). In 3D, the GetFEM mesher places each copy with its ``placed`` object, |gmsh| and Netgen turn and move them. An extrusion or a revolution meshed in layers may be moved; copied in an array, it is meshed as a whole (the layers are dropped). See ``examples/flange_2d.json`` and ``examples/pin_fin_heat_sink_3d.json``."
+msgid "In 2D, the transformations are applied to the primitives themselves (a turned rectangle is meshed as a polygon). In 3D, the GetFEM mesher places each copy with its ``placed`` object, |gmsh| and Netgen turn and move them. An extrusion or a revolution meshed in layers may be moved; copied in an array, it is meshed as a whole (the layers are dropped). See ``examples/flange_2d.gflab`` and ``examples/pin_fin_heat_sink_3d.gflab``."
 msgstr ""
 
 #: ../source/lab/geometries.rst:457
@@ -417,7 +417,7 @@ msgid "A flat domain, a 2D constructive tree drawn and edited as a 2D geometry (
 msgstr ""
 
 #: ../source/lab/geometries.rst:503
-msgid "A parametric surface is a ``surface`` whose *Map* is parametric: the flat domain, a 2D constructive tree in the coordinates (u, v) (x and y of its view), mapped to (x(u, v), y(u, v), z(u, v)), three expressions of u, v and of the parameters (*Parametric surface* in the menu of the kinds of geometry: a cylinder, ``cos(u)``, ``sin(u)``, ``v`` on [0, 2 pi] x [0, 1]; a torus, a cone, a Moebius strip...). Its selections are defined on the flat domain. The sides of the flat domain that the map sends to the same curve, in the same direction or reversed, are merged: a seam (the cylinder, the torus are closed); they are meshed alike (periodic with Gmsh, nodes inserted with the GetFEM mesher; not with Netgen). The map must not degenerate (a pole: the sphere at its poles; a fold): take a flat domain that avoids it, or the ``boundary`` of a solid. The elements are of the element size on the surface: the flat domain is meshed scaled along u and v by the typical stretches of the map, with local sizes where the stretch varies. See ``examples/heated_pipe.json``."
+msgid "A parametric surface is a ``surface`` whose *Map* is parametric: the flat domain, a 2D constructive tree in the coordinates (u, v) (x and y of its view), mapped to (x(u, v), y(u, v), z(u, v)), three expressions of u, v and of the parameters (*Parametric surface* in the menu of the kinds of geometry: a cylinder, ``cos(u)``, ``sin(u)``, ``v`` on [0, 2 pi] x [0, 1]; a torus, a cone, a Moebius strip...). Its selections are defined on the flat domain. The sides of the flat domain that the map sends to the same curve, in the same direction or reversed, are merged: a seam (the cylinder, the torus are closed); they are meshed alike (periodic with Gmsh, nodes inserted with the GetFEM mesher; not with Netgen). The map must not degenerate (a pole: the sphere at its poles; a fold): take a flat domain that avoids it, or the ``boundary`` of a solid. The elements are of the element size on the surface: the flat domain is meshed scaled along u and v by the typical stretches of the map, with local sizes where the stretch varies. See ``examples/heated_pipe.gflab``."
 msgstr ""
 
 #: ../source/lab/geometries.rst:518
@@ -433,11 +433,11 @@ msgid "``boundary`` (3D)"
 msgstr ""
 
 #: ../source/lab/geometries.rst:527
-msgid "The boundary of another geometry of the model, a 3D solid (a box, a constructive geometry, a CAD or mesh file), as a surface: the whole boundary, or the faces of one of its boundary selections (*Faces*: an open surface; a union of selections for several faces). It is meshed with the parameters of the mesh (its mesher, its element size, its order: curved triangles for an order above 1). The GetFEM mesher meshes the boundary directly (``gf.Mesh('generate surface')``), without the volume: the triangles have the element size and the surface follows the sharp edges of the solid. Gmsh and Netgen mesh the solid, then its faces are taken (``gf.Mesh('faces')``): the surface mesh is that of the boundary of the volume mesh. The boundary selections of the solid are built-in selections of the surface (its parts), renamed with them; the selection ``boundary`` is the edge of an open surface. The preview is that of the solid, the faces taken highlighted. See ``examples/heated_tray.json``."
+msgid "The boundary of another geometry of the model, a 3D solid (a box, a constructive geometry, a CAD or mesh file), as a surface: the whole boundary, or the faces of one of its boundary selections (*Faces*: an open surface; a union of selections for several faces). It is meshed with the parameters of the mesh (its mesher, its element size, its order: curved triangles for an order above 1). The GetFEM mesher meshes the boundary directly (``gf.Mesh('generate surface')``), without the volume: the triangles have the element size and the surface follows the sharp edges of the solid. Gmsh and Netgen mesh the solid, then its faces are taken (``gf.Mesh('faces')``): the surface mesh is that of the boundary of the volume mesh. The boundary selections of the solid are built-in selections of the surface (its parts), renamed with them; the selection ``boundary`` is the edge of an open surface. The preview is that of the solid, the faces taken highlighted. See ``examples/heated_tray.gflab``."
 msgstr ""
 
 #: ../source/lab/geometries.rst:543
-msgid "Their meshes are built by the meshing script (see :ref:`lab-meshes`) and the models use them as any mesh, the gradients being then tangential. The modules for beams and shells are to come. See ``examples/heated_wire.json`` and ``examples/heated_dish.json``."
+msgid "Their meshes are built by the meshing script (see :ref:`lab-meshes`) and the models use them as any mesh, the gradients being then tangential. The modules for beams and shells are to come. See ``examples/heated_wire.gflab`` and ``examples/heated_dish.gflab``."
 msgstr ""
 
 #: ../source/lab/geometries.rst:549
