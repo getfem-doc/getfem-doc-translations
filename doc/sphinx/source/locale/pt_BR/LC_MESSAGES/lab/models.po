@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 13:05+0000\n"
+"POT-Creation-Date: 2026-12-15 19:01+0000\n"
 "PO-Revision-Date: 2026-11-30 18:48+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -957,13 +957,18 @@ msgid ""
 "fail. ``max_iter`` caps its linear solves (100 by default), ``max_res`` adds"
 " an absolute tolerance on the norm of the residual (none by default). A "
 "remark of the solver, a convergence at the rounding level for instance, is "
-"in the ``notes`` of the results of the model. For a linear model, the solve "
-"script checks the relative residual :math:`|KU - F|/|F|` and stops with an "
-"explicit error when it exceeds :math:`10^{-6}` (a singular system); when the"
-" system is singular but compatible, it is solved, with a warning."
+"in the ``notes`` of the results of the model, and the history of the solve "
+"(the last one, in time) in its ``newton``: for each step, its method, the "
+"residual and the scaled residual after it, the norm of the Newton direction,"
+" the fraction of it taken, the evaluations of the residual and the linear "
+"solves (see :ref:`ud-model-solvers-scaled`); the log sums it up (\"6 steps "
+"(full Newton 6), scaled residual 2.9e+01 to 1.5e-09\"). For a linear model, "
+"the solve script checks the relative residual :math:`|KU - F|/|F|` and stops"
+" with an explicit error when it exceeds :math:`10^{-6}` (a singular system);"
+" when the system is singular but compatible, it is solved, with a warning."
 msgstr ""
 
-#: ../source/lab/models.rst:694
+#: ../source/lab/models.rst:700
 msgid ""
 "The **linear solver** of a model solves its linear systems (the system of a "
 "linear model, the one of each Newton iteration otherwise): ``auto`` "
@@ -979,7 +984,7 @@ msgid ""
 " so (choose a direct solver or another preconditioner)."
 msgstr ""
 
-#: ../source/lab/models.rst:708
+#: ../source/lab/models.rst:714
 msgid ""
 "Several models are solved by a global **solver**: ``sequence`` (in order), "
 "or ``staggered`` (iterated until the relative change of the variables is "
@@ -987,13 +992,13 @@ msgid ""
 " by an **import**, on the same mesh for now::"
 msgstr ""
 
-#: ../source/lab/models.rst:715
+#: ../source/lab/models.rst:721
 msgid ""
 "Without a global solver, the models are solved in an order compatible with "
 "their imports. See ``examples/thermoelastic_plate.gflab``."
 msgstr ""
 
-#: ../source/lab/models.rst:718
+#: ../source/lab/models.rst:724
 msgid ""
 "**Several global solvers** run one after the other (*Compute*), in the order"
 " of the list. Each one starts from the initial values of the variables "
@@ -1003,7 +1008,7 @@ msgid ""
 "initial values). A static preload, then a dynamics:"
 msgstr ""
 
-#: ../source/lab/models.rst:732
+#: ../source/lab/models.rst:738
 msgid ""
 "The beam starts at the static equilibrium (its initial acceleration, from "
 "the equation, is zero) and stays there. Each solver has its results, in its "
@@ -1016,7 +1021,7 @@ msgid ""
 " script.py --solver preloaded`` one of them (after those it starts from)."
 msgstr ""
 
-#: ../source/lab/models.rst:743
+#: ../source/lab/models.rst:749
 msgid ""
 "A step may also solve **some of the variables of a model**: ``\"model/u\"`` "
 "(or ``\"model/u,p\"``) solves ``u`` (and ``p``), the other variables of the "
@@ -1032,7 +1037,7 @@ msgid ""
 "side."
 msgstr ""
 
-#: ../source/lab/models.rst:756
+#: ../source/lab/models.rst:762
 msgid ""
 "The properties of the modules are data of the model: a property given by two"
 " modules of a model (the density ``rho`` of a heat conduction and of an "
@@ -1040,17 +1045,17 @@ msgid ""
 "are used, must be the same)."
 msgstr ""
 
-#: ../source/lab/models.rst:762
+#: ../source/lab/models.rst:768
 msgid "Transient problems"
 msgstr ""
 
-#: ../source/lab/models.rst:764
+#: ../source/lab/models.rst:770
 msgid ""
 "A ``transient`` global solver solves its models in time, from a start time "
 "to an end time by a fixed time step::"
 msgstr ""
 
-#: ../source/lab/models.rst:771
+#: ../source/lab/models.rst:777
 msgid ""
 "Whether a variable is solved in time, and how, is a choice of the solver, "
 "not of the physics: the same model may be solved stationary by one solver "
@@ -1062,25 +1067,25 @@ msgid ""
 "parameters of the scheme):"
 msgstr ""
 
-#: ../source/lab/models.rst:780
+#: ../source/lab/models.rst:786
 msgid ""
 "``{\"type\": \"stationary\"}``: no time derivative, the equation solved at "
 "each time step (quasi-static: a heat conduction following imposed values "
 "that depend on the time, an elasticity driven by a temperature in time);"
 msgstr ""
 
-#: ../source/lab/models.rst:783
+#: ../source/lab/models.rst:789
 msgid "first order (the heat):"
 msgstr ""
 
-#: ../source/lab/models.rst:785
+#: ../source/lab/models.rst:791
 msgid ""
 "``{\"type\": \"theta\", \"theta\": 1}``: the :math:`\\theta`-method, "
 ":math:`\\theta = 1` implicit Euler (the default), :math:`\\theta = 1/2` "
 "Crank-Nicolson;"
 msgstr ""
 
-#: ../source/lab/models.rst:788
+#: ../source/lab/models.rst:794
 msgid ""
 "``{\"type\": \"bdf2\", \"start\": \"implicit_euler\"}``: BDF2, second order,"
 " its first step by implicit Euler (the default: monotone) or by Crank-"
@@ -1088,18 +1093,18 @@ msgid ""
 " the initial values do not satisfy the conditions);"
 msgstr ""
 
-#: ../source/lab/models.rst:792
+#: ../source/lab/models.rst:798
 msgid ""
 "``{\"type\": \"rk2\"}``, ``{\"type\": \"rk4\"}``: the explicit Runge-Kutta "
 "schemes RK2 (Heun) and RK4 (the classical one), second and fourth order "
 "(:ref:`see below <lab-runge-kutta>`);"
 msgstr ""
 
-#: ../source/lab/models.rst:796
+#: ../source/lab/models.rst:802
 msgid "second order (the elastodynamics):"
 msgstr ""
 
-#: ../source/lab/models.rst:798
+#: ../source/lab/models.rst:804
 msgid ""
 "``{\"type\": \"newmark\", \"beta\": 0.25, \"gamma\": 0.5}``: Newmark's "
 "scheme, by default the average acceleration (second order, unconditionally "
@@ -1107,7 +1112,7 @@ msgid ""
 ":math:`0 < \\beta \\le 1/2`;"
 msgstr ""
 
-#: ../source/lab/models.rst:802
+#: ../source/lab/models.rst:808
 msgid ""
 "``{\"type\": \"hht\", \"alpha\": -0.05}``: HHT-:math:`\\alpha` (Hilber-"
 "Hughes-Taylor), :math:`\\alpha \\in [-1/3, 0]`: second order, "
@@ -1116,7 +1121,7 @@ msgid ""
 "acceleration);"
 msgstr ""
 
-#: ../source/lab/models.rst:807
+#: ../source/lab/models.rst:813
 msgid ""
 "``{\"type\": \"generalized_alpha\", \"rho_inf\": 0.8}``: the "
 "generalized-:math:`\\alpha` scheme (Chung and Hulbert), given by the "
@@ -1127,7 +1132,7 @@ msgid ""
 "damped at once);"
 msgstr ""
 
-#: ../source/lab/models.rst:814
+#: ../source/lab/models.rst:820
 msgid ""
 "the explicit schemes (:ref:`see below <lab-explicit>`), after the implicit "
 "ones in the menu of the solver, their resolution being different (the "
@@ -1135,7 +1140,7 @@ msgid ""
 " limit):"
 msgstr ""
 
-#: ../source/lab/models.rst:818
+#: ../source/lab/models.rst:824
 msgid ""
 "``{\"type\": \"explicit_newmark\", \"gamma\": 0.5}``: the explicit Newmark "
 "scheme (:math:`\\beta = 0`; :math:`\\gamma = 1/2`: the central difference "
@@ -1143,7 +1148,7 @@ msgid ""
 "earlier file is made so at its opening;"
 msgstr ""
 
-#: ../source/lab/models.rst:822
+#: ../source/lab/models.rst:828
 msgid ""
 "``{\"type\": \"explicit_generalized_alpha\", \"rho_b\": 0.8}``: the explicit"
 " generalized-:math:`\\alpha` scheme of Hulbert and Chung (:ref:`see below "
@@ -1152,7 +1157,7 @@ msgid ""
 "frequencies as :math:`\\rho_b` decreases (:math:`\\rho_b = 1`: none);"
 msgstr ""
 
-#: ../source/lab/models.rst:828
+#: ../source/lab/models.rst:834
 msgid ""
 "``{\"type\": \"rk4\"}``: the explicit Runge-Kutta scheme RK4, on the first "
 "order system of the displacement and its velocity, fourth order (:ref:`see "
@@ -1161,14 +1166,14 @@ msgid ""
 "oscillations);"
 msgstr ""
 
-#: ../source/lab/models.rst:833
+#: ../source/lab/models.rst:839
 msgid ""
 "each with ``\"initial_acceleration\"``: ``\"equation\"`` (the default: from "
 "the equation at the start time, :math:`M a_0 = -G(u_0, v_0, t_0)`) or "
 "``\"zero\"`` (at rest)."
 msgstr ""
 
-#: ../source/lab/models.rst:837
+#: ../source/lab/models.rst:843
 msgid ""
 "In time, the heat conduction adds :math:`\\rho c_p \\partial T/\\partial t` "
 "(the term ``rho*cp*Dot_T*Test_T``), and its properties ``rho`` and ``cp`` "
@@ -1189,20 +1194,34 @@ msgid ""
 "are solved together without difficulty, in one model or in coupled ones."
 msgstr ""
 
-#: ../source/lab/models.rst:856
+#: ../source/lab/models.rst:862
+msgid ""
+"A time step whose Newton iterations do not converge (a load step too large "
+"for a quasi-static nonlinear model, a sharp change in a dynamics) is solved "
+"again in **substeps**: from the state at the start of the step, halved at "
+"each failure, up to ``\"substeps\"`` times (6 by default, 0: none; the "
+"*Substeps* field of the solver), doubled again after two successes. The "
+"results stay at the time steps; the warnings list the steps cut, and "
+"``results['solver']['substeps']`` gives them with their number of substeps. "
+"In the substeps, BDF2 is replaced by an implicit Euler step (its two "
+"previous values then those of the time steps again); there are none with an "
+"explicit scheme (no Newton iterations, and a stability limit)."
+msgstr ""
+
+#: ../source/lab/models.rst:873
 msgid ""
 "The variables start from their **initial** value (a number or an expression "
 "of the coordinates and the parameters; 0 by default) and, second order in "
 "time, their **initial velocity** (``initial_velocity``, 0 by default)."
 msgstr ""
 
-#: ../source/lab/models.rst:860
+#: ../source/lab/models.rst:877
 msgid ""
 "The time ``t`` may appear in the expressions (sources, conditions, terms): "
 "the imposed values depending on it are interpolated again at each time step."
 msgstr ""
 
-#: ../source/lab/models.rst:863
+#: ../source/lab/models.rst:880
 msgid ""
 "At each time step, the models of the solver are solved in turn "
 "(``coupling``: ``sequence``) or by staggered iterations (``staggered``, with"
@@ -1211,11 +1230,11 @@ msgid ""
 "elasticity) is then quasi-static."
 msgstr ""
 
-#: ../source/lab/models.rst:868
+#: ../source/lab/models.rst:885
 msgid "The time step is the same for all the variables of a solver."
 msgstr ""
 
-#: ../source/lab/models.rst:869
+#: ../source/lab/models.rst:886
 msgid ""
 "The results are saved every ``save.every`` steps and at the end: a |vtu| "
 "file each (``heat_00005.vtu``...), a ParaView collection ``heat.pvd``, and "
@@ -1227,25 +1246,25 @@ msgid ""
 "``\"save\": {\"every\": 1}``."
 msgstr ""
 
-#: ../source/lab/models.rst:878
+#: ../source/lab/models.rst:895
 msgid ""
 "See ``examples/plate_heating.gflab`` and ``examples/beam_vibration.gflab``."
 msgstr ""
 
-#: ../source/lab/models.rst:883
+#: ../source/lab/models.rst:900
 msgid "Time schemes: principle and implementation"
 msgstr ""
 
-#: ../source/lab/models.rst:885
+#: ../source/lab/models.rst:902
 msgid ""
 "**The principle.** Once discretized in space, a model in time is a system"
 msgstr ""
 
-#: ../source/lab/models.rst:887
+#: ../source/lab/models.rst:904
 msgid "M \\dot U + F(U, t) = 0,"
 msgstr ""
 
-#: ../source/lab/models.rst:891
+#: ../source/lab/models.rst:908
 msgid ""
 "where :math:`M` comes from the time derivative terms (the \"mass\": "
 ":math:`\\rho c_p` for the heat) and :math:`F` gathers all the other terms: "
@@ -1255,11 +1274,11 @@ msgid ""
 "stationary problem,"
 msgstr ""
 
-#: ../source/lab/models.rst:898
+#: ../source/lab/models.rst:915
 msgid "M \\dot U_{n+1} + F(U_{n+1}, t_{n+1}) = 0,"
 msgstr ""
 
-#: ../source/lab/models.rst:902
+#: ../source/lab/models.rst:919
 msgid ""
 "and the scheme only gives :math:`\\dot U_{n+1}` as a function of the unknown"
 " :math:`U_{n+1}` and of the values of the previous steps. No term of "
@@ -1271,17 +1290,17 @@ msgid ""
 "ones none."
 msgstr ""
 
-#: ../source/lab/models.rst:910
+#: ../source/lab/models.rst:927
 msgid "The schemes of first order equations all have the form"
 msgstr ""
 
-#: ../source/lab/models.rst:912
+#: ../source/lab/models.rst:929
 msgid ""
 "\\dot U_{n+1} = \\frac{c_0 U_{n+1} + c_1 U_n + c_2 U_{n-1}}{\\Delta t}\n"
 "+ c_3 \\dot U_n ."
 msgstr ""
 
-#: ../source/lab/models.rst:917
+#: ../source/lab/models.rst:934
 msgid ""
 "The :math:`\\theta`-method, :math:`(U_{n+1} - U_n)/\\Delta t = \\theta \\dot"
 " U_{n+1} + (1 - \\theta) \\dot U_n`: :math:`(c_0, c_1, c_2, c_3) = "
@@ -1294,7 +1313,7 @@ msgid ""
 "conditionally stable."
 msgstr ""
 
-#: ../source/lab/models.rst:926
+#: ../source/lab/models.rst:943
 msgid ""
 "BDF2, :math:`\\dot U_{n+1} = (3 U_{n+1} - 4 U_n + U_{n-1})/(2 \\Delta t)`: "
 ":math:`(3/2, -2, 1/2, 0)`. Second order and L-stable (no oscillation, it "
@@ -1309,7 +1328,7 @@ msgid ""
 "step, then BDF2 damps it."
 msgstr ""
 
-#: ../source/lab/models.rst:938
+#: ../source/lab/models.rst:955
 msgid ""
 "When the first step needs the initial derivative :math:`\\dot U_0` "
 "(:math:`c_3 \\neq 0`: :math:`\\theta < 1`, BDF2 started by Crank-Nicolson), "
@@ -1317,7 +1336,7 @@ msgid ""
 "step of a tiny time step from the initial values)."
 msgstr ""
 
-#: ../source/lab/models.rst:944
+#: ../source/lab/models.rst:961
 msgid ""
 "**Second order equations** (the elastodynamics), :math:`M \\ddot U + G(U, "
 "\\dot U, t) = 0`, :math:`G` gathering all the terms but the inertia "
@@ -1326,14 +1345,14 @@ msgid ""
 " :math:`U_{n+1}` and of :math:`U_n, V_n, A_n`:"
 msgstr ""
 
-#: ../source/lab/models.rst:950
+#: ../source/lab/models.rst:967
 msgid ""
 "A_{n+1} = \\frac{U_{n+1} - U_n}{\\beta \\Delta t^2} - \\frac{V_n}{\\beta \\Delta\n"
 "t} - \\frac{1 - 2\\beta}{2\\beta} A_n, \\qquad V_{n+1} = V_n + \\Delta t\n"
 "\\left((1 - \\gamma) A_n + \\gamma A_{n+1}\\right),"
 msgstr ""
 
-#: ../source/lab/models.rst:956
+#: ../source/lab/models.rst:973
 msgid ""
 "and Newmark's scheme is the equation written at :math:`t_{n+1}`, :math:`M "
 "A_{n+1} + G_{n+1} = 0`. The generalized-:math:`\\alpha` scheme (and HHT, "
@@ -1341,26 +1360,26 @@ msgid ""
 "between the two times:"
 msgstr ""
 
-#: ../source/lab/models.rst:961
+#: ../source/lab/models.rst:978
 msgid ""
 "M \\left((1 - \\alpha_m) A_{n+1} + \\alpha_m A_n\\right) + (1 - \\alpha_f)\n"
 "G_{n+1} + \\alpha_f G_n = 0 ."
 msgstr ""
 
-#: ../source/lab/models.rst:966
+#: ../source/lab/models.rst:983
 msgid ""
 "It is written at :math:`t_{n+1}` too, without assembling :math:`G_n` again: "
 "with a **memory** :math:`m_n` such that :math:`G_n = -M m_n`, dividing by "
 ":math:`1 - \\alpha_f`,"
 msgstr ""
 
-#: ../source/lab/models.rst:970
+#: ../source/lab/models.rst:987
 msgid ""
 "M \\tilde A_{n+1} + G_{n+1} = 0, \\qquad \\tilde A_{n+1} = \\frac{(1 -\n"
 "\\alpha_m) A_{n+1} + \\alpha_m A_n - \\alpha_f m_n}{1 - \\alpha_f},"
 msgstr ""
 
-#: ../source/lab/models.rst:975
+#: ../source/lab/models.rst:992
 msgid ""
 "and the same equation gives :math:`G_{n+1} = -M \\tilde A_{n+1}`: the memory"
 " is updated by :math:`m_{n+1} = \\tilde A_{n+1}`. Only the inertia term "
@@ -1378,7 +1397,7 @@ msgid ""
 "\\alpha_m + \\alpha_f)^2/4`."
 msgstr ""
 
-#: ../source/lab/models.rst:990
+#: ../source/lab/models.rst:1007
 msgid ""
 "**The initial acceleration** :math:`A_0` solves :math:`M A_0 = -G(U_0, V_0, "
 "t_0)`: the residual :math:`r = -G` is assembled without inertia at the "
@@ -1390,7 +1409,7 @@ msgid ""
 " rest instead."
 msgstr ""
 
-#: ../source/lab/models.rst:1001
+#: ../source/lab/models.rst:1018
 msgid ""
 "**The explicit schemes.** The explicit Newmark scheme (``explicit_newmark``,"
 " Newmark with :math:`\\beta = 0`): the displacement at the new time is then "
@@ -1399,14 +1418,14 @@ msgid ""
 "acceleration: the equation is still written at :math:`t_{n+1}`,"
 msgstr ""
 
-#: ../source/lab/models.rst:1008
+#: ../source/lab/models.rst:1025
 msgid ""
 "M A_{n+1} = -G(U_{n+1}, V^*, t_{n+1}), \\qquad\n"
 "V^* = V_n + (1 - \\gamma) \\Delta t\\, A_n, \\qquad\n"
 "V_{n+1} = V^* + \\gamma \\Delta t\\, A_{n+1},"
 msgstr ""
 
-#: ../source/lab/models.rst:1014
+#: ../source/lab/models.rst:1031
 msgid ""
 ":math:`G` (all the terms but the inertia, a damping taken at the predicted "
 "velocity :math:`V^*`) is only evaluated, never solved: no Newton iteration, "
@@ -1430,7 +1449,7 @@ msgid ""
 "the same result in one model or in two (the temperature solved first)."
 msgstr ""
 
-#: ../source/lab/models.rst:1036
+#: ../source/lab/models.rst:1053
 msgid ""
 "The **explicit generalized-**:math:`\\alpha` scheme (Hulbert and Chung, "
 "1996) adds a numerical damping of the high frequencies, as HHT and the "
@@ -1438,7 +1457,7 @@ msgid ""
 "weights the stiffness at the new time: it is implicit),"
 msgstr ""
 
-#: ../source/lab/models.rst:1041
+#: ../source/lab/models.rst:1058
 msgid ""
 "M \\big((1 - \\alpha_m) A_{n+1} + \\alpha_m A_n\\big) &= -G(U_n, V_n, t_n), \\\\\n"
 "U_{n+1} &= U_n + \\Delta t V_n + \\Delta t^2 \\big((\\tfrac12 - \\beta)\n"
@@ -1446,7 +1465,7 @@ msgid ""
 "V_{n+1} &= V_n + \\Delta t \\big((1 - \\gamma) A_n + \\gamma A_{n+1}\\big),"
 msgstr ""
 
-#: ../source/lab/models.rst:1048
+#: ../source/lab/models.rst:1065
 msgid ""
 "with :math:`\\alpha_m = (2\\rho_b - 1)/(1 + \\rho_b)`, :math:`\\beta = (5 - "
 "3\\rho_b)/((1 + \\rho_b)^2(2 - \\rho_b))`, :math:`\\gamma = 3/2 - "
@@ -1460,7 +1479,7 @@ msgid ""
 "first order)."
 msgstr ""
 
-#: ../source/lab/models.rst:1059
+#: ../source/lab/models.rst:1076
 msgid ""
 "An explicit scheme is stable if :math:`\\Delta t\\, \\omega_{max} \\le "
 "\\Omega`: :math:`1/\\sqrt{\\gamma/2}` for Newmark (2 for the central "
@@ -1477,7 +1496,7 @@ msgid ""
 " a normal component."
 msgstr ""
 
-#: ../source/lab/models.rst:1075
+#: ../source/lab/models.rst:1092
 msgid ""
 "**The explicit Runge-Kutta schemes** (``rk2``: Heun's, the explicit "
 "trapezoidal rule; ``rk4``: the classical one) integrate :math:`M \\dot U = "
@@ -1506,14 +1525,14 @@ msgid ""
 "the derivatives at the saved time (from the equation)."
 msgstr ""
 
-#: ../source/lab/models.rst:1101
+#: ../source/lab/models.rst:1118
 msgid ""
 "**The implementation.** The scheme is written in the script with GWFL macros"
 " and data of the model, updated by the time loop (they can be read in the "
 "exported script):"
 msgstr ""
 
-#: ../source/lab/models.rst:1105
+#: ../source/lab/models.rst:1122
 msgid ""
 "``T__prev``, ``T__rate`` and, for BDF2, ``T__prev2`` (data on the finite "
 "element method of ``T``): :math:`U_n`, :math:`\\dot U_n`, :math:`U_{n-1}`; "
@@ -1521,7 +1540,7 @@ msgid ""
 "step."
 msgstr ""
 
-#: ../source/lab/models.rst:1109
+#: ../source/lab/models.rst:1126
 msgid ""
 "Second order: ``u__prev``, ``u__rate``, ``u__rate2`` and, for HHT and "
 "generalized-:math:`\\alpha`, ``u__mem`` (:math:`U_n, V_n, A_n, m_n`); the "
@@ -1534,7 +1553,7 @@ msgid ""
 "2*mu_L*Sym(Grad(Dot_u))):Grad_Test_u``."
 msgstr ""
 
-#: ../source/lab/models.rst:1118
+#: ../source/lab/models.rst:1135
 msgid ""
 "The macros ``Previous_T`` (``T__prev``), ``Previous_Dot_T`` (``T__rate``) "
 "and ``Dot_T``: ``(T__scheme(1)*T + T__scheme(2)*T__prev + "
@@ -1544,7 +1563,7 @@ msgid ""
 "change)."
 msgstr ""
 
-#: ../source/lab/models.rst:1124
+#: ../source/lab/models.rst:1141
 msgid ""
 "The time ``t`` and the time step ``timestep`` of the expressions are those "
 "of the ``gf.Model`` (``set_time``, ``set_time_step``: data of the model, so "
@@ -1553,7 +1572,7 @@ msgid ""
 "each step."
 msgstr ""
 
-#: ../source/lab/models.rst:1129
+#: ../source/lab/models.rst:1146
 msgid ""
 "The loop: ``set_time(t, dt)`` (the time, the time step, the data depending "
 "on the time), the models solved (in turn, or by staggered iterations), then "
@@ -1566,7 +1585,7 @@ msgid ""
 "model, its VTU file, its scalar results appended to its series)."
 msgstr ""
 
-#: ../source/lab/models.rst:1141
+#: ../source/lab/models.rst:1158
 msgid ""
 "A new scheme is thus new coefficients (or a new expression of ``Dot_u``, "
 "``Dot2_u``), its history and its update after each step "
@@ -1575,23 +1594,23 @@ msgid ""
 "not change."
 msgstr ""
 
-#: ../source/lab/models.rst:1150
+#: ../source/lab/models.rst:1167
 msgid "Modal analysis"
 msgstr ""
 
-#: ../source/lab/models.rst:1152
+#: ../source/lab/models.rst:1169
 msgid "A ``modal`` global solver computes the **eigenmodes** of one model::"
 msgstr ""
 
-#: ../source/lab/models.rst:1156
+#: ../source/lab/models.rst:1173
 msgid "They are the solutions of"
 msgstr ""
 
-#: ../source/lab/models.rst:1158
+#: ../source/lab/models.rst:1175
 msgid "K \\varphi = \\lambda M \\varphi,"
 msgstr ""
 
-#: ../source/lab/models.rst:1162
+#: ../source/lab/models.rst:1179
 msgid ""
 "where :math:`K` is the tangent matrix of the model (at the initial values of"
 " its variables, or at the state left by the solver before it, ``\"start\": "
@@ -1607,7 +1626,7 @@ msgid ""
 "with a displacement) are quasi-static, without mass:"
 msgstr ""
 
-#: ../source/lab/models.rst:1175
+#: ../source/lab/models.rst:1192
 msgid ""
 "second order (the elastodynamics, a PDE of order 2): :math:`\\lambda = "
 "\\omega^2`, the results give the frequencies :math:`f = \\omega/2\\pi` "
@@ -1619,14 +1638,14 @@ msgid ""
 "supports along that axis, its sum over the modes tends to 1);"
 msgstr ""
 
-#: ../source/lab/models.rst:1184
+#: ../source/lab/models.rst:1201
 msgid ""
 "first order (the heat, a PDE of order 1): :math:`\\lambda` is a decay rate "
 "(1/s), a mode decreasing as :math:`e^{-\\lambda t}`; the results give the "
 "``time_constants`` :math:`1/\\lambda`."
 msgstr ""
 
-#: ../source/lab/models.rst:1188
+#: ../source/lab/models.rst:1205
 msgid ""
 "The ``modes`` eigenvalues nearest to the **shift** are computed (a frequency"
 " in Hz at second order, a rate at first order; 0, the default: the lowest "
@@ -1641,7 +1660,7 @@ msgid ""
 "factorized. A small system is solved dense (LAPACK)."
 msgstr ""
 
-#: ../source/lab/models.rst:1200
+#: ../source/lab/models.rst:1217
 msgid ""
 "Each mode is written to a VTU file (``fork_mode001.vtu``...), post-processed"
 " as a solution (its von Mises stress...), scaled to a largest value 1 of its"
@@ -1653,7 +1672,7 @@ msgid ""
 " solver after it starts from the same state)."
 msgstr ""
 
-#: ../source/lab/models.rst:1209
+#: ../source/lab/models.rst:1226
 msgid ""
 "When the ``getfem`` module has an eigensolver, ``gf.eigsh(K, M, nev, "
 "sigma)`` (that of getfem-rs: ARPACK-ng, the shifted matrix factorized by "
@@ -1662,11 +1681,11 @@ msgid ""
 "``examples/tuning_fork.gflab``."
 msgstr ""
 
-#: ../source/lab/models.rst:1216
+#: ../source/lab/models.rst:1233
 msgid "Outputs"
 msgstr ""
 
-#: ../source/lab/models.rst:1218
+#: ../source/lab/models.rst:1235
 msgid ""
 "An output is an integral of a GWFL expression on a selection (a heat flow, a"
 " reaction force, an area); its value is given in *Messages* and in the table"

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 10:20+0000\n"
+"POT-Creation-Date: 2026-12-15 19:01+0000\n"
 "PO-Revision-Date: 2018-07-16 07:15+0000\n"
 "Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/87607/ja/)\n"
@@ -22,12 +22,16 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: ../source/tutorial/wheel.rst:8
-msgid ""
-"Example of wheel in contact (Assembly between two meshes, transformations, "
-"use of fixed size variables)"
-msgstr "接触する車輪の例 (2つのメッシュ間の組み立て，変換，固定サイズ変数の使用)"
+msgid "Wheel in contact"
+msgstr ""
 
 #: ../source/tutorial/wheel.rst:10
+msgid ""
+"Topics: the assembly between two meshes, the transformations and the fixed "
+"size variables."
+msgstr ""
+
+#: ../source/tutorial/wheel.rst:13
 msgid ""
 "In this example, a deformable ''wheel'' comes into contact with a deformable"
 " foundation. We use the Python interface here; translating this program for "
@@ -36,11 +40,11 @@ msgid ""
 "`interface/tests/python`."
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:13
+#: ../source/tutorial/wheel.rst:16
 msgid "The problem setting"
 msgstr "問題の設定"
 
-#: ../source/tutorial/wheel.rst:15
+#: ../source/tutorial/wheel.rst:18
 msgid ""
 "Let :math:`\\Omega^1 \\subset \\rm I\\hspace{-0.15em}R^2` be the reference "
 "configuration of a 2D wheel and :math:`\\Omega^2 \\subset \\rm "
@@ -50,19 +54,19 @@ msgid ""
 "the wheel is rigid, and we apply a vertical force on the wheel."
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:19
+#: ../source/tutorial/wheel.rst:22
 msgid "Building the program"
 msgstr "プログラムの作成"
 
-#: ../source/tutorial/wheel.rst:22
+#: ../source/tutorial/wheel.rst:25
 msgid "Let us begin by loading |gf| and fixing the parameters of the problem:"
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:45
+#: ../source/tutorial/wheel.rst:48
 msgid "Mesh generation"
 msgstr "メッシュ生成"
 
-#: ../source/tutorial/wheel.rst:47
+#: ../source/tutorial/wheel.rst:50
 msgid ""
 "The radius of the wheel is 15 cm, the one of the rim is 8 cm, and the wheel "
 "lies on a deformable foundation of thickness 10 cm. We generate the mesh of "
@@ -71,15 +75,15 @@ msgid ""
 "interface)."
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:60
+#: ../source/tutorial/wheel.rst:63
 msgid "The result is the following:"
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:68
+#: ../source/tutorial/wheel.rst:71
 msgid "Boundary selection"
 msgstr "境界の選択"
 
-#: ../source/tutorial/wheel.rst:70
+#: ../source/tutorial/wheel.rst:73
 msgid ""
 "We have to select the different parts of the boundary where boundary "
 "conditions are prescribed, namely the boundary of the rim (to apply a force "
@@ -87,7 +91,7 @@ msgid ""
 " boundary of the foundation, which is clamped."
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:85
+#: ../source/tutorial/wheel.rst:88
 msgid ""
 "The two meshes and the selected boundaries can be drawn in the same figure "
 "with the module `getfem_plot` (see :ref:`py-plot`):"
@@ -95,7 +99,7 @@ msgstr ""
 "2 つのメッシュと選択された境界は、モジュール `getfem_plot` を用いて同じ図に描画することができます(:ref:`py-plot` "
 "を参照):"
 
-#: ../source/tutorial/wheel.rst:95
+#: ../source/tutorial/wheel.rst:98
 msgid ""
 "Note that the command `mesh1.outer_faces_with_direction([0., -1.], np.pi/4)`"
 " selects all the faces whose unit outward normal makes an angle less than or"
@@ -104,11 +108,11 @@ msgid ""
 "rim from the contact boundary."
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:98
+#: ../source/tutorial/wheel.rst:101
 msgid "Definition of finite element methods and integration methods"
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:100
+#: ../source/tutorial/wheel.rst:103
 msgid ""
 "We define two finite element methods `mfu1` and `mfu2`, which approximate "
 "the displacements in the wheel and in the foundation, respectively. "
@@ -120,41 +124,41 @@ msgid ""
 "foundation."
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:122
+#: ../source/tutorial/wheel.rst:125
 msgid "Model definition"
 msgstr "モデルの定義"
 
-#: ../source/tutorial/wheel.rst:124
+#: ../source/tutorial/wheel.rst:127
 msgid ""
 "We use a real model and declare the two variables which will represent the "
 "displacements:"
 msgstr "実数モデルを使用して，変位を表す2つの変数を宣言します．"
 
-#: ../source/tutorial/wheel.rst:133
+#: ../source/tutorial/wheel.rst:136
 msgid "Linearized elasticity bricks"
 msgstr "線形弾性ブリック"
 
-#: ../source/tutorial/wheel.rst:135
+#: ../source/tutorial/wheel.rst:138
 msgid ""
 "We add the |Lame| coefficients as data of the model and add a linearized "
 "elasticity brick for the wheel and the foundation:"
 msgstr "|Lame| 係数をモデルのデータとして追加し，車輪と基礎に線形弾性ブリックを追加します．"
 
-#: ../source/tutorial/wheel.rst:145
+#: ../source/tutorial/wheel.rst:148
 msgid "Clamped condition at the bottom of the foundation"
 msgstr "基礎の下部の固定条件"
 
-#: ../source/tutorial/wheel.rst:147
+#: ../source/tutorial/wheel.rst:150
 msgid ""
 "We prescribe a vanishing displacement on the bottom face of the foundation, "
 "for instance with a multiplier, by adding the following brick:"
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:154
+#: ../source/tutorial/wheel.rst:157
 msgid "Contact condition (use of interpolate transformations)"
 msgstr "接触条件 (補間変換の使用)"
 
-#: ../source/tutorial/wheel.rst:156
+#: ../source/tutorial/wheel.rst:159
 msgid ""
 "Now, let us see how to prescribe the contact condition between the two "
 "structures. It is possible to use predefined bricks (see :ref:`ud-model-"
@@ -165,14 +169,14 @@ msgid ""
 "transformations."
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:158
+#: ../source/tutorial/wheel.rst:161
 msgid ""
 "For small deformation contact, the correspondence between the points of the "
 "two contact surfaces is described on the reference configuration and does "
 "not evolve, which is of course simpler, but is an approximation."
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:160
+#: ../source/tutorial/wheel.rst:163
 msgid ""
 "We consider that the contact boundary of the wheel is the slave one, and we "
 "have to describe the transformation from the contact boundary of the wheel "
@@ -181,17 +185,17 @@ msgid ""
 "coordinate. So we define the transformation"
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:162
+#: ../source/tutorial/wheel.rst:165
 msgid "X \\longmapsto (X(1), 0)"
 msgstr "X \\longmapsto (X(1), 0)"
 
-#: ../source/tutorial/wheel.rst:166
+#: ../source/tutorial/wheel.rst:169
 msgid ""
 "where :math:`X` is the vector of coordinates of the point. We add this "
 "transformation to the model with the command"
 msgstr "ここで :math:`X` は点の座標ベクトルです．この変換をコマンドを使用してモデルに追加します．"
 
-#: ../source/tutorial/wheel.rst:172
+#: ../source/tutorial/wheel.rst:175
 msgid ""
 "This transformation, from the mesh of the wheel to the mesh of the "
 "foundation, can now be used in GWFL expressions. Note that it is a very "
@@ -205,7 +209,7 @@ msgid ""
 "friction-large-hlgav`)."
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:174
+#: ../source/tutorial/wheel.rst:177
 msgid ""
 "Using the defined transformation, we can write an integral contact condition"
 " using an augmented Lagrangian formulation (see :ref:`ud-model-contact-"
@@ -215,7 +219,7 @@ msgstr ""
 "定義された変換を使用し，拡張 Lagrangian 式を使用した積分接触条件を記述することができます (詳細については :ref:`ud-model-"
 "contact-friction` を参照)．対応する項 (弱定式化の残りの部分に追加されます) は以下になります．"
 
-#: ../source/tutorial/wheel.rst:176
+#: ../source/tutorial/wheel.rst:179
 msgid ""
 "& \\cdots +  \\int_{\\Gamma_c} \\lambda_N(X) (\\delta_{u^1}(X)-\\delta_{u^2}(\\Pi(X)))\\cdot n d\\Gamma \\\\\n"
 "& -   \\int_{\\Gamma_c} \\left(\\lambda_N(X) + \\left(\\lambda_N(X) + \\dfrac{1}{h_T\\gamma_0}((X + u^1(X))\\cdot n - (\\Pi(X) - u^2(\\Pi(X)))\\cdot n\\right)_-\\right)\\delta_{\\lambda_N}(X) d\\Gamma = 0 ~~~~ \\forall \\delta_{\\lambda_N}, \\forall \\delta_{u^1}, \\forall \\delta_{u^2},"
@@ -223,7 +227,7 @@ msgstr ""
 "& \\cdots +  \\int_{\\Gamma_c} \\lambda_N(X) (\\delta_{u^1}(X)-\\delta_{u^2}(\\Pi(X)))\\cdot n d\\Gamma \\\\\n"
 "& -   \\int_{\\Gamma_c} \\left(\\lambda_N(X) + \\left(\\lambda_N(X) + \\dfrac{1}{h_T\\gamma_0}((X + u^1(X))\\cdot n - (\\Pi(X) - u^2(\\Pi(X)))\\cdot n\\right)_-\\right)\\delta_{\\lambda_N}(X) d\\Gamma = 0 ~~~~ \\forall \\delta_{\\lambda_N}, \\forall \\delta_{u^1}, \\forall \\delta_{u^2},"
 
-#: ../source/tutorial/wheel.rst:181
+#: ../source/tutorial/wheel.rst:184
 msgid ""
 "where :math:`\\Gamma_c` is the slave contact boundary, :math:`\\lambda_N` is"
 " the contact multiplier (contact pressure), :math:`h_T` is the radius of the"
@@ -236,15 +240,15 @@ msgid ""
 "u^1, u^2`, respectively."
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:183
+#: ../source/tutorial/wheel.rst:186
 msgid "Using GWFL, the contact condition can be added by:"
 msgstr "GWFLを使用すると，次の方法で接触条件を追加できます．"
 
-#: ../source/tutorial/wheel.rst:196
+#: ../source/tutorial/wheel.rst:199
 msgid "Prescribing the rigidity of the rim and the vertical force"
 msgstr "リムの剛性と垂直力の処理"
 
-#: ../source/tutorial/wheel.rst:198
+#: ../source/tutorial/wheel.rst:201
 msgid ""
 "We now have to prescribe the rigidity of the rim. This is a non-standard "
 "condition, since the vertical displacement of the rim is not known a priori."
@@ -253,12 +257,12 @@ msgid ""
 "of size 1, added with"
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:204
+#: ../source/tutorial/wheel.rst:207
 msgid ""
 "We need a multiplier to prescribe the displacement on the rim boundary:"
 msgstr "リム境界上の変位を規定する乗数も必要です．"
 
-#: ../source/tutorial/wheel.rst:210
+#: ../source/tutorial/wheel.rst:213
 msgid ""
 "This multiplier represents the boundary stress which is necessary to "
 "prescribe the vertical displacement to be :math:`(0, -\\alpha_D)`. The "
@@ -267,7 +271,7 @@ msgid ""
 " formulation term to be added to the rest of the weak formulation reads"
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:212
+#: ../source/tutorial/wheel.rst:215
 msgid ""
 "\\cdots + \\int_{\\Gamma_D} -\\lambda_D.\\delta_{u^1} + ((0, \\alpha_D) - "
 "u^1).\\delta_{\\lambda_D} + (\\lambda_D.(0,1) + F)\\delta_{\\alpha_D} "
@@ -277,22 +281,22 @@ msgstr ""
 "u^1).\\delta_{\\lambda_D} + (\\lambda_D.(0,1) + F)\\delta_{\\alpha_D} "
 "d\\Gamma = 0,"
 
-#: ../source/tutorial/wheel.rst:216
+#: ../source/tutorial/wheel.rst:219
 msgid ""
 "where :math:`\\Gamma_D` is the rim boundary and :math:`F` is the applied "
 "density of force."
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:218
+#: ../source/tutorial/wheel.rst:221
 msgid "This could be added to the model with GWFL:"
 msgstr "これをGWFLでモデルに追加します．"
 
-#: ../source/tutorial/wheel.rst:226
+#: ../source/tutorial/wheel.rst:229
 msgid ""
 "For more robustness, a small penalization on :math:`\\alpha_D` can be added:"
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:233
+#: ../source/tutorial/wheel.rst:236
 msgid ""
 "Note that the fixed size variable `alpha_D` is linked to each point of the "
 "rim boundary. This means that the row of the tangent matrix corresponding to"
@@ -300,34 +304,34 @@ msgid ""
 " size variables has to be done with care."
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:236
+#: ../source/tutorial/wheel.rst:239
 msgid "Model solve"
 msgstr "モデルを解く"
 
-#: ../source/tutorial/wheel.rst:238
+#: ../source/tutorial/wheel.rst:241
 msgid "We can now solve our problem with:"
 msgstr "次のコードで問題を解くことができます．"
 
-#: ../source/tutorial/wheel.rst:244
+#: ../source/tutorial/wheel.rst:247
 msgid ""
 "Note that in some configurations, it is preferable to use a more basic line "
 "search than the default one:"
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:252
+#: ../source/tutorial/wheel.rst:255
 msgid "Export and plot of the solution"
 msgstr "解のエクスポートとプロット"
 
-#: ../source/tutorial/wheel.rst:254
+#: ../source/tutorial/wheel.rst:257
 msgid "Now, the code to export the solution with the Von Mises stress:"
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:271
+#: ../source/tutorial/wheel.rst:274
 msgid ""
 "and to draw it directly, with the two bodies displayed in the same figure "
 "with a common color scale:"
 msgstr ""
 
-#: ../source/tutorial/wheel.rst:295
+#: ../source/tutorial/wheel.rst:298
 msgid "Plot of the solution."
 msgstr "解のプロット．"
