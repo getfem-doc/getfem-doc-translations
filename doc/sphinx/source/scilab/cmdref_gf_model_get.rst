@@ -17,7 +17,7 @@ gf_model_get
   t = gf_model_get(model M, 'get time')
   T = gf_model_get(model M, 'tangent_matrix')
   gf_model_get(model M, 'rhs')
-  gf_model_get(model M, 'brick term rhs', int ind_brick[, int ind_term, int sym, int ind_iter])
+  gf_model_get(model M, 'brick term rhs', int ind_brick[, int ind_term, int sym])
   z = gf_model_get(model M, 'memsize')
   gf_model_get(model M, 'variable list')
   gf_model_get(model M, 'brick list')
@@ -30,7 +30,7 @@ gf_model_get
   I = gf_model_get(model M, 'interval of variable', string varname)
   V = gf_model_get(model M, 'from variables'[, bool with_internal])
   gf_model_get(model M, 'assembly'[, string option])
-  {nbit, converged} = gf_model_get(model M, 'solve'[, ...])
+  {nbit, converged, info, history} = gf_model_get(model M, 'solve'[, ...])
   gf_model_get(model M, 'test tangent matrix'[, scalar EPS[, int NB[, scalar scale]]])
   gf_model_get(model M, 'test tangent matrix term', string varname1, string varname2[, scalar EPS[, int NB[, scalar scale]]])
   expr = gf_model_get(model M, 'Neumann term', string varname, int region)
@@ -40,11 +40,8 @@ gf_model_get
   V = gf_model_get(model M, 'compute Von Mises or Tresca', string varname, string lawname, string dataname, mesh_fem mf_vm[, string version])
   V = gf_model_get(model M, 'compute finite strain elasticity Von Mises',  string lawname, string varname, string params, mesh_fem mf_vm[, int region])
   V = gf_model_get(model M, 'compute second Piola Kirchhoff tensor', string varname, string lawname, string dataname, mesh_fem mf_sigma)
-  gf_model_get(model M, 'elastoplasticity next iter', mesh_im mim, string varname, string previous_dep_name, string projname, string datalambda, string datamu, string datathreshold, string datasigma)
   gf_model_get(model M, 'small strain elastoplasticity next iter', mesh_im mim,  string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, string theta = '1' [, string dt = 'timestep']] [, int region = -1])
   V = gf_model_get(model M, 'small strain elastoplasticity Von Mises', mesh_im mim, mesh_fem mf_vm, string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, string theta = '1' [, string dt = 'timestep']] [, int region])
-  V = gf_model_get(model M, 'compute elastoplasticity Von Mises or Tresca', string datasigma, mesh_fem mf_vm[, string version])
-  V = gf_model_get(model M, 'compute plastic part', mesh_im mim, mesh_fem mf_pl, string varname, string previous_dep_name, string projname, string datalambda, string datamu, string datathreshold, string datasigma)
   gf_model_get(model M, 'finite strain elastoplasticity next iter', mesh_im mim, string lawname, string unknowns_type, [, string varnames, ...] [, string params, ...] [, int region = -1])
   V = gf_model_get(model M, 'compute finite strain elastoplasticity Von Mises', mesh_im mim, mesh_fem mf_vm, string lawname, string unknowns_type, [, string varnames, ...] [, string params, ...] [, int region = -1])
   V = gf_model_get(model M, 'sliding data group name of large sliding contact brick', int indbrick)
@@ -97,17 +94,15 @@ gf_model_get
     Return the right hand side of the tangent problem.
 
 
-  ``gf_model_get(model M, 'brick term rhs', int ind_brick[, int ind_term, int sym, int ind_iter])``
+  ``gf_model_get(model M, 'brick term rhs', int ind_brick[, int ind_term, int sym])``
 
     Gives the access to the part of the right hand side of a term
-    of a particular nonlinear brick. Does not account of the eventual
-    time dispatcher. An assembly of the rhs has to be done first.
-    <literal>ind_brick</literal> is the brick index. <literal>ind_term</literal> is the index of the
-    term inside the brick (default value : 1).
-    <literal>sym</literal> is to access to the second right hand side of for symmetric
-    terms acting on two different variables (default is 0).
-    <literal>ind_iter</literal> is the iteration number when time dispatchers are
-    used (default is 1).
+    of a particular nonlinear brick. An assembly of the rhs has to be
+    done first. <literal>ind_brick</literal> is the brick index. <literal>ind_term</literal> is the index
+    of the term inside the brick (default value :
+    1). <literal>sym</literal> is to access to the second
+    right hand side of for symmetric terms acting on two different
+    variables (default is 0).
 
 
   ``z = gf_model_get(model M, 'memsize')``
@@ -194,9 +189,16 @@ gf_model_get
     This function is useful to solve your problem with you own solver.
 
 
-  ``{nbit, converged} = gf_model_get(model M, 'solve'[, ...])``
+  ``{nbit, converged, info, history} = gf_model_get(model M, 'solve'[, ...])``
 
-    Run the standard getfem solver.
+    Run the getfem solver. For a real model, it is by default Newton's
+    method with a scaled residual norm (full Newton steps with a watchdog,
+    then damped Newton methods if needed, see the options 'rtol' to
+    'methods' and the user documentation, section on the model solvers).
+    With the options 'max_res', 'diverged_res', 'lsearch' or the line search
+    ones, or for a complex model, it is Newton's method with a line search
+    (the default solver before GetFEM 6.0; 'lsearch', 'default' selects it
+    with its default line search).
     
     Note that you should be able to use your own solver if you want
     (it is possible to obtain the tangent matrix and its right hand
@@ -210,10 +212,11 @@ gf_model_get
     - 'max_iter', int NIT
        set the maximum iterations numbers.
     - 'max_res', @float RES
-       set the target residual value.
+       set the target residual value (Newton's method with a line search).
     - 'diverged_res', @float RES
        set the threshold value of the residual beyond which the iterative
-       method is considered to diverge (default is 1e200).
+       method is considered to diverge (default is 1e200; Newton's method
+       with a line search).
     - 'lsolver', string SOLVER_NAME
        select explicitely the solver used for the linear systems (the
        default value is 'auto', which lets getfem choose itself).
@@ -223,8 +226,49 @@ gf_model_get
        select explicitely the line search method used for the linear systems (the
        default value is 'default').
        Possible values are 'simplest', 'systematic', 'quadratic' or 'basic'.
+    - 'rtol', scalar RTOL
+       the relative tolerance of Newton's method with a scaled residual
+       norm (see the user documentation, section on the model solvers): the solve converges when <latex style="text"><![CDATA[\|R\|_D \le
+       RTOL\, \|R_0\|_D]]></latex>, the residual norm scaled by the diagonal of the
+       tangent matrix (default 1e-8). It does not depend on the units of
+       the variables. For real models.
+    - 'atol', scalar ATOL
+       the same solver; it also converges when <latex style="text"><![CDATA[\|R\| \le]]></latex> ATOL
+       (default 0: no absolute test).
+    - 'methods', string METHODS
+       the same solver; the methods tried in turn, each one from the
+       initial values, separated by commas, among 'newton' (full Newton
+       steps), 'nleq_err' and 'nleq_res' (damped Newton methods of
+       Deuflhard, error and residual oriented). Default
+       'newton,nleq_err,nleq_res'. <literal>max_iter</literal> is then a cap on the linear
+       solves of all the methods (default 1000).
+    - 'history'
+       also return the history of the nonlinear solve: an array of one row
+       per accepted step (of all the methods for the scaled solver), with
+       the columns: the method (0: Newton with a line search, 1: Newton with
+       step control, 2: full Newton, 3: NLEQ-ERR, 4: NLEQ-RES), the residual
+       <latex style="text"><![CDATA[\|R\|]]></latex> (2-norm) after the step, the scaled residual
+       <latex style="text"><![CDATA[\|R\|_D]]></latex> (scaled solver, -1 otherwise), <latex style="text"><![CDATA[\|dx\|]]></latex> of the
+       Newton direction, the fraction of it taken (line search, damping),
+       the load factor (step control, 1 otherwise), the evaluations of the
+       residual and the linear solves in the step. Empty for a linear
+       problem; <literal>info</literal> is then returned too (empty for the standard solver).
     
-      Return the number of iterations, if an iterative method is used.
+      Return the number of iterations (with the scaled solver: of linear
+      solves), whether the solver converged, when one of the options 'rtol',
+      'atol', 'methods' or 'history' is given a message (and the history if
+      asked): with the scaled solver why it did not converge, or a remark on
+      a converged solve (for instance a convergence at the rounding level),
+      empty otherwise. For a linear problem, <literal>converged</literal> is 0
+      when the linear solver failed: singular matrix detected by the solver
+      (zero pivot), or computed solution whose normwise backward error
+      <latex style="text"><![CDATA[\|K U - F\| / (\|K\| \|U\| + \|F\|)]]></latex>
+      exceeds max(<literal>max_res</literal>, 1e-8) (for instance
+      a solver leaving a zero solution). On a singular but compatible
+      system, a solution may be found while <literal>converged</literal> is 0: it is then not
+      unique. A numerically singular or very ill-conditioned matrix is not
+      always detected, since the backward error of a stable direct solver
+      remains small: check <latex style="text"><![CDATA[\|K U - F\| / \|F\|]]></latex> if needed.
     
       Note that it is possible to disable some variables
       (see gf_model_set(model M, 'disable variable') ) in order to
@@ -330,19 +374,6 @@ gf_model_get
     coefficients.
 
 
-  ``gf_model_get(model M, 'elastoplasticity next iter', mesh_im mim, string varname, string previous_dep_name, string projname, string datalambda, string datamu, string datathreshold, string datasigma)``
-
-    Used with the old (obsolete) elastoplasticity brick to pass from an
-    iteration to the next one.
-    Compute and save the stress constraints sigma for the next iterations.
-    'mim' is the integration method to use for the computation.
-    'varname' is the main variable of the problem.
-    'previous_dep_name' represents the displacement at the previous time step.
-    'projname' is the type of projection to use. For the moment it could only be 'Von Mises' or 'VM'.
-    'datalambda' and 'datamu' are the Lame coefficients of the material.
-    'datasigma' is a vector which will contain the new stress constraints values.
-
-
   ``gf_model_get(model M, 'small strain elastoplasticity next iter', mesh_im mim,  string lawname, string unknowns_type [, string varnames, ...] [, string params, ...] [, string theta = '1' [, string dt = 'timestep']] [, int region = -1])``
 
     Function that allows to pass from a time step to another for the
@@ -365,21 +396,6 @@ gf_model_get
     exactly the same as for <literal>add_small_strain_elastoplasticity_brick</literal>.
     Remember that <literal>small_strain_elastoplasticity_next_iter</literal> has to be called
     before any call of this function.
-
-
-  ``V = gf_model_get(model M, 'compute elastoplasticity Von Mises or Tresca', string datasigma, mesh_fem mf_vm[, string version])``
-
-    Compute on <literal>mf_vm</literal> the Von-Mises or the Tresca stress of a field for plasticity and return it into the vector V.
-    <literal>datasigma</literal> is a vector which contains the stress constraints values
-    supported by the mesh. <literal>version</literal> should be 'Von_Mises' or 'Tresca'
-    ('Von_Mises' is the default).
-
-
-  ``V = gf_model_get(model M, 'compute plastic part', mesh_im mim, mesh_fem mf_pl, string varname, string previous_dep_name, string projname, string datalambda, string datamu, string datathreshold, string datasigma)``
-
-    Compute on <literal>mf_pl</literal> the plastic part and return it into the vector V.
-    <literal>datasigma</literal> is a vector which contains the stress constraints values
-    supported by the mesh.
 
 
   ``gf_model_get(model M, 'finite strain elastoplasticity next iter', mesh_im mim, string lawname, string unknowns_type, [, string varnames, ...] [, string params, ...] [, int region = -1])``

@@ -35,7 +35,9 @@ A tripod is fixed on the ground and loaded with a vertical force on its top. The
 generated with `GiD`_, using quadratic (i.e. curved) tetrahedrons. The solution is
 computed on a P2 FEM (i.e. P2 isoparametric FEM). Below is the Von Mises stress,
 represented on the deformed tripod. The source code of this example uses the matlab
-interface, and can be found here: :ref:`tripod-source`.
+interface, and can be found here: :ref:`tripod-source`. This is one of the first
+images computed with the Matlab interface, written by Julien Pommier, and it was long
+the image of the home page.
 
 .. |im-tri| image:: images/tripodvonmiseswithmesh_small.*
 .. _im-tri: ../_static/tripodvonmiseswithmesh.png
@@ -47,6 +49,22 @@ If you want to see what is inside the tripod, download the following animation (
 movie, 6MB, 45secs) `tripod_slice.avi`_
 
 .. _tripod_slice.avi: http://getfem.org/misc/tripod_slice.avi
+
+
+Electric, thermal and elastic coupling
+--------------------------------------
+
+A plate with three holes is heated by Joule effect: the electric current goes around
+the holes, the resistivity depends on the temperature, and the thermal expansion deforms
+the plate. Below is the temperature on the deformed plate (displacement amplified), with
+the current lines. It is the Python demo
+:file:`interface/tests/python/demo_thermo_elasticity_electrical_coupling.py` with a lower
+heat transfer coefficient, rendered with VTK by :file:`doc/sphinx/make_images.py`.
+
+.. |im-plate| image:: images/coupled_plate_small.*
+.. _im-plate: ../_static/coupled_plate.png
+
+.. centered:: |im-plate|_
 
 
 Stokes equation
@@ -73,7 +91,7 @@ The next example is still the Stokes problem, inside a 3D cylindrical tank. The 
 Helmholtz equation
 ------------------
 
-This is a basic 2D scattering example. An incoming plane wave is scaterred by a perfectly
+This is a basic 2D scattering example. An incoming plane wave is scattered by a perfectly
 reflective circular obstacle. The mesh is made of only 25 quadrangles whose geometric
 transformations are polynomials of degree 6. Computations are done with a P10 FEM, hence
 it is possible to have 2 wavelength per element ! (with a P1 fem, the rule is at least 6
@@ -85,7 +103,7 @@ elements per wavelength). The source is here: :ref:`helmholtz-source`.
 
 .. centered:: |im-helm1| |im-helm2|
 
-helmholtz mesh the real part of the scaterred field
+helmholtz mesh the real part of the scattered field
 
 
 Eigenmodes of a structure (thanks to Paolo Bertolo)
@@ -171,7 +189,7 @@ Shape and topological optimization
 ----------------------------------
 
 This images were obtained with the script
-`interface/tests/matlab/demo_structural_optimization.m` (Alassane SY and Yves Renard). It
+`interface/tests/matlab-octave/demo_structural_optimization.m` (Alassane SY and Yves Renard). It
 represents a shape optimization of a structure submitted to a vertical load at the right
 and clambed at the left. A (Xfem like) fictitious domain approach is used together with
 both a shape gradient and a topological gradient.
@@ -207,3 +225,10 @@ which is freely available at |link23|_. It is based on |gf| and is intended to b
 .. _im-gear: ../_static/gear.png
 
 .. centered:: |im-gear|_
+
+.. toctree::
+   :hidden:
+
+   tripod_source
+   stokes-source
+   helmholtz_source

@@ -21,3 +21,5 @@ Module linsolve
 
 .. autofunction:: getfem.linsolve_mumps
 
+.. autofunction:: getfem.linsolve_eigsh
+

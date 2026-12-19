@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: GetFEM 5.5\n"
+"Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-24 03:56+0000\n"
+"POT-Creation-Date: 2026-12-15 19:01+0000\n"
 "PO-Revision-Date: 2018-07-16 07:04+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -23,9 +23,9 @@ msgstr ""
 
 #: ../source/userdoc/model_solvers.rst:14
 msgid ""
-"Although it will be more convenient to build a specific solver for some "
-"problems, a generic solver is available to test your models quickly. It can "
-"also be taken as an example to build your own solver. It is defined in "
+"Although it is more convenient to build a specific solver for some problems,"
+" a generic solver is available to test your models quickly. It can also be "
+"taken as an example to build your own solver. It is defined in "
 ":file:`src/getfem/getfem_model_solvers.h` and "
 ":file:`src/getfem_model_solvers.cc` and the call is::"
 msgstr ""
@@ -40,46 +40,217 @@ msgstr ""
 msgid ""
 "Note that |sLU| is used as a default linear solver on \"small\" problems. "
 "You can also link |mumps| with |gf| (see section :ref:`ud-linalg`) and use "
-"the parallel version. For nonlinear problems, A Newton method (also called "
-"Newton-Raphson method) is used."
+"the parallel version. For a real nonlinear problem, it is Newton's method "
+"with a scaled residual norm (see :ref:`ud-model-solvers-scaled`), the "
+"tolerance of ``iter`` its relative tolerance ``rtol`` and its maximum number"
+" of iterations a cap on the linear solves. With a line search, ::"
 msgstr ""
 
-#: ../source/userdoc/model_solvers.rst:26
+#: ../source/userdoc/model_solvers.rst:29
+msgid ""
+"it is Newton's method with this line search (the default before GetFEM 6.0, "
+"and for complex problems), with the stopping criterion below."
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:31
 msgid ""
 "Note also that it is possible to disable some variables (with the method "
 "md.disable_variable(varname) of the model object) in order to solve the "
 "problem only with respect to a subset of variables (the disabled variables "
-"are the considered as data) for instance to replace the global Newton "
+"are then considered as data), for instance to replace the global Newton "
 "strategy with a fixed point one."
 msgstr ""
 
-#: ../source/userdoc/model_solvers.rst:32
+#: ../source/userdoc/model_solvers.rst:37
 msgid ""
 "Let us recall that a standard initialization for the iter object is the "
-"folowwing (see Gmm++ documentation on :ref:`gmm-iter`)::"
+"following (see the Gmm++ documentation on :ref:`gmm-iter`)::"
 msgstr ""
 
-#: ../source/userdoc/model_solvers.rst:36
+#: ../source/userdoc/model_solvers.rst:41
 msgid ""
 "where ``1E-7`` is the relative tolerance for the stopping criterion, `1` is "
 "the noisy option and `200` is the maximum number of iterations. The stopping"
-" criterion of Newton's method is build as follows. For a relative tolerance "
+" criterion of Newton's method is built as follows. For a relative tolerance "
 ":math:`\\varepsilon`, the algorithm stops when:"
 msgstr ""
 
-#: ../source/userdoc/model_solvers.rst:38
+#: ../source/userdoc/model_solvers.rst:43
 msgid ""
 "\\min\\left( \\|F(u)\\|_1 / \\max(L, 10^{-25}) ~, ~~ \\|h\\|_1 / "
 "\\max(\\|u\\|_1, 10^{-25})\\right) < \\varepsilon"
 msgstr ""
 
-#: ../source/userdoc/model_solvers.rst:42
+#: ../source/userdoc/model_solvers.rst:47
 msgid ""
 "where :math:`F(u)` is the residual vector, :math:`\\|\\cdot\\|_1` is the "
 "classical 1-norm in :math:`\\rm I\\hspace{-0.15em}R^n`, :math:`h` is the "
 "search direction given by Newton's algorithm, :math:`L` is the norm of an "
-"estimated external loads (coming from source term and Dirichlet bricks) and "
-":math:`u` is the current state of the searched variable. The maximum taken "
-"with :math:`10^{-25}` is to avoid pathological cases when :math:`L` and/or "
-":math:`u` are vanishing."
+"estimate of the external loads (coming from source term and Dirichlet "
+"bricks) and :math:`u` is the current state of the searched variable. The "
+"maximum taken with :math:`10^{-25}` avoids pathological cases when :math:`L`"
+" and/or :math:`u` vanish."
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:55
+msgid "Newton's method with a scaled residual norm"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:57
+msgid ""
+"The test above compares norms of residuals whose rows may have very "
+"different units: the equations of a temperature and of a magnetic potential,"
+" of a displacement and of a multiplier. A residual dominated by one of them "
+"can make the line search refuse a correct step, and an absolute tolerance "
+"can be out of reach for the others (the rounding errors of a large source "
+"term). A second solver, adapted from GetFEM-rs "
+"(https://github.com/getfem/getfem-rs), measures the residual in a norm "
+"scaled by the diagonal of the tangent matrix::"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:71
+msgid "For real models. The norm is"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:73
+msgid "\\|R\\|_D^2 = \\sum_i \\frac{R_i^2}{|D_{ii}|},"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:77
+msgid ""
+"where :math:`D` is the diagonal of the tangent matrix at the initial values:"
+" each row is in units of energy, whatever the unit of its variable. A row "
+"without diagonal (a multiplier) gets the Schur complement estimate "
+":math:`\\sum_j K_{ij}^2/|K_{jj}|` over the columns :math:`j` with one; a row"
+" without either has no weight and is tested per variable, relatively to its "
+"largest residual in the solve. The rows of condensed internal variables "
+"count by their own block, :math:`\\sum_i |R_i\\,(K_{QQ}^{-1}R_Q)_i|`. The "
+"solve converges when"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:86
+msgid "\\|R\\|_D \\le \\texttt{rtol}\\,\\|R_0\\|_D \\quad \\text{or} \\quad \\|R\\| \\le \\texttt{atol},"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:90
+msgid ""
+":math:`R_0` the residual at the initial values (``rtol`` = :math:`10^{-8}` "
+"by default, ``atol`` = 0: no absolute test), or when a step no longer halves"
+" :math:`\\|R\\|_D` while it is at the rounding level of the terms, "
+":math:`\\|R\\|_D \\le "
+"10^3\\,\\varepsilon\\,\\big\\|\\,|K|\\,|u|\\,\\big\\|_D` "
+"(:math:`\\varepsilon` the machine precision; the report then says so: the "
+"relative tolerance was below round-off, for instance with a small initial "
+"residual). The methods are tried in turn, each one from the initial values "
+"(``opt.methods``):"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:99
+msgid ""
+"full Newton steps with a watchdog: a step is taken whole (halved only to "
+"keep the residual finite), even when :math:`\\|R\\|_D` increases, but not "
+"twice in a row nor for more than 10 steps above the last state that "
+"decreased it (the checkpoint); then back to the checkpoint and a Newton step"
+" from it halved until :math:`\\|R\\|_D` decreases. A step that overshoots "
+"and is corrected by the next one (at a change of contact status, for "
+"instance) is kept, a diverging one is not. When no step from the checkpoint "
+"decreases :math:`\\|R\\|_D`, on a kink of a nonsmooth residual (a contact "
+"condition from a state exactly at the limit), a step of :math:`10^{-3}` is "
+"taken anyway, at most 3 times; abandoned when none decreases it then, or "
+"when :math:`\\|R\\|_D` is not halved in 20 steps;"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:110
+msgid ""
+"NLEQ-ERR, the error oriented global Newton method of Deuflhard "
+"([Deuflhard2004]_, chapter 3): the damping factor is predicted and corrected"
+" from the simplified Newton correction :math:`J_k^{-1}R(u_k + \\lambda "
+"h_k)`, measured in the norm :math:`(\\sum_i d_i h_i^2)^{1/2}` with the "
+":math:`d_i` of :math:`\\|\\cdot\\|_D`, an energy in the same units for all "
+"the variables (smooth problems);"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:116
+msgid ""
+"NLEQ-RES, the residual based one, in the norm :math:`\\|\\cdot\\|_D` (non-"
+"smooth problems: contact)."
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:119
+msgid ""
+"A damped method is abandoned when its damping factor falls below "
+":math:`10^{-8}` or :math:`\\|R\\|_D` is not halved in 20 steps. Any method "
+"is abandoned when it crawls: 3 steps in a row below :math:`10^{-3}` "
+"decreasing :math:`\\|R\\|_D` by less than 1% (a damping going to 0 with the "
+"residual stuck). ``max_iter`` (1000 by default) caps the linear solves of "
+"all the methods; an iterative linear solver has a relative tolerance of "
+"``rtol``/100 and at most 10000 iterations; when the tangent matrix is "
+"singular, the state is perturbed (as by the standard solver) and the linear "
+"solve repeated, 4 times at most. A linear model is solved by one linear "
+"solve. The report gives the number of linear solves, the method that "
+"converged, the residuals and, when the solve does not converge, the reasons."
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:133
+msgid ""
+"In the Python, Matlab and Scilab interfaces, it is the default solver of the"
+" solve command of a real model (``md.solve()``); the options ``'rtol'``, "
+"``'atol'`` or ``'methods'`` set it, for instance ``md.solve('rtol', 1e-10)``"
+" or ``md.solve('rtol', 1e-8, 'methods', 'newton,nleq_res')``, and the third "
+"output is then the message of the solver. The options ``'lsearch'``, "
+"``'max_res'`` or ``'diverged_res'`` select Newton's method with a line "
+"search (``md.solve('lsearch', 'default')`` the previous default solver)."
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:147
+msgid "States out of the domain of a model"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:149
+msgid ""
+"A Newton step may leave the domain where a model makes sense: an inverted "
+"element in large deformations (:math:`\\det F \\le 0`), a plastic multiplier"
+" beyond its bound. The residual may then still be finite but absurd, and the"
+" solve lost. The GWFL function ``Admissible(t)``, 0 for :math:`t > 0` and "
+"NaN otherwise, with a zero derivative, checks that a scalar expression stays"
+" positive at the integration points (the interpolated values, whatever the "
+"finite element method)::"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:160
+msgid ""
+"It adds nothing to the tangent matrix, and makes the residual NaN when the "
+"expression is not positive. All the solvers take a residual that is not "
+"finite for a state out of the domain, and reduce their step. In the same "
+"term as the law, on the same integration method and region, the computation "
+"of the expression is shared with it. ``getfem::admissibility_term`` writes "
+"the term for a variable, and ``getfem::add_admissibility_brick`` adds it as "
+"a brick of its own. The finite strain elasticity, nonlinear elasticity and "
+"finite strain elastoplasticity bricks include theirs (:math:`\\det F > 0`, "
+"and :math:`1 - 2\\xi > 0` for the plastic multiplier :math:`\\xi`)."
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:174
+msgid "History of a solve"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:176
+msgid ""
+"To follow a nonlinear solve, or to compare strategies on a difficult "
+"problem, both solvers record their accepted steps, each a "
+"``getfem::newton_step``: the method, the residual :math:`\\|R\\|` (2-norm) "
+"after the step, the scaled residual :math:`\\|R\\|_D` (scaled solver, -1 "
+"otherwise), the norm of the Newton direction :math:`h`, the fraction of it "
+"taken (line search, damping factor), the load factor of the Newton method "
+"with step control (1 otherwise), the evaluations of the residual and the "
+"linear solves in the step::"
+msgstr ""
+
+#: ../source/userdoc/model_solvers.rst:189
+msgid ""
+"``rep.history`` holds that of ``scaled_newton_solve``, the steps of all the "
+"methods tried. In the interfaces, the option ``'history'`` adds a fourth "
+"output, an array of one row per step with these eight columns (the method: 0"
+" for Newton with a line search, 1 with step control, 2 for full Newton "
+"steps, 3 for NLEQ-ERR, 4 for NLEQ-RES):"
 msgstr ""

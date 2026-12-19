@@ -20,7 +20,6 @@ and concepts used.
 
    cmdref_ContStruct
    cmdref_CvStruct
-   cmdref_Eltm
    cmdref_Fem
    cmdref_GeoTrans
    cmdref_GlobalFunction

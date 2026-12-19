@@ -1,0 +1,45 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2004-2026 GetFEM project
+# This file is distributed under the same license as the GetFEM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: GetFEM 5.6\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 04:26+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../source/python/howtos.rst:6
+msgid "How-tos"
+msgstr ""
+
+#: ../source/python/howtos.rst:9
+msgid "Import a Gmsh mesh"
+msgstr ""
+
+#: ../source/python/howtos.rst:11
+msgid "If the file `quad.geo` contains a parameterized mesh, such as:"
+msgstr ""
+
+#: ../source/python/howtos.rst:17
+msgid "then, when we run::"
+msgstr ""
+
+#: ../source/python/howtos.rst:21
+msgid "the file `quad.msh` is created and contains the encoding of the mesh and of its regions. We can import this file (*quad.msh*) into |gf|::"
+msgstr ""
+
+#: ../source/python/howtos.rst:30
+msgid "|gmsh| always writes 3D points, kept by the import: the transformation makes the planar mesh 2D. The last command shows the *region ids*. When we import the mesh, we might get the following warning::"
+msgstr ""
+
+#: ../source/python/howtos.rst:37
+msgid "This means that the parametrization of the mesh in the |gmsh| *.geo file* must assign a **different** number to each region. The problem comes from the fact that \"Physical Surface (200)\" and \"Physical Line (200)\" can coexist in |gmsh|, since they are different \"types of regions\" in |gmsh|, which is not the case in |gf|, where there is only one \"type of region\"."
+msgstr ""
