@@ -27,6 +27,7 @@ jobs:
           persist-credentials: false
           submodules: true
       - name: Setup SSH
+        if: github.ref == 'refs/heads/master'
         uses: MrSquaare/ssh-setup-action@84a60849dca0e42e04b9b73f930036654e4672ab # v4.0.0
         with:
           host: github.com
@@ -85,9 +86,13 @@ jobs:
            sphinx-build -T -b gettext source locale ;
            sphinx-intl update-txconfig-resources -p locale -d source/locale --transifex-organization-name="tkoyama010";
            cat .tx/config;
-           tx push -s --skip;
            rm -rf source/locale/ja source/locale/pt_BR || true;
-           tx pull -l ja,pt_BR)
+           # Dependabot pull requests do not receive repository secrets, so the
+           # Transifex push and pull only run for master (push and schedule).
+           if [ "$GITHUB_REF" = "refs/heads/master" ]; then
+             tx push -s --skip;
+             tx pull -l ja,pt_BR;
+           fi)
           rm ../bin/fig2eps
           rm -rf ../doc
           cp -r bin/fig2eps ../bin/fig2eps
