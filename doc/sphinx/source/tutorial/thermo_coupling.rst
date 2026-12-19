@@ -4,10 +4,13 @@
 
 .. _tut-thermo_elec_coupling:
 
-Example of Thermo-elastic and electrical coupling (simple nonlinear coupled problem, model object, generic assembly, solve and visualization)
-=======================================================================================================================================================
+Thermo-elastic and electrical coupling
+======================================
 
-This example aims to present a simple example of a multiphysics problem with a nonlinear coupling of a displacement field, a temperature field and an electric potential field. It also aims to compare the use of the GetFEM C++ API and the GetFEM scripting interfaces. The corresponding demo files are available in the test directories of |gf| (`tests/`, `interface/tests/python`, `interface/scr/scilab/demos` and `interface/tests/matlab`).
+Topics: a simple nonlinear coupled problem, the model object, the generic
+assembly, the solve and the visualization.
+
+This example presents a simple multiphysics problem with a nonlinear coupling of a displacement field, a temperature field and an electric potential field. It also compares the use of the |gf| C++ API and of the |gf| scripting interfaces. The corresponding demo files are available in the test directories of |gf| (`tests/`, `interface/tests/python`, `interface/src/scilab/demos` and `interface/tests/matlab-octave`).
 
 The problem setting
 -------------------
@@ -17,7 +20,7 @@ Let :math:`\Omega \subset \rm I\hspace{-0.15em}R^2` be the reference configurati
 Thermal problem
 ***************
 
-The left and right sides of the plate as well as the hole surfaces, alltogether denoted with :math:`\Gamma_i`, are supposed to be in thermal insulation. The bottom and top sides, denoted with :math:`\Gamma_c`, as well as the front and back faces of the plate are supposed to be in thermal exchange with surrounding air at temperature :math:`T_{air} = 20` |degreC|) with a heat transfer coefficient :math:`D`.
+The left and right sides of the plate as well as the hole surfaces, altogether denoted with :math:`\Gamma_i`, are supposed to be in thermal insulation. The bottom and top sides, denoted with :math:`\Gamma_c`, as well as the front and back faces of the plate are supposed to be in thermal exchange with the surrounding air at temperature :math:`T_{air} = 20` |degreC|, with a heat transfer coefficient :math:`D`.
 
 The heat transfer equation for the temperature field :math:`T` including all relevant boundary conditions can be written as follows:
 
@@ -87,7 +90,7 @@ The weak formulation
 
 An important step is to obtain the weak formulation of the coupled system of equations. This is a crucial step since representing PDEs using standard finite element theory relies on their weak formulation (Galerkin approximation).
 
-Weak formulation of each partial differential equation is obtained by multiplying the equation with a test function corresponding to the main unknown. The test function needs to satisfy homogeneous Dirichlet conditions everywhere where the main unknown is prescribed by a Dirichlet condition. Then integrating over the domain :math:`\Omega` and performing some integrations by parts (using Green's formula) leads to the weak formulation of the system of partial differential in the form:
+The weak formulation of each partial differential equation is obtained by multiplying the equation with a test function corresponding to the main unknown. The test function needs to satisfy homogeneous Dirichlet conditions everywhere where the main unknown is prescribed by a Dirichlet condition. Then integrating over the domain :math:`\Omega` and performing some integrations by parts (using Green's formula) leads to the weak formulation of the system of partial differential equations in the form:
 
 .. math::
 
@@ -108,8 +111,8 @@ In the scripts for Matlab/Octave we choose not to make use of the object oriente
 Initialization
 **************
 
-First, in C++, ones has to include a certain number of headers for the model object, the generic assembly, the experimental mesher, and the export functionality.
-For Python, |gf| can just be imported globally, and typically numpy needs to be imported as well.
+First, in C++, one has to include a number of headers for the model object, the generic assembly, the experimental mesher, and the export functionality.
+For Python, |gf| can just be imported globally, and typically numpy needs to be imported as well. The module `getfem_plot` (see :ref:`py-plot`) and matplotlib are imported for the graphical output.
 For Scilab, the library has first to be loaded in the Scilab console (this is not described here) and for Matlab/Octave, it is only recommended to call `gf_workspace('clear all')` to ensure there are no leftover |gf| variables in memory.
 
 .. tabularcolumns:: |p{0.080\linewidth}|p{0.900\linewidth}|
@@ -135,6 +138,8 @@ For Scilab, the library has first to be loaded in the Scilab console (this is no
 
                              import getfem as gf
                              import numpy as np
+                             from getfem import getfem_plot as gfp
+                             import matplotlib.pyplot as plt
 
 -------------------------- ------------------------------------------------
 **Matlab, Octave, Scilab** .. code-block:: octave
@@ -187,13 +192,13 @@ Mesh generation
 ***************
 
 |gf| has some limited mesh generation capabilities which are described here.
-However, GetFEM is not meant to be used as a general purpose mesher, there is no guaranty of the quality and conformity of the obtained mesh.
-You should better always verify the quality of the generated mesh if you use |gf|'s built-in meshing tools.
+However, |gf| is not meant to be used as a general purpose mesher, and there is no guarantee on the quality and conformity of the meshes it builds.
+You should always check the quality of the meshes generated by the built-in meshing tools of |gf|.
 You can also use external meshers like GMSH, ANSYS, or GiD, and import the generated meshes (see :ref:`ud-load_save_mesh`).
 
 The geometry of the domain in the present example is a rectangle with three circular holes (see :ref:`tut-fig-meshthermo`).
 The mesh for this geometry is produced by combining geometrical primitives with boolean operations (see :file:`src/getfem/getfem_mesher.h` file).
-In the following, `h` stands for the mesh size and `2` is the degree of the mesh (this means that the transformation is of degree two, we used curved edges). In order to get isoparametric elements, the parameter `elements_degree`, used later in the definition of finite element spaces, needs also to be set equal to 2. Otherwise subparametric or superparametric elements will be produced.
+In the following, `h` stands for the mesh size and `2` is the degree of the mesh (this means that the transformation is of degree two, we used curved edges). In order to get isoparametric elements, the parameter `elements_degree`, used later in the definition of finite element spaces, also needs to be set to 2. Otherwise subparametric or superparametric elements will be produced.
 
 .. tabularcolumns:: |p{0.080\linewidth}|p{0.900\linewidth}|
                     
@@ -252,7 +257,7 @@ In the following, `h` stands for the mesh size and `2` is the degree of the mesh
 Boundary selection
 ******************
 
-Since we have different boundary conditions on the different parts of the boundary, we have to number different parts of the boundary accordingly.
+Since we have different boundary conditions on the different parts of the boundary, we have to number the different parts of the boundary accordingly.
 Sets of elements or element faces on the mesh are defined in so called mesh regions (see :ref:`ud-mesh_regions`) with a unique integer identifier.
 Regions with identifiers 1, 2, 3, and 4 are defined for the right, left, top and bottom sides, respectively.
 These boundary numbers will be used in the definitions of different terms in the model equations.
@@ -348,6 +353,11 @@ In order to preview the mesh and verify its quality, the following instructions 
                              # You can view the mesh for instance with
                              # mayavi2 -d mesh.vtu -f ExtractEdges -m Surface
 
+                             gfp.plot_mesh(mesh, refine=8, title='Mesh',
+                                           regions={RIGHT_BOUND: 'right', LEFT_BOUND: 'left',
+                                                    TOP_BOUND: 'top', BOTTOM_BOUND: 'bottom'})
+                             plt.show(block=False); plt.pause(0.1)
+
 -------------------------- ------------------------------------------------
 **Matlab, Octave, Scilab** .. code-block:: octave
 
@@ -360,8 +370,8 @@ In order to preview the mesh and verify its quality, the following instructions 
 
 For Matlab/Octave call `pause(1);` and for Scilab call `sleep(1000);` just after.
 
-In C++ and with the Python interface, an external graphical post-processor has to be used (for instance, gmsh, Mayavi2, PyVista or Paraview).
-With Scilab and Matlab/Octave interfaces, the internal plot facilities can be used (see the result :ref:`tut-fig-meshthermo`).
+In C++, an external graphical post-processor has to be used (for instance, gmsh, Mayavi2, PyVista or Paraview) on the exported file.
+With the Python, Scilab and Matlab/Octave interfaces, the internal plot facilities can be used (see the result :ref:`tut-fig-meshthermo`). In Python, the mesh is drawn with the module `getfem_plot` (see :ref:`py-plot`) and `plt.show(block=False)` displays it without waiting for the window to be closed.
 
 
 Definition of finite element methods and integration method
@@ -386,12 +396,12 @@ However, Lagrange finite element methods are the most common in practice.
 The second finite element method is a scalar one, `mft`, which will approximate both the temperature and the electric potential fields.
 Several finite element variables can share the same finite element method if necessary.
 
-The third finite element method, `mfvm`, is a discontinuous Lagrange one for a scalar field, which will allow us to post-process quantities which are discotinuous at element boundaries, such as the gradient of some approximated field variables, in particular the Von Mises stress field.
+The third finite element method, `mfvm`, is a discontinuous Lagrange one for a scalar field, which will allow us to post-process quantities which are discontinuous at element boundaries, such as the gradient of some approximated field variables, in particular the Von Mises stress field.
 
 The last thing to define is an integration method `mim`.
 There is no default integration method in |gf|, so it is mandatory to define an integration method.
-Of course, the order of the integration method has to be chosen sufficient large to provide full integration of the relevant finite element terms.
-In the present example, a polynomial order equal to the double of `elements_degree` is sufficient.
+Of course, the order of the integration method has to be chosen sufficiently large to provide a full integration of the relevant finite element terms.
+In the present example, a polynomial order equal to twice `elements_degree` is sufficient.
 
 .. tabularcolumns:: |p{0.080\linewidth}|p{0.900\linewidth}|
 
@@ -445,7 +455,7 @@ The model object automates the assembly of the (tangent) linear system (see :ref
 
 The alternative to using the model object is to use lower-level assembly procedures directly and incorporate their results into the overall (tangent) linear system manually.
 However, it is generally highly recommended to use the framework of the model object, as it allows for rapid implementation of a model.
-All common boundary conditions, PDE terms, multiplier- enforced constraints, etc., can be easily provided in a very compact form as GWFL expressions.
+All common boundary conditions, PDE terms, multiplier-enforced constraints, etc., can be easily provided in a very compact form as GWFL expressions.
 Many common terms are predefined in so-called bricks; however, nowadays these are somewhat obsolete, as the use of GWFL is almost as compact and at the same time more transparent.
 There are a few specific model bricks that act directly on the discretized system, such as the explicit matrix brick and the explicit rhs brick, which provide operations that cannot be expressed in GWFL.
 
@@ -487,7 +497,7 @@ Let us declare a real-number model with the three variables corresponding to the
 Plane stress elastic deformation problem
 ****************************************
 
-Let us now begin by the elastic deformation problem.
+Let us now begin with the elastic deformation problem.
 We will use the `add_linear_term` function of the model object to add a linear term to the model by means of a GWFL symbolic expression.
 Specifically for the plane stress problem we will add the term
 
@@ -503,9 +513,9 @@ to the tangent linear system, with
 
 In order to add this term, global scalar data corresponding to the elastic constants :math:`E` and :math:`\nu`, as well as the constants :math:`t`, :math:`T_0`, and :math:`\alpha_{th}`, have to be added to the model first.
 If any of these data were not constant, it is also possible to define them as a finite element field or at integration points directly (not shown here).
-Note that this term, already incorporates the thermomechanical coupling between the displacement and temperature fields.
+Note that this term already incorporates the thermomechanical coupling between the displacement and temperature fields.
 For the isothermal case, one could alternatively also use a predefined brick, a black-box term, added to the model with the `add_isotropic_linearized_elasticity_brick` function.
-Terms provided by GWFL expressions are unambigouous, and they are compiled into a list of optimized assembly instructions which are executed on each Gauss point.
+Terms provided by GWFL expressions are unambiguous, and they are compiled into a list of optimized assembly instructions which are executed at each Gauss point.
 
 The second term to add to the elasticity problem is the external load on the right boundary, corresponding to the term
 
@@ -514,7 +524,7 @@ The second term to add to the elasticity problem is the external load on the rig
   - \int_{\Gamma_N} t\ F\cdot \delta u\ d\Gamma
 
 This term is added to the model using the `add_linear_term` function with the GWFL expression `"-t*F*Test_u(1)"`, and the region number `RIGHT_BOUND=1`.
-The predefined brick term alternative to this expression would be by using the function `add_source_term_brick` (not used here).
+The predefined brick alternative to this expression would be the function `add_source_term_brick` (not used here).
 
 A predefined brick will be used for the Dirichlet condition on the left boundary.
 There are several options to prescribe a Dirichlet condition (see :ref:`ud-model-Dirichlet`), but here the function `add_Dirichlet_condition_with_multipliers` will be used.
@@ -582,7 +592,7 @@ Electric potential problem
 **************************
 
 Similarly, the following snippets define the electric potential equations.
-Note the definition of the electric resistivity function :math:`\rho(T)` as a macro, and again the heavy use of GWFL expression inside the functions `add_linear_term` and `add_nonlinear_term`.
+Note the definition of the electric resistivity function :math:`\rho(T)` as a macro, and again the heavy use of GWFL expressions inside the functions `add_linear_term` and `add_nonlinear_term`.
 
 .. tabularcolumns:: |p{0.080\linewidth}|p{0.900\linewidth}|
 
@@ -694,13 +704,13 @@ Once the model is correctly defined, we can simply solve it by:
 ========================== ================================================
 
 Since the problem has some nonlinear terms, a Newton method is used to iteratively solve the problem.
-It takes just a few iterations (about 4 in this case) to converge at the prescribed residual threshold.
+It takes just a few iterations (about 4 in this case) to reach the prescribed residual threshold.
 
 
 Model solve with two steps
 **************************
 
-Another option to solve the problem is to solve first the thermal and electric potential problems.
+Another option is to first solve the thermal and electric potential problems.
 Indeed, in our model, the thermal and electric potential equations do not depend on the deformation.
 Once the thermal and electric potential problems are solved, then we can solve the deformation problem.
 This can be done as follows:
@@ -746,7 +756,8 @@ Export/visualization of the solution
 
 The finite element problem is now solved.
 We can plot the solution as follows.
-Note that for the C++ and Python programs, it is necessary to use an external graphical post-processor.
+Note that for the C++ program, it is necessary to use an external graphical post-processor.
+In Python, the solution is both exported and drawn with the module `getfem_plot`.
 Note also that arbitrary quantities can be post-processed using the generic interpolation (see `ga_interpolation_Lagrange_fem` below).
 It is also possible to make complex exports and slices (see :ref:`ud-export`).
 
@@ -792,6 +803,24 @@ It is also possible to make complex exports and slices (see :ref:`ud-export`).
                              print('mayavi2 -d displacement_with_von_mises.vtu -f WarpVector -m Surface')
                              print('mayavi2 -d temperature.vtu -f WarpScalar -m Surface')
                              print('mayavi2 -d electric_potential.vtu -f WarpScalar -m Surface')
+
+                             # current density on a vector mesh_fem with the same fem as mfvm
+                             mfco = gf.MeshFem(mesh, 2)
+                             mfco.set_classical_discontinuous_fem(elements_degree)
+                             U = md.variable('u')
+                             opts = dict(deformation=U, deformation_mf=mfu, deformation_scale=100,
+                                         refine=4, mesh_edges=False)
+                             fig, axs = plt.subplots(3, 1, figsize=(8, 9))
+                             gfp.plot(mfvm, VM, name='Von Mises', ax=axs[0], **opts,
+                                      title='Von Mises stress in N/cm^2 (on the deformed configuration, scale factor x100)')
+                             gfp.plot(mft, md.variable('V'), name='V', ax=axs[1], **opts,
+                                      title='Electric potential in Volt (on the deformed configuration, scale factor x100)')
+                             gfp.plot(mfco, CO.reshape(-1, order='F'), name='current density', faces=False,
+                                      quiver=True, quiver_count=150, colorbar=False, ax=axs[1], **opts)
+                             gfp.plot(mft, md.variable('T'), name='T', ax=axs[2], **opts,
+                                      title='Temperature in °C (on the deformed configuration, scale factor x100)')
+                             fig.tight_layout()
+                             plt.show()
 
 -------------------------- ------------------------------------------------
 **Matlab, Octave**         .. code-block:: octave

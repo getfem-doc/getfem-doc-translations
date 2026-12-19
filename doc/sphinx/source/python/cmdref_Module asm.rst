@@ -17,8 +17,6 @@ Module asm
 
 .. autofunction:: getfem.asm_linear_elasticity
 
-.. autofunction:: getfem.asm_nonlinear_elasticity
-
 .. autofunction:: getfem.asm_helmholtz
 
 .. autofunction:: getfem.asm_bilaplacian
@@ -42,10 +40,6 @@ Module asm
 .. autofunction:: getfem.asm_define_Ramberg_Osgood_hardening_function
 
 .. autofunction:: getfem.asm_expression_analysis
-
-.. autofunction:: getfem.asm_volumic
-
-.. autofunction:: getfem.asm_boundary
 
 .. autofunction:: getfem.asm_interpolation_matrix
 

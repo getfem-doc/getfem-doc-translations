@@ -11,7 +11,7 @@ Iterative solvers
 
 
 
-Most of the solvers provided in |gmm| come frorm ITL with slight modifications (gmres has been optimized and adapted for complex matrices). Include the file ``gmm/gmm_iter_solvers.h`` to use them.
+Most of the solvers provided in |gmm| come from ITL with slight modifications (gmres has been optimized and adapted for complex matrices). Include the file ``gmm/gmm_iter_solvers.h`` to use them.
 
 iterations
 ----------
@@ -63,7 +63,7 @@ Here is the list of available linear solvers::
   gmm::least_squares_cg(A, X, B, iter) // unpreconditionned least square CG.
 
 
-The solver ``gmm::constrained_cg(A, C, X, B, PS, PR, iter);`` solve a system with linear constraints, ``C`` is a matrix which represents the constraints. But it is still experimental.
+The solver ``gmm::constrained_cg(A, C, X, B, F, PS, PR, iter);`` solve a system with linear constraints :math:`CX \le F`, ``C`` is a matrix which represents the constraints. But it is still experimental.
 
 (Version 1.7) The solver ``gmm::bfgs(F, GRAD, X, restart, iter)`` is a BFGS quasi-Newton algorithm with a Wolfe line search for large scale problems. It minimizes the function ``F`` without constraints, be given its gradient ``GRAD``. ``restart`` is the max number of stored update vectors.
 
@@ -104,7 +104,7 @@ The following preconditioners, to be used with linear solvers, are available::
   gmm::ilutp_precond<matrix_type> P(SM, k, threshold);
 
 
-Except ``ildltt\_precond``, all these precontionners come from ITL. ``ilut_precond`` has been optimized and simplified and ``cholesky_precond`` has been corrected and transformed in an incomplete LDLT preconditioner for stability reasons (similarly, we add ``choleskyt_precond`` which is in fact an incomplete LDLT with threshold preconditioner). Of course, ``ildlt\_precond`` and ``ildltt_precond`` are designed for symmetric real or hermitian complex matrices to be use principally with cg.
+Except ``ildltt\_precond``, all these preconditioners come from ITL. ``ilut_precond`` has been optimized and simplified and ``cholesky_precond`` has been corrected and transformed into an incomplete LDLT preconditioner for stability reasons (similarly, we add ``choleskyt_precond`` which is in fact an incomplete LDLT with threshold preconditioner). Of course, ``ildlt\_precond`` and ``ildltt_precond`` are designed for symmetric real or Hermitian complex matrices to be used principally with CG.
 
 Additive Schwarz method
 -----------------------
@@ -113,7 +113,7 @@ The additive Schwarz method is a decomposition domain method allowing the resolu
 
 For the moment, the method is not parallelized (this should be done ...). The call is the following::
 
- gmm::sequential_additive_schwarz(A, u, f, P, vB, iter, local_solver, global_solver)
+ gmm::additive_schwarz(A, u, f, P, vB, iter, local_solver, global_solver)
 
 ``A`` is the matrix of the linear system. ``u`` is the unknown vector. ``f`` is the right hand side. ``P`` is an eventual preconditioner for the local solver. ``vB`` is a vector of rectangular sparse matrices (``of type const std::vector<vBMatrix>``, where ``vBMatrix`` is a sparse matrix type), each of these matrices is of size :math:`N \times N_i` where :math:`N` is the size of ``A`` and :math:`N_i` the number of variables in the :math:`i^{th}` sub-domain ; each column of the matrix is a base vector of the sub-space representing the :math:`i^{th}` sub-domain. ``iter`` is an iteration object. ``local_solver`` has to be chosen in the list ``gmm::using_gmres(), gmm::using_bicgstab(), gmm::using_cg(), gmm::using_qmr()`` and  ``gmm::using_superlu()`` if SuperLu is installed. ``global_solver`` has to be chosen in the list ``gmm::using_gmres(), gmm::using_bicgstab(), gmm::using_cg(), gmm::using_qmr()``.
 

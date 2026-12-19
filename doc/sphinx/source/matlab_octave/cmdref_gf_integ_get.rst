@@ -33,7 +33,8 @@ gf_integ_get
 
   ``b = gf_integ_get(integ I, 'is_exact')``
 
-    Return 0 if the integration is an approximate one.
+    Return 0 (exact integration methods have been removed in GetFEM 6.0,
+    all methods are approximate ones).
 
 
   ``d = gf_integ_get(integ I, 'dim')``
@@ -49,40 +50,35 @@ gf_integ_get
     Count the points for the volume integration, and points for
     surface integration on each face of the reference convex.
     
-    Only for approximate methods, this has no meaning for exact
-    integration methods!
+    Only for approximate methods (not for IM_NONE).
 
 
   ``Pp = gf_integ_get(integ I, 'pts')``
 
     Return the list of integration points
     
-    Only for approximate methods, this has no meaning for exact
-    integration methods!
+    Only for approximate methods (not for IM_NONE).
 
 
   ``Pf = gf_integ_get(integ I, 'face_pts',F)``
 
     Return the list of integration points for a face.
     
-    Only for approximate methods, this has no meaning for exact
-    integration methods!
+    Only for approximate methods (not for IM_NONE).
 
 
   ``Cp = gf_integ_get(integ I, 'coeffs')``
 
     Returns the coefficients associated to each integration point.
     
-    Only for approximate methods, this has no meaning for exact
-    integration methods!
+    Only for approximate methods (not for IM_NONE).
 
 
   ``Cf = gf_integ_get(integ I, 'face_coeffs',F)``
 
     Returns the coefficients associated to each integration of a face.
     
-    Only for approximate methods, this has no meaning for exact
-    integration methods!
+    Only for approximate methods (not for IM_NONE).
 
 
   ``s = gf_integ_get(integ I, 'char')``

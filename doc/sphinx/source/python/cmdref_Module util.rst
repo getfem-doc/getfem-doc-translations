@@ -21,4 +21,8 @@ Module util
 
 .. autofunction:: getfem.util_mpi_parallelism_level
 
+.. autofunction:: getfem.util_version
+
 .. autofunction:: getfem.util_mumps_linked
+
+.. autofunction:: getfem.util_arpack_linked

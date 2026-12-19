@@ -42,7 +42,6 @@ reference. Here is a list of these types:
 `geotrans`             geometric transformation descriptor (or 
                        gfGeoTrans object)
 `fem`                  fem descriptor (or gfFem object)
-`eltm`                 elementary matrix descriptor (or gfEltm object)
 `integ`                integration method descriptor (or gfInteg object)
 `model`                model descriptor (or gfModel object)
 `global_function`      global function descriptor
@@ -68,7 +67,6 @@ means that the dummy function takes two or three arguments, its first being an i
    cmdref_gf_cont_struct_get
    cmdref_gf_cvstruct_get
    cmdref_gf_delete
-   cmdref_gf_eltm
    cmdref_gf_fem
    cmdref_gf_fem_get
    cmdref_gf_geotrans

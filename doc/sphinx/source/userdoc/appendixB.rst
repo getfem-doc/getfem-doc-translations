@@ -10,12 +10,9 @@
 Appendix B. Cubature method list
 ================================
 
-For more information on cubature formulas, the reader is referred to [EncyclopCubature]_ for instance. The integration methods are of two kinds. Exact integrations of polynomials and
-approximated integrations (cubature formulas) of any function. The exact
-integration can only be used if all the elements are polynomial and if the
-geometric transformation is linear.
+For more information on cubature formulas, the reader is referred to [EncyclopCubature]_ for instance. The integration methods are approximate integrations (cubature formulas). The exact integration methods of polynomials (``IM_EXACT_SIMPLEX``, ``IM_EXACT_PARALLELEPIPED`` and ``IM_EXACT_PRISM``) have been removed in |gf| 6.0.
 
-A descriptor on an integration method is given by the function::
+A descriptor of an integration method is given by the function::
 
   ppi = getfem::int_method_descriptor("name of method");
 
@@ -25,49 +22,31 @@ The program ``integration`` located in the ``tests`` directory lists and checks
 the degree of each integration method.
 
 
-Exact Integration methods
--------------------------
+Dummy and product integration methods
+-------------------------------------
 
-|gf| furnishes a set of exact integration methods. This means that polynomials are integrated exactly. However, their use is (very) limited and not recommended. The use of exact integration methods is limited to the low-level generic assembly for polynomial :math:`\tau`-equivalent elements with linear transformations and for linear terms. It is not possible to use them in the high-level generic assembly.
-
-The list of available exact integration methods is the following
-
-  .. list-table:: Exact Integration Methods
+  .. list-table:: Dummy and product integration methods
      :widths: 40 60
      :header-rows: 0
 
      * - ``"IM_NONE()"``
        - Dummy integration method.
-     * - ``"IM_EXACT_SIMPLEX(n)"``
-       - Description of the exact integration of polynomials on the simplex of
-         reference of dimension ``n``.
      * - ``"IM_PRODUCT(a, b)"``
-       - Description of the exact integration on the convex which is the direct
-         product of the convex in ``a`` and in ``b``.
-     * - ``"IM_EXACT_PARALLELEPIPED(n)"``
-       - Description of the exact integration of polynomials on the parallelepiped
-         of reference of dimension ``n``.
-     * - ``"IM_EXACT_PRISM(n)"``
-       - Description of the exact integration of polynomials on the prism of
-         reference of dimension ``n``
-
-Even though a description of exact integration method exists on
-parallelepipeds or prisms, most of the time the geometric transformations
-on such elements are
-nonlinear and the exact integration cannot be used.
+       - Integration method on the convex which is the direct product of the
+         convex in ``a`` and in ``b`` (product of the two cubature formulas).
 
 
 
-Newton cotes Integration methods
+Newton-Cotes integration methods
 --------------------------------
 
-Newton cotes integration of order ``K`` on simplices, parallelepipeds
+Newton-Cotes integration methods of order ``K`` on simplices, parallelepipeds
 and prisms
 are denoted by ``"IM_NC(N,K)"``, ``"IM_NC_PARALLELEPIPED(N,K)"`` and
 ``"IM_NC_PRISM(N,K)"`` respectively.
 
 
-Gauss Integration methods on dimension 1
+Gauss integration methods in dimension 1
 ----------------------------------------
 
 Gauss-Legendre integration on the segment of order
@@ -79,10 +58,10 @@ Gauss-Lobatto integration method can be used in conjunction with
 ``"FEM_PK_GAUSSLOBATTO1D(K/2)"`` to perform mass-lumping.
 
 
-Gauss Integration methods on dimension 2
+Gauss integration methods in dimension 2
 ----------------------------------------
 
-  .. list-table:: Integration methods on dimension 2
+  .. list-table:: Integration methods in dimension 2
      :widths: 40 20 10 20
      :header-rows: 1
 
@@ -115,7 +94,7 @@ Gauss Integration methods on dimension 2
 
          3 points, order 2.
 
-  .. list-table:: Integration methods on dimension 2
+  .. list-table:: Integration methods in dimension 2
      :widths: 40 20 10 20
      :header-rows: 1
 
@@ -274,7 +253,7 @@ Gauss Integration methods on dimension 2
          :math:`f = 0.058393137863189`
          :math:`g = 0.041425537809187`
 
-  .. list-table:: Integration methods on dimension 2
+  .. list-table:: Integration methods in dimension 2
      :widths: 40 20 10 20
      :header-rows: 1
 
@@ -392,7 +371,7 @@ Gauss Integration methods on dimension 2
 
          3 points, order 2
 
-  .. list-table:: Integration methods on dimension 2
+  .. list-table:: Integration methods in dimension 2
      :widths: 40 20 10 20
      :header-rows: 1
 
@@ -450,20 +429,20 @@ Gauss Integration methods on dimension 2
 
          70 points, order 17
 
-There is also the ``"IM_GAUSS_PARALLELEPIPED(n,k)"`` which is a direct product of
-1D gauss integrations.
+There is also ``"IM_GAUSS_PARALLELEPIPED(n,k)"``, which is a direct product of
+1D Gauss integrations.
 
 **Important note:** do not forget that ``IM_QUAD(k)`` is exact for
 polynomials up to degree :math:`k`, and that a :math:`Q_k` polynomial has a degree
-of :math:`2*k`. For example, ``IM_QUAD(7)`` cannot integrate exactly the product
+of :math:`2*k`. For example, ``IM_QUAD(7)`` cannot exactly integrate the product
 of two :math:`Q_{2}` polynomials. On the other hand,
-``IM_GAUSS_PARALLELEPIPED(2,4)`` can integrate exactly that product ...
+``IM_GAUSS_PARALLELEPIPED(2,4)`` can exactly integrate that product.
 
 
-Gauss Integration methods on dimension 3
+Gauss integration methods in dimension 3
 ----------------------------------------
 
-  .. list-table:: Integration methods on dimension 3
+  .. list-table:: Integration methods in dimension 3
      :widths: 40 20 10 20
      :header-rows: 1
 
@@ -504,7 +483,7 @@ Gauss Integration methods on dimension 3
 
          :math:`b = \dfrac{5 + 3\sqrt{5}}{20}`
 
-  .. list-table:: Integration methods on dimension 3
+  .. list-table:: Integration methods in dimension 3
      :widths: 40 20 10 20
      :header-rows: 1
 
@@ -635,9 +614,21 @@ Others methods are:
        - tetrahedron
        - 43
 
+     * - ``"IM_SIMPLEX4D(1)"``
+       - 4D simplex
+       - 1
+
      * - ``"IM_SIMPLEX4D(3)"``
        - 4D simplex
        - 6
+
+     * - ``"IM_SIMPLEX5D(1)"``
+       - 5D simplex
+       - 1
+
+     * - ``"IM_SIMPLEX6D(1)"``
+       - 6D simplex
+       - 1
 
      * - ``"IM_HEXAHEDRON(5)"``
        - 3D hexahedron
@@ -664,15 +655,15 @@ Direct product of integration methods
 -------------------------------------
 
 You can use ``"IM_PRODUCT(IM1, IM2)"`` to produce integration methods on
-quadrilateral or prisms. It gives the direct product of two integration methods.
-For instance ``"IM_GAUSS_PARALLELEPIPED(2,k)"`` is an alias for
-``"IM_PRODUCT(IM_GAUSS1D(2,k),IM_GAUSS1D(2,k))"`` and can be use instead of the
+quadrilaterals or prisms. It gives the direct product of two integration methods.
+For instance, ``"IM_GAUSS_PARALLELEPIPED(2,k)"`` is an alias for
+``"IM_PRODUCT(IM_GAUSS1D(k),IM_GAUSS1D(k))"`` and can be used instead of the
 ``"IM_QUAD"`` integrations.
 
 Specific integration methods
 ----------------------------
 
-For pyramidal elements, ``"IM_PYRAMID(im)"`` provides an integration method corresponding to the transformation of an integration ``im`` from a hexahedron (for instance ``"IM_GAUSS_PARALLELEPIPED(3,5)"``) onto a pyramid. It is a singular integration method specically adapted to rational fraction shape functions of the pyramidal elements.
+For pyramidal elements, ``"IM_PYRAMID(im)"`` provides an integration method corresponding to the transformation of an integration ``im`` from a hexahedron (for instance ``"IM_GAUSS_PARALLELEPIPED(3,5)"``) onto a pyramid. It is a singular integration method specifically adapted to the rational fraction shape functions of the pyramidal elements.
 
 Composite integration methods
 -----------------------------
@@ -686,13 +677,13 @@ Composite integration methods
 
 Use ``"IM_STRUCTURED_COMPOSITE(IM1, S)"`` to copy ``IM1`` on an element with ``S``
 subdivisions. The resulting integration method has the same order but with more
-points. It could be more stable to use a composite method rather than to improve
-the order of the method. Those methods have to be used also with composite
-elements. Most of the time for composite element, it is preferable to choose the
-basic method ``IM1`` with no points on the boundary (because the gradient could be
-not defined on the boundary of sub-elements).
+points. It can be more stable to use a composite method rather than to increase
+the order of the method. These methods also have to be used with composite
+elements. Most of the time, for composite elements, it is preferable to choose a
+basic method ``IM1`` with no points on the boundary (because the gradient may
+not be defined on the boundary of sub-elements).
 
 For the HCT element, it is advised to use the ``"IM_HCT_COMPOSITE(im)"`` composite
-integration (which split the original triangle into 3 sub-triangles).
+integration (which splits the original triangle into 3 sub-triangles).
 
-For pyramidal elements, ``"IM_PYRAMID_COMPOSITE(im)"`` provides an integration method ase on the decomposition of the pyramid into two tetrahedrons (``im`` should be an integration method on a tetrahedron). Note that the integraton method ``"IM_PYRAMID(im)"`` where ``im`` is an integration method on an hexahedron, should be prefered.
+For pyramidal elements, ``"IM_PYRAMID_COMPOSITE(im)"`` provides an integration method based on the decomposition of the pyramid into two tetrahedra (``im`` should be an integration method on a tetrahedron). Note that the integration method ``"IM_PYRAMID(im)"`` where ``im`` is an integration method on a hexahedron, should be preferred.

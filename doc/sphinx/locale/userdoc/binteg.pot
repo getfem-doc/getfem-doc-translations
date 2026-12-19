@@ -1,0 +1,141 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2004-2026 GetFEM project
+# This file is distributed under the same license as the GetFEM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: GetFEM 5.6\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 06:18+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../source/userdoc/binteg.rst:10
+msgid "Selecting integration methods"
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:12
+msgid "The description of an integration method on a whole mesh is done with the structure |gf_mim|, defined in the file :file:`getfem/getfem_mesh_im.h`. Basically, this structure describes the integration method on each element of the mesh. One can instantiate a |gf_mim| object as follows::"
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:19
+msgid "where ``mymesh`` is an already existing mesh. The structure is linked to this mesh and reacts to its modifications (for example, when the mesh is refined, the integration method is also refined)."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:23
+msgid "The integration method can be specified element by element, so that elements of mixed types can be treated, even if their dimensions are different."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:26
+msgid "To select a particular integration method on a given element, one can use::"
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:30
+msgid "where ``i`` is the index of the element and ``ppi`` is the descriptor of the integration method. Alternative forms of this member function are::"
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:37
+msgid "which set the integration method either for the convexes listed in the |bv| cvs, or all the convexes of the mesh."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:40
+msgid "The list of all the available descriptors of integration methods is in the file :file:`getfem/getfem_integration.h`. The descriptors of integration methods are obtained with the following function::"
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:46
+msgid "where ``\"name of method\"`` is to be chosen among the existing methods. The name of a method can be retrieved with::"
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:51
+msgid "A non-exhaustive list (see :ref:`ud-appendixb` or :file:`getfem/getfem_integration.h` for exhaustive lists) of integration methods is given below."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:55
+msgid "``\"IM_NONE()\"``: Dummy integration method."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:58
+msgid "``\"IM_PRODUCT(a, b)\"``: Description of the integration on the convex which is the direct product of the convexes of ``a`` and ``b``."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:62
+msgid "Examples of approximate integration methods:"
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:64
+msgid "``\"IM_GAUSS1D(k)\"``: Description of the Gauss integration on a segment of order ``k``. Available for all odd values of ``k <= 99``."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:68
+msgid "``\"IM_NC(n,k)\"``: Description of the integration on the reference simplex of dimension ``n`` for polynomials of degree ``k`` with the Newton-Cotes method (based on Lagrange interpolation)."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:73
+msgid "``\"IM_PRODUCT(a,b)\"``: Builds the direct product of the methods ``a`` and ``b``."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:76
+msgid "``\"IM_TRIANGLE(2)\"``: Integration on a triangle of order 2 with 3 points."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:79
+msgid "``\"IM_TRIANGLE(7)\"``: Integration on a triangle of order 7 with 13 points."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:82
+msgid "``\"IM_TRIANGLE(19)\"``: Integration on a triangle of order 19 with 73 points."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:85
+msgid "``\"IM_QUAD(2)\"``: Integration on quadrilaterals of order 2 with 3 points."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:88
+msgid "``\"IM_GAUSS_PARALLELEPIPED(2,3)\"``: Integration on quadrilaterals of order 3 with 4 points (shortcut for ``\"IM_PRODUCT(IM_GAUSS1D(3),IM_GAUSS1D(3))\"``)."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:92
+msgid "``\"IM_TETRAHEDRON(5)\"``: Integration on a tetrahedron of order 5 with 15 points."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:97
+msgid "Note that ``\"IM_QUAD(3)\"`` cannot integrate exactly the basis functions of the ``\"FEM_QK(2,3)\"`` finite element! Since its basis functions are tensor products of 1D polynomials of degree 3, one would need to use ``\"IM_QUAD(7)\"`` (6 is not available). Hence ``\"IM_GAUSS_PARALLELEPIPED(2,k)\"`` should always be preferred to ``\"IM_QUAD(2*k)\"``, since it has fewer integration points."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:103
+msgid "An alternative way to obtain integration methods is::"
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:111
+msgid "These functions return an exact (i.e. analytical) integration method, or select an approximate integration method which integrates exactly the polynomials of degree <= ``d`` (at least) on convexes defined with the specified geometric transformation."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:118
+msgid "Methods of the |mim| object"
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:120
+msgid "Once an integration method is defined on a mesh, it is possible to obtain information on it with the following methods (the list is not exhaustive)."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:125
+msgid "Set of the indices (a |dal_bv|) of the elements on which an integration method is defined."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:129
+msgid "Gives a reference to the linked mesh."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:133
+msgid "Gives the descriptor of the integration method defined on the element of index ``i``."
+msgstr ""
+
+#: ../source/userdoc/binteg.rst:137
+msgid "Clears the structure. No integration method is defined on the mesh any more."
+msgstr ""

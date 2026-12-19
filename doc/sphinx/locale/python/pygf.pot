@@ -1,0 +1,153 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2004-2026 GetFEM project
+# This file is distributed under the same license as the GetFEM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: GetFEM 5.6\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 06:18+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../source/python/pygf.rst:4
+msgid "|py| |gf| interface"
+msgstr ""
+
+#: ../source/python/pygf.rst:7
+msgid "Introduction"
+msgstr ""
+
+#: ../source/python/pygf.rst:9
+msgid "|gf| provides an interface to the |py| scripting language. |py| is a nice, cross-platform and free language. With the NumPy package, Python provides a subset of the Matlab features (i.e. dense arrays). The `VTK`_ toolkit may provide visualization tools through its Python interface (or through `MayaVi`_), and data files for `OpenDX`_ may be exported. In this guide, however, the results are visualized by exporting them to the `Gmsh`_ post-processing format. The sparse matrix routines are provided by the |gf| interface."
+msgstr ""
+
+#: ../source/python/pygf.rst:18
+msgid "The Python interface is available through the Python module getfem.py. To use the interface, you have to load it with::"
+msgstr ""
+
+#: ../source/python/pygf.rst:24
+msgid "or::"
+msgstr ""
+
+#: ../source/python/pygf.rst:29
+msgid "If the getfem.py module (and the internal \\_getfem.so) is not installed in a standard location for Python, you may have to set the ``PYTHONPATH`` environment variable to its location, for example with::"
+msgstr ""
+
+#: ../source/python/pygf.rst:38
+msgid "Parallel version"
+msgstr ""
+
+#: ../source/python/pygf.rst:40
+msgid "For the moment, the Python interface is the only one which interfaces the MPI parallel version of |gf|. See :ref:`ud-parallel`."
+msgstr ""
+
+#: ../source/python/pygf.rst:43
+msgid "Memory Management"
+msgstr ""
+
+#: ../source/python/pygf.rst:45
+msgid "A nice advantage over the Matlab interface is that you do not have to explicitly delete the objects which are not used any more: this is done automagically. You can however inspect the content of the |gf| workspace with the function ``getfem.memstats()``."
+msgstr ""
+
+#: ../source/python/pygf.rst:51
+msgid "Documentation"
+msgstr ""
+
+#: ../source/python/pygf.rst:53
+msgid "The `getfem` module is extensively documented. This documentation has been extracted into the :ref:`api`. The user guide of the Matlab interface may also be used, as 95% of its content translates quite directly into Python (except for the plotting functions, which are specific to Matlab)."
+msgstr ""
+
+#: ../source/python/pygf.rst:59
+msgid "|py| |gf| organization"
+msgstr ""
+
+#: ../source/python/pygf.rst:61
+msgid "The general organization of the Python interface is the following:"
+msgstr ""
+
+#: ../source/python/pygf.rst:63
+msgid "Each class of the Matlab interface has a corresponding class in the Python interface: the gfMesh class becomes the getfem.Mesh class in Python, gfSlice becomes getfem.Slice, etc."
+msgstr ""
+
+#: ../source/python/pygf.rst:66
+msgid "Each get and set method of the Matlab interface has been translated into a method of the corresponding class in the Python interface. For example::"
+msgstr ""
+
+#: ../source/python/pygf.rst:72
+msgid "becomes::"
+msgstr ""
+
+#: ../source/python/pygf.rst:77
+msgid "Some methods have been renamed when there was an ambiguity, for example ``gf_mesh_set(m, 'pts', P)`` is ``m.set_pts(P)``."
+msgstr ""
+
+#: ../source/python/pygf.rst:79
+msgid "The other functions of the Matlab interface have a very simple mapping to their Python equivalents:"
+msgstr ""
+
+#: ../source/python/pygf.rst:83
+msgid "gf_compute(mf,U,'foo',...)"
+msgstr ""
+
+#: ../source/python/pygf.rst:83
+msgid "getfem.compute_foo(mf,U) or getfem.compute('foo',...)"
+msgstr ""
+
+#: ../source/python/pygf.rst:86
+msgid "gf_asm('foobar',...)"
+msgstr ""
+
+#: ../source/python/pygf.rst:86
+msgid "getfem.asm_foobar(...) or getfem.asm('foobar',...)"
+msgstr ""
+
+#: ../source/python/pygf.rst:89
+msgid "gf_linsolve('gmres',...)"
+msgstr ""
+
+#: ../source/python/pygf.rst:89
+msgid "getfem.linsolve_gmres(...) or getfem.linsolve('gmres',...)"
+msgstr ""
+
+#: ../source/python/pygf.rst:97
+msgid "python-getfem interface main objects hierarchy."
+msgstr ""
+
+#: ../source/python/pygf.rst:101
+msgid "Descriptor for convex structure objects, which store formal information about convex structures (nb. of points, nb. of faces which are themselves convex structures)."
+msgstr ""
+
+#: ../source/python/pygf.rst:107
+msgid "Descriptor for geometric transformation objects (which define the shape/position of the convexes)."
+msgstr ""
+
+#: ../source/python/pygf.rst:112
+msgid "Descriptor for mesh structure (nodes, convexes, geometric transformations for each convex)."
+msgstr ""
+
+#: ../source/python/pygf.rst:117
+msgid "Descriptor for FEM (Finite Element Method) objects (one per convex, can be PK, QK, HERMITE, etc...)."
+msgstr ""
+
+#: ../source/python/pygf.rst:122
+msgid "Descriptor for integration method objects (exact, quadrature formulas, ...). Although not linked directly to GeoTrans, an integration method is usually specific to a given convex structure."
+msgstr ""
+
+#: ../source/python/pygf.rst:128
+msgid "Descriptor for objects linked to a mesh, where each convex has been assigned an FEM."
+msgstr ""
+
+#: ../source/python/pygf.rst:133
+msgid "Descriptor for objects linked to a mesh, where each convex has been assigned an integration method."
+msgstr ""
+
+#: ../source/python/pygf.rst:138
+msgid "Descriptor for *model* objects, which hold the global data, variables and description of a model. Evolution of the *model state* and *model brick* objects of version 4.0 of |gf|."
+msgstr ""

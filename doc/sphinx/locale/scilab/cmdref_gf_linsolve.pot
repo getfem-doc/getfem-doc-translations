@@ -1,0 +1,121 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2004-2026 GetFEM project
+# This file is distributed under the same license as the GetFEM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: GetFEM 5.6\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 06:18+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:8
+msgid "gf_linsolve"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:10
+msgid "**Synopsis**"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:22
+msgid "**Description :**"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:25
+msgid "Various linear system solvers."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:28
+msgid "**Command list :**"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:32
+msgid "``X = gf_linsolve('gmres', spmat M, vec b[, int restart][, precond P][,'noisy'][,'res', r][,'maxiter', n])``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:34
+msgid "Solve <literal>M.X = b</literal> with the generalized minimum residuals method."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:36
+msgid "Optionally using <literal>P</literal> as preconditioner. The default value of the restart parameter is 50."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:40
+msgid "``X = gf_linsolve('cg', spmat M, vec b [, precond P][,'noisy'][,'res', r][,'maxiter', n])``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:42
+msgid "Solve <literal>M.X = b</literal> with the conjugated gradient method."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:44
+msgid "Optionally using <literal>P</literal> as preconditioner."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:47
+msgid "``X = gf_linsolve('bicgstab', spmat M, vec b [, precond P][,'noisy'][,'res', r][,'maxiter', n])``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:49
+msgid "Solve <literal>M.X = b</literal> with the bi-conjugated gradient stabilized method."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:51
+msgid "Optionally using <literal>P</literal> as a preconditioner."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:54
+msgid "``{U, cond} = gf_linsolve('lu', spmat M, vec b)``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:56
+msgid "Alias for gf_linsolve('superlu',...)"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:59
+msgid "``{U, cond} = gf_linsolve('superlu', spmat M, vec b)``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:61
+msgid "Solve <literal>M.U = b</literal> apply the SuperLU solver (sparse LU factorization)."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:63
+msgid "The condition number estimate <literal>cond</literal> is returned with the solution <literal>U</literal>."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:66
+msgid "``{U, cond} = gf_linsolve('mumps', spmat M, vec b, ... ['sym'])``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:68
+msgid "Solve <literal>M.U = b</literal> using the MUMPS solver."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:70
+msgid "The right hand side <literal>b</literal> can optionally by a matrix with several columns in order to solve multiple right hand sides at once."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:73
+msgid "If the option <literal>sym</literal> is provided, the symmetric version of the MUMPS solver will be used."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:77
+msgid "``{lambda, PHI} = gf_linsolve('eigsh', spmat K[, spmat M][, int nev[, scalar sigma]])``"
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:79
+msgid "The <literal>nev</literal> eigenvalues (6 by default) nearest to <literal>sigma</literal> (0 by default) of <literal>K.phi = lambda M.phi</literal>, and their modes, by ARPACK-ng."
+msgstr ""
+
+#: ../source/scilab/cmdref_gf_linsolve.rst:82
+msgid "<literal>K</literal> should be symmetric and <literal>M</literal> symmetric positive semi-definite (<literal>M</literal> omitted: the identity). The eigenvalues <literal>lambda</literal> are ascending, the modes are the rows of <literal>PHI</literal> (nev x n), M-orthonormal. The implicitly restarted Lanczos method of ARPACK in shift-invert mode, <literal>K - sigma M</literal> factorized by MUMPS or SuperLU (the same method and defaults as scipy.sparse.linalg.eigsh). Needs <literal>nev < n</literal>. Available when GetFEM is built with ARPACK-ng."
+msgstr ""
