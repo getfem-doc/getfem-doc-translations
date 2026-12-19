@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 13:05+0000\n"
+"POT-Creation-Date: 2026-12-19 05:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -451,7 +451,7 @@ msgid "The second Piola-Kirchhoff stress tensors::"
 msgstr ""
 
 #: ../source/userdoc/model_nonlinear_elasticity.rst:406
-msgid "Note that the derivatives with respect to the material parameters have not been implemented, except for the Saint Venant Kirchhoff hyperelastic law. Therefore, it is not possible to make the parameters depend on other variables of a model (derivatives are not necessarily complicated to implement but for the moment, only a wrapper with old implementations has been written)."
+msgid "These potentials and tensors (``_sigma`` is a synonym of ``_PK2``) are predefined macros of the language (see :ref:`ud-gasm-high_macros`). They thus have derivatives of any order, including with respect to the material parameters, which can depend on other variables of a model. Note that they do not test the sign of ``Det(Id(meshdim)+Grad_u)``: the bricks below add an admissibility condition for that (see :ref:`ud-model-solvers-admissibility`)."
 msgstr ""
 
 #: ../source/userdoc/model_nonlinear_elasticity.rst:408

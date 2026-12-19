@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 13:05+0000\n"
+"POT-Creation-Date: 2026-12-19 05:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,7 +25,7 @@ msgid "The fields of the forms of the nodes of a model and of the global solvers
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:12
-#: ../source/lab/reference/model_nodes.rst:490
+#: ../source/lab/reference/model_nodes.rst:493
 msgid "Model"
 msgstr ""
 
@@ -48,7 +48,7 @@ msgstr ""
 #: ../source/lab/reference/model_nodes.rst:368
 #: ../source/lab/reference/model_nodes.rst:397
 #: ../source/lab/reference/model_nodes.rst:426
-#: ../source/lab/reference/model_nodes.rst:478
+#: ../source/lab/reference/model_nodes.rst:481
 msgid "Field"
 msgstr ""
 
@@ -70,7 +70,7 @@ msgstr ""
 #: ../source/lab/reference/model_nodes.rst:369
 #: ../source/lab/reference/model_nodes.rst:398
 #: ../source/lab/reference/model_nodes.rst:427
-#: ../source/lab/reference/model_nodes.rst:479
+#: ../source/lab/reference/model_nodes.rst:482
 msgid "Key"
 msgstr ""
 
@@ -97,7 +97,7 @@ msgstr ""
 #: ../source/lab/reference/model_nodes.rst:370
 #: ../source/lab/reference/model_nodes.rst:399
 #: ../source/lab/reference/model_nodes.rst:428
-#: ../source/lab/reference/model_nodes.rst:480
+#: ../source/lab/reference/model_nodes.rst:483
 msgid "Value"
 msgstr ""
 
@@ -111,7 +111,7 @@ msgstr ""
 #: ../source/lab/reference/model_nodes.rst:371
 #: ../source/lab/reference/model_nodes.rst:400
 #: ../source/lab/reference/model_nodes.rst:429
-#: ../source/lab/reference/model_nodes.rst:481
+#: ../source/lab/reference/model_nodes.rst:484
 msgid "Name"
 msgstr ""
 
@@ -126,7 +126,7 @@ msgstr ""
 #: ../source/lab/reference/model_nodes.rst:372
 #: ../source/lab/reference/model_nodes.rst:401
 #: ../source/lab/reference/model_nodes.rst:430
-#: ../source/lab/reference/model_nodes.rst:482
+#: ../source/lab/reference/model_nodes.rst:485
 msgid "``name``"
 msgstr ""
 
@@ -141,7 +141,7 @@ msgstr ""
 #: ../source/lab/reference/model_nodes.rst:373
 #: ../source/lab/reference/model_nodes.rst:402
 #: ../source/lab/reference/model_nodes.rst:431
-#: ../source/lab/reference/model_nodes.rst:483
+#: ../source/lab/reference/model_nodes.rst:486
 msgid "name"
 msgstr ""
 
@@ -397,7 +397,7 @@ msgstr ""
 #: ../source/lab/reference/model_nodes.rst:211
 #: ../source/lab/reference/model_nodes.rst:403
 #: ../source/lab/reference/model_nodes.rst:435
-#: ../source/lab/reference/model_nodes.rst:487
+#: ../source/lab/reference/model_nodes.rst:490
 msgid "Type"
 msgstr ""
 
@@ -407,7 +407,7 @@ msgstr ""
 #: ../source/lab/reference/model_nodes.rst:261
 #: ../source/lab/reference/model_nodes.rst:404
 #: ../source/lab/reference/model_nodes.rst:436
-#: ../source/lab/reference/model_nodes.rst:488
+#: ../source/lab/reference/model_nodes.rst:491
 msgid "``type``"
 msgstr ""
 
@@ -744,7 +744,7 @@ msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:405
 #: ../source/lab/reference/model_nodes.rst:437
-#: ../source/lab/reference/model_nodes.rst:489
+#: ../source/lab/reference/model_nodes.rst:492
 msgid "one of ``sequence``, ``staggered`` (staggered iterations), ``transient`` (transient (in time)), ``modal`` (modal analysis (eigenmodes))"
 msgstr ""
 
@@ -755,7 +755,7 @@ msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:407
 #: ../source/lab/reference/model_nodes.rst:439
-#: ../source/lab/reference/model_nodes.rst:491
+#: ../source/lab/reference/model_nodes.rst:494
 msgid "``steps``"
 msgstr ""
 
@@ -789,17 +789,17 @@ msgid "Transient global solver"
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:432
-#: ../source/lab/reference/model_nodes.rst:484
+#: ../source/lab/reference/model_nodes.rst:487
 msgid "Start from"
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:433
-#: ../source/lab/reference/model_nodes.rst:485
+#: ../source/lab/reference/model_nodes.rst:488
 msgid "``start``"
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:434
-#: ../source/lab/reference/model_nodes.rst:486
+#: ../source/lab/reference/model_nodes.rst:489
 msgid "one of ``initial`` (the initial values), ``previous`` (the state left by the previous solver). The initial values of the variables (the solver can run alone), or the state left by the solver before it (the values of the variables, the velocities of those in time: a preload, then a dynamics)"
 msgstr ""
 
@@ -864,74 +864,86 @@ msgid "one of ``sequence`` (the models in turn), ``staggered`` (staggered iterat
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:459
-msgid "Scheme of T (heat)"
+msgid "Substeps (max halvings)"
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:460
-msgid "``schemes.heat/T.type``"
+msgid "``substeps``"
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:461
-#: ../source/lab/reference/model_nodes.rst:467
-msgid "one of ``stationary`` (stationary (no time derivative: quasi-static)), ``theta`` (theta-method (1: implicit Euler, 0.5: Crank-Nicolson)), ``bdf2`` (BDF2 (second order; its first step: implicit Euler, or Crank-Nicolson)), ``rk2`` (explicit Runge-Kutta 2 (Heun)), ``rk4`` (explicit Runge-Kutta 4 (classical)). The time scheme of the variable: stationary (no time derivative, the equation solved at each time), or a scheme of the order of its time derivative (theta-method, BDF2; explicit: RK2, RK4)"
+msgid "integer. A time step whose Newton iterations do not converge (a load step too large) is solved again in substeps: halved at each failure, up to this number of times (default 6; 0: none), doubled again after two successes; the results still at the time steps. BDF2 as implicit Euler in the substeps; not with an explicit scheme"
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:462
-msgid "Theta of T"
+msgid "Scheme of T (heat)"
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:463
-msgid "``schemes.heat/T.theta``"
+msgid "``schemes.heat/T.type``"
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:464
-msgid "number or expression of parameters. The theta-method: 1, implicit Euler (robust, first order); 0.5, Crank-Nicolson (second order, may oscillate) (]0, 1])"
+#: ../source/lab/reference/model_nodes.rst:470
+msgid "one of ``stationary`` (stationary (no time derivative: quasi-static)), ``theta`` (theta-method (1: implicit Euler, 0.5: Crank-Nicolson)), ``bdf2`` (BDF2 (second order; its first step: implicit Euler, or Crank-Nicolson)), ``rk2`` (explicit Runge-Kutta 2 (Heun)), ``rk4`` (explicit Runge-Kutta 4 (classical)). The time scheme of the variable: stationary (no time derivative, the equation solved at each time), or a scheme of the order of its time derivative (theta-method, BDF2; explicit: RK2, RK4)"
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:465
-msgid "Scheme of S (other)"
+msgid "Theta of T"
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:466
-msgid "``schemes.other/S.type``"
+msgid "``schemes.heat/T.theta``"
+msgstr ""
+
+#: ../source/lab/reference/model_nodes.rst:467
+msgid "number or expression of parameters. The theta-method: 1, implicit Euler (robust, first order); 0.5, Crank-Nicolson (second order, may oscillate) (]0, 1])"
+msgstr ""
+
+#: ../source/lab/reference/model_nodes.rst:468
+msgid "Scheme of S (other)"
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:469
-msgid "At each time step, the models are solved in turn (or by staggered iterations), every equation written at the new time; the scheme of each variable in time gives its time derivative (Dot\\_T for T) from its value and the previous ones; the time t may appear in the expressions. The variables start from their initial value; the results are saved every few steps (a VTU file each, a .pvd collection)."
+msgid "``schemes.other/S.type``"
 msgstr ""
 
 #: ../source/lab/reference/model_nodes.rst:472
+msgid "At each time step, the models are solved in turn (or by staggered iterations), every equation written at the new time; the scheme of each variable in time gives its time derivative (Dot\\_T for T) from its value and the previous ones; the time t may appear in the expressions. The variables start from their initial value; the results are saved every few steps (a VTU file each, a .pvd collection)."
+msgstr ""
+
+#: ../source/lab/reference/model_nodes.rst:475
 msgid "Modal global solver"
 msgstr ""
 
-#: ../source/lab/reference/model_nodes.rst:492
+#: ../source/lab/reference/model_nodes.rst:495
 msgid "list of names. The model whose eigenmodes are computed (one, all its variables)"
 msgstr ""
 
-#: ../source/lab/reference/model_nodes.rst:493
+#: ../source/lab/reference/model_nodes.rst:496
 msgid "Number of modes"
 msgstr ""
 
-#: ../source/lab/reference/model_nodes.rst:494
+#: ../source/lab/reference/model_nodes.rst:497
 msgid "``modes``"
 msgstr ""
 
-#: ../source/lab/reference/model_nodes.rst:495
+#: ../source/lab/reference/model_nodes.rst:498
 msgid "integer. The eigenmodes computed: those whose eigenvalues are the nearest to the shift"
 msgstr ""
 
-#: ../source/lab/reference/model_nodes.rst:496
+#: ../source/lab/reference/model_nodes.rst:499
 msgid "Shift: decay rate (1/s)"
 msgstr ""
 
-#: ../source/lab/reference/model_nodes.rst:497
+#: ../source/lab/reference/model_nodes.rst:500
 msgid "``shift``"
 msgstr ""
 
-#: ../source/lab/reference/model_nodes.rst:498
+#: ../source/lab/reference/model_nodes.rst:501
 msgid "number or GWFL expression. The modes sought near this frequency (second order in time: the elastodynamics, omega = 2 pi f), or this decay rate (first order: the heat); 0: the lowest ones (a free body: its rigid modes at 0)"
 msgstr ""
 
-#: ../source/lab/reference/model_nodes.rst:500
+#: ../source/lab/reference/model_nodes.rst:503
 msgid "The eigenmodes of one model, K phi = lambda M phi: K the matrix of its equations (at the initial values, or at the state left by the solver before it: a prestressed structure), M that of its time derivatives (the mass: rho, rho cp, m), on the dofs free of Dirichlet conditions; the damping ignored. ARPACK (by SciPy), shift-invert. The results: the frequencies (Hz) and the effective masses (a displacement), or the decay rates and the time constants (the heat); each mode a VTU file, scaled to a largest value 1 (the slider of the view: the modes)."
 msgstr ""

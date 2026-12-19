@@ -55,6 +55,7 @@ gf_model_set
   ind = gf_model_set(model M, 'add linear twodomain term', mesh_im mim, string expression, int region, string secondary_domain[, int is_symmetric[, int is_coercive]])
   ind = gf_model_set(model M, 'add linear generic assembly brick', mesh_im mim, string expression[, int region[, int is_symmetric[, int is_coercive]]])
   ind = gf_model_set(model M, 'add nonlinear term', mesh_im mim, string expression[, int region[, int is_symmetric[, int is_coercive]]])
+  ind = gf_model_set(model M, 'add admissibility brick', mesh_im mim, string expression[, int region])
   ind = gf_model_set(model M, 'add nonlinear twodomain term', mesh_im mim, string expression, int region, string secondary_domain[, int is_symmetric[, int is_coercive]])
   ind = gf_model_set(model M, 'add nonlinear generic assembly brick', mesh_im mim, string expression[, int region[, int is_symmetric[, int is_coercive]]])
   ind = gf_model_set(model M, 'add source term', mesh_im mim, string expression[, int region])
@@ -491,6 +492,21 @@ gf_model_set
     and not coercive. But some solvers (conjugate gradient for instance)
     are not allowed for non-coercive problems.
     <literal>brickname</literal> is an optional name for the brick.
+
+
+  ``ind = gf_model_set(model M, 'add admissibility brick', mesh_im mim, string expression[, int region])``
+
+    Adds a brick checking that the scalar expression <literal>expression</literal> stays
+    positive at the integration points of <literal>mim</literal> (on <literal>region</literal>): the
+    interpolated values, whatever the finite element method. It is the term
+    "Admissible(expression)*Test_v" (on the first component of a variable v
+    of the expression; see the GWFL function Admissible). It adds nothing
+    to the tangent matrix; when the expression is not positive, the residual
+    is NaN, a state out of the domain of the model, which the nonlinear
+    solvers reject, reducing their step. For instance
+    "Det(Id(meshdim)+Grad_u)" in large deformations. Added to the
+    expression of a nonlinear term, on its integration method and region,
+    the check shares the computation of the expression with it.
 
 
   ``ind = gf_model_set(model M, 'add nonlinear twodomain term', mesh_im mim, string expression, int region, string secondary_domain[, int is_symmetric[, int is_coercive]])``
@@ -1061,7 +1077,8 @@ gf_model_set
     coefficients. <literal>region</literal> is an optional mesh region on which the term
     is added. If it is not specified, it is added on the whole mesh.
     Since GetFEM 6.0, this brick is a GWFL term (the variable should have
-    the same dimension as the mesh).
+    the same dimension as the mesh). Its term includes the admissibility
+    limit det F > 0 (see 'add admissibility brick').
     Returns the brick index in the model.
 
 
@@ -1084,7 +1101,8 @@ gf_model_set
     vector field described on a finite element method for variable
     coefficients. <literal>region</literal> is an optional mesh region on which the term
     is added. If it is not specified, it is added on the whole mesh.
-    This brick use the high-level generic assembly.
+    This brick use the high-level generic assembly. Its term includes the
+    admissibility limit det F > 0 (see 'add admissibility brick').
     Returns the brick index in the model.
 
 
@@ -1205,6 +1223,8 @@ gf_model_set
     
     As usual, <literal>region</literal> is an optional mesh region on which the term is added.
     If it is not specified, it is added on the whole mesh.
+    Its term includes the admissibility limits det F > 0 and 1-2 ksi > 0
+    for the plastic multiplier ksi (see 'add admissibility brick').
     Return the brick index in the model.
 
 

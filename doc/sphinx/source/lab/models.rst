@@ -686,7 +686,13 @@ level; full Newton steps first, then damped ones (NLEQ-ERR, NLEQ-RES) if
 they fail. ``max_iter`` caps its linear solves (100 by default),
 ``max_res`` adds an absolute tolerance on the norm of the residual (none by
 default). A remark of the solver, a convergence at the rounding level for
-instance, is in the ``notes`` of the results of the model. For a linear model, the solve script checks the relative
+instance, is in the ``notes`` of the results of the model, and the history
+of the solve (the last one, in time) in its ``newton``: for each step, its
+method, the residual and the scaled residual after it, the norm of the
+Newton direction, the fraction of it taken, the evaluations of the
+residual and the linear solves (see :ref:`ud-model-solvers-scaled`); the
+log sums it up ("6 steps (full Newton 6), scaled residual 2.9e+01 to
+1.5e-09"). For a linear model, the solve script checks the relative
 residual :math:`|KU - F|/|F|` and stops with an explicit error when it
 exceeds :math:`10^{-6}` (a singular system); when the system is singular but
 compatible, it is solved, with a warning.
@@ -852,6 +858,17 @@ computes it, 0 otherwise). Since every equation is
 written at the new time (see :ref:`lab-time-schemes`), variables with
 different schemes and stationary variables are solved together without
 difficulty, in one model or in coupled ones.
+
+A time step whose Newton iterations do not converge (a load step too large
+for a quasi-static nonlinear model, a sharp change in a dynamics) is solved
+again in **substeps**: from the state at the start of the step, halved at
+each failure, up to ``"substeps"`` times (6 by default, 0: none; the
+*Substeps* field of the solver), doubled again after two successes. The
+results stay at the time steps; the warnings list the steps cut, and
+``results['solver']['substeps']`` gives them with their number of
+substeps. In the substeps, BDF2 is replaced by an implicit Euler step (its
+two previous values then those of the time steps again); there are none
+with an explicit scheme (no Newton iterations, and a stability limit).
 
 - The variables start from their **initial** value (a number or an
   expression of the coordinates and the parameters; 0 by default) and,

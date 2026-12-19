@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 10:20+0000\n"
+"POT-Creation-Date: 2026-12-19 04:26+0000\n"
 "PO-Revision-Date: 2018-07-16 07:03+0000\n"
 "Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/87607/ja/)\n"
@@ -358,8 +358,8 @@ msgstr ""
 "\\mu (\\nabla u + (\\nabla u)^T)` "
 "が考えられています．弱定式化の記述に対応する構築文字列は以下のように書くことができます．"
 
-#: ../source/userdoc/gasm_high.rst:129 ../source/userdoc/gasm_high.rst:627
-#: ../source/userdoc/gasm_high.rst:731
+#: ../source/userdoc/gasm_high.rst:129 ../source/userdoc/gasm_high.rst:639
+#: ../source/userdoc/gasm_high.rst:750
 msgid "or::"
 msgstr "または次の通りです．"
 
@@ -913,7 +913,18 @@ msgstr "``neg_part(t)`` (:math:`-tH(-t)`), ``max(t, u)``, ``min(t, u)``"
 msgid "``sqr_neg_part(t)`` (:math:`(tH(-t))^2`)"
 msgstr "``sqr_neg_part(t)`` (:math:`(tH(-t))^2`)"
 
-#: ../source/userdoc/gasm_high.rst:427
+#: ../source/userdoc/gasm_high.rst:426
+msgid ""
+"``Admissible(t)`` (0 for :math:`t > 0`, NaN otherwise). For one use only: "
+"the check of the domain of a model in a residual term, as "
+"``Admissible(Det(Id(meshdim)+Grad_u))*Test_u(1)`` (see :ref:`ud-model-"
+"solvers-admissibility`). Its derivative is taken as zero, so that the term "
+"adds nothing to the tangent matrix: it is not a function to differentiate, "
+"and in a potential (an order 0 expression differentiated by the model) the "
+"check is lost."
+msgstr ""
+
+#: ../source/userdoc/gasm_high.rst:435
 msgid ""
 "A scalar function can be applied to a scalar expression, but also to a "
 "tensor one. If it is applied to a tensor expression, it is applied "
@@ -923,11 +934,11 @@ msgid ""
 "\"max([1;2],[0;3])\" returns \"[1;3]\"."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:432
+#: ../source/userdoc/gasm_high.rst:440
 msgid "User defined scalar functions"
 msgstr "ユーザー定義のスカラー関数"
 
-#: ../source/userdoc/gasm_high.rst:434
+#: ../source/userdoc/gasm_high.rst:442
 msgid ""
 "It is possible to add a scalar function to the predefined ones. Note that "
 "the generic assembly only considers scalar functions with one or two "
@@ -935,7 +946,7 @@ msgid ""
 "call::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:442
+#: ../source/userdoc/gasm_high.rst:450
 msgid ""
 "where ``name`` is the name of the function to be defined, ``nb_args`` is "
 "equal to 1 or 2. In the first call, ``expr`` is a string describing the "
@@ -952,25 +963,25 @@ msgid ""
 " function with two scalar parameters."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:445
+#: ../source/userdoc/gasm_high.rst:453
 msgid "Additionally,::"
 msgstr "さらに，"
 
-#: ../source/userdoc/gasm_high.rst:449
+#: ../source/userdoc/gasm_high.rst:457
 msgid "returns true if a function ``name`` is already defined, and::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:453
+#: ../source/userdoc/gasm_high.rst:461
 msgid ""
 "cancels the definition of an already defined function (it has no effect if "
 "the function does not exist), so that a function can be redefined."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:457
+#: ../source/userdoc/gasm_high.rst:465
 msgid "Derivatives of defined scalar functions"
 msgstr "定義されたスカラー関数の導関数"
 
-#: ../source/userdoc/gasm_high.rst:459
+#: ../source/userdoc/gasm_high.rst:467
 msgid ""
 "It is possible to refer directly to the derivative of defined functions by "
 "adding the prefix ``Derivative_`` to the function name. For instance, "
@@ -980,31 +991,31 @@ msgid ""
 "name."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:463
+#: ../source/userdoc/gasm_high.rst:471
 msgid "Binary operations"
 msgstr "バイナリ演算"
 
-#: ../source/userdoc/gasm_high.rst:465
+#: ../source/userdoc/gasm_high.rst:473
 msgid "A number of binary operations between tensors are available:"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:468
+#: ../source/userdoc/gasm_high.rst:476
 msgid ""
 "``+`` and ``-`` are the standard addition and subtraction of scalars, "
 "vectors, matrices or tensors."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:470
+#: ../source/userdoc/gasm_high.rst:478
 msgid ""
 "``*`` stands for the scalar, matrix-vector, matrix-matrix or (fourth order "
 "tensor)-matrix multiplication."
 msgstr "``*`` はスカラ，行列-ベクトル，行列-行列または（4次テンソル）-行列の乗法を表します．"
 
-#: ../source/userdoc/gasm_high.rst:472
+#: ../source/userdoc/gasm_high.rst:480
 msgid "``/`` stands for the division by a scalar."
 msgstr "``/`` はスカラーによる除算を表します．"
 
-#: ../source/userdoc/gasm_high.rst:474
+#: ../source/userdoc/gasm_high.rst:482
 msgid ""
 "``.`` stands for the scalar product of vectors, or more generally for the "
 "contraction of a tensor with respect to its last index with a vector or with"
@@ -1012,7 +1023,7 @@ msgid ""
 " for matrix-vector or matrix-matrix multiplication."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:476
+#: ../source/userdoc/gasm_high.rst:484
 msgid ""
 "``:`` stands for the |Frobenius| product of matrices, or more generally for "
 "the contraction of a tensor with respect to its last two indices with a "
@@ -1021,29 +1032,29 @@ msgid ""
 "multiplication."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:478
+#: ../source/userdoc/gasm_high.rst:486
 msgid ""
 "``.*`` stands for the componentwise multiplication of two "
 "vectors/matrices/tensors."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:480
+#: ../source/userdoc/gasm_high.rst:488
 msgid ""
 "``./`` stands for the componentwise division of two "
 "vectors/matrices/tensors."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:482
+#: ../source/userdoc/gasm_high.rst:490
 msgid "``@`` stands for the tensor product."
 msgstr "``@`` はテンソル積を表します．"
 
-#: ../source/userdoc/gasm_high.rst:484
+#: ../source/userdoc/gasm_high.rst:492
 msgid ""
 "``Cross_product(V, W)`` stands for the cross product (vector product) of "
 "``V`` and ``W``. It is defined only for three-dimensional vectors."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:486
+#: ../source/userdoc/gasm_high.rst:494
 msgid ""
 "``Contract(A, i, B, j)`` stands for the contraction of tensors A and B with "
 "respect to the ith index of A and jth index of B. The first index is "
@@ -1054,7 +1065,7 @@ msgstr ""
 "は，Aのi番目のインデックスとBのj番目のインデックスに関するテンソルAとBの縮小を表します．最初のインデックスは1です．例えば "
 "``Contract(V,1,W,1)`` は ``V`` と ``W`` の2つのベクトルの ``VW`` に相当します．"
 
-#: ../source/userdoc/gasm_high.rst:488
+#: ../source/userdoc/gasm_high.rst:496
 msgid ""
 "``Contract(A, i, j, B, k, l)`` stands for the double contraction of tensors "
 "A and B with respect to indices i,j of A and indices k,l of B. The first "
@@ -1065,22 +1076,22 @@ msgstr ""
 "はAのインデックスi，jとBのインデックスk，lに関してテンソルAとBの二重収縮を表します．例えば， ``Contract(A,1,2,B,1,2)``"
 " は ``A`` と ``B`` の2つの行列の ``A:B`` に相当します．"
 
-#: ../source/userdoc/gasm_high.rst:492
+#: ../source/userdoc/gasm_high.rst:500
 msgid "Unary operators"
 msgstr "単項演算子"
 
-#: ../source/userdoc/gasm_high.rst:494
+#: ../source/userdoc/gasm_high.rst:502
 msgid "``-`` the unary minus operator: changes the sign of an expression."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:496
+#: ../source/userdoc/gasm_high.rst:504
 msgid ""
 "``'`` stands for the transpose of a matrix or the row view of a vector. If a"
 " tensor ``A`` is of order greater than two, ``A'`` denotes the exchange of "
 "its first two indices."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:498
+#: ../source/userdoc/gasm_high.rst:506
 msgid ""
 "``Contract(A, i, j)`` stands for the contraction of tensor A with respect to"
 " its ith and jth indices. The first index is numbered 1. For instance, "
@@ -1089,14 +1100,14 @@ msgstr ""
 "``Contract(A, i, j)`` は，i番目とj番目のインデックスに対するテンソルAの収縮を表します．例えば， ``Contract(A, "
 "1, 2)`` は， ``A`` の ``Trace(A)`` に相当します．"
 
-#: ../source/userdoc/gasm_high.rst:500
+#: ../source/userdoc/gasm_high.rst:508
 msgid ""
 "``Swap_indices(A, i, j)`` exchanges the indices number i and j. The first "
 "index is numbered 1. For instance ``Swap_indices(A, 1, 2)`` is equivalent to"
 " ``A'`` for a matrix ``A``."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:502
+#: ../source/userdoc/gasm_high.rst:510
 msgid ""
 "``Index_move_last(A, i)`` moves the index number i to the last position. For"
 " instance, if ``A`` is a fourth order tensor :math:`A_{i_1i_2i_3i_4}`, then "
@@ -1105,11 +1116,11 @@ msgid ""
 "``Index_move_last(A, 1)`` is equivalent to ``A'``."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:506
+#: ../source/userdoc/gasm_high.rst:514
 msgid "Parentheses"
 msgstr "括弧"
 
-#: ../source/userdoc/gasm_high.rst:508
+#: ../source/userdoc/gasm_high.rst:516
 msgid ""
 "Parentheses can be used in a standard way to change the order of the "
 "operations. Without parentheses, the usual priority order is used. The "
@@ -1119,11 +1130,11 @@ msgid ""
 "``-`` and ``'``."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:512
+#: ../source/userdoc/gasm_high.rst:520
 msgid "Explicit vectors"
 msgstr "陽なベクトル"
 
-#: ../source/userdoc/gasm_high.rst:514
+#: ../source/userdoc/gasm_high.rst:522
 msgid ""
 "GWFL allows the definition of explicit vectors (i.e. order 1 tensors) with "
 "the notation ``[a,b,c,d,e]``, i.e. an arbitrary number of components "
@@ -1138,11 +1149,11 @@ msgid ""
 " expression ``[a,b,c,d,e]'`` stands for a row vector, i.e. a 1x5 matrix."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:518
+#: ../source/userdoc/gasm_high.rst:526
 msgid "Explicit matrices"
 msgstr "陽な行列"
 
-#: ../source/userdoc/gasm_high.rst:520
+#: ../source/userdoc/gasm_high.rst:528
 msgid ""
 "Similarly to explicit vectors, it is possible to define explicit matrices "
 "(i.e. order 2 tensors) with the notation ``[[a,b],[c,d]]``, i.e. an "
@@ -1153,11 +1164,11 @@ msgid ""
 "valid expressions, and may also contain test functions."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:524
+#: ../source/userdoc/gasm_high.rst:532
 msgid "Explicit tensors"
 msgstr "陽なテンソル"
 
-#: ../source/userdoc/gasm_high.rst:526
+#: ../source/userdoc/gasm_high.rst:534
 msgid ""
 "Explicit tensors of any order are permitted with the nested format. A tensor"
 " of order ``n`` is written as a succession of tensors of order ``n-1`` of "
@@ -1168,11 +1179,11 @@ msgid ""
 "where the components have to be given in Fortran order."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:530
+#: ../source/userdoc/gasm_high.rst:538
 msgid "Access to tensor components"
 msgstr "テンソル成分へのアクセス"
 
-#: ../source/userdoc/gasm_high.rst:531
+#: ../source/userdoc/gasm_high.rst:539
 msgid ""
 "A component of a vector/matrix/tensor is accessed by following a term with a"
 " left parenthesis, the list of indices and a right parenthesis. For instance"
@@ -1188,27 +1199,27 @@ msgid ""
 "``[1,1;2,3]``. It can also be used for a fourth order tensor."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:534
+#: ../source/userdoc/gasm_high.rst:542
 msgid "Constant expressions"
 msgstr "定数式"
 
-#: ../source/userdoc/gasm_high.rst:536
+#: ../source/userdoc/gasm_high.rst:544
 msgid ""
 "Floating point numbers with the standard notations (for instance ``3``, "
 "``1.456``, ``1E-6``)"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:537
+#: ../source/userdoc/gasm_high.rst:545
 msgid "``pi``: the constant Pi."
 msgstr "``pi``: 定数 Pi ．"
 
-#: ../source/userdoc/gasm_high.rst:538
+#: ../source/userdoc/gasm_high.rst:546
 msgid ""
 "``meshdim``: the dimension of the current mesh (i.e. size of geometrical "
 "nodes)"
 msgstr "``meshdim``: 現在のメッシュの次元（すなわち，幾何学的節点のサイズ）"
 
-#: ../source/userdoc/gasm_high.rst:539
+#: ../source/userdoc/gasm_high.rst:547
 msgid ""
 "``timestep``: the main time step of the model on which this assembly string "
 "is evaluated (defined by ``model.set_time_step(dt)``). For a real model, it "
@@ -1218,7 +1229,7 @@ msgid ""
 "pure workspaces."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:540
+#: ../source/userdoc/gasm_high.rst:548
 msgid ""
 "``Id(n)``: the identity matrix of size :math:`n\\times n`. `n` should be an "
 "integer expression. For instance ``Id(meshdim)`` is allowed."
@@ -1226,14 +1237,14 @@ msgstr ""
 "``Id(n)``: :math:`n\\times n` サイズの単位行列． `n` は整数式でなければなりません．例えば， "
 "``Id(meshdim)`` が許可されます．"
 
-#: ../source/userdoc/gasm_high.rst:541
+#: ../source/userdoc/gasm_high.rst:549
 msgid ""
 "``qdim(u)``: the total dimension of the variable ``u`` (i.e. the size for "
 "fixed size variables and the total dimension of the vector/tensor field for "
 "FEM variables)"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:542
+#: ../source/userdoc/gasm_high.rst:550
 msgid ""
 "``qdims(u)``: the dimensions of the variable ``u`` (i.e. the size for fixed "
 "size variables and the vector of dimensions of the vector/tensor field for "
@@ -1241,11 +1252,11 @@ msgid ""
 msgstr ""
 "``qdims(u)``: 変数 ``u`` のサイズ（すなわち，固定サイズ変数のサイズとFEM変数のベクトル/テンソルフィールドの次元のベクトル）"
 
-#: ../source/userdoc/gasm_high.rst:545
+#: ../source/userdoc/gasm_high.rst:553
 msgid "Special expressions linked to the current position"
 msgstr "現在の位置にリンクされた特殊な表現"
 
-#: ../source/userdoc/gasm_high.rst:547
+#: ../source/userdoc/gasm_high.rst:555
 msgid ""
 "``X`` is the current coordinate on the real element (i.e. the position on "
 "the mesh of the current Gauss point where the expression is evaluated), "
@@ -1253,7 +1264,7 @@ msgid ""
 "expression on a mesh of dimension greater than or equal to two."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:549
+#: ../source/userdoc/gasm_high.rst:557
 msgid ""
 "``Normal`` is the outward unit normal vector to a boundary when an "
 "integration on a boundary is performed. Inside the elements of a curve in a "
@@ -1265,21 +1276,21 @@ msgid ""
 " is not defined (an error is raised)."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:551
+#: ../source/userdoc/gasm_high.rst:559
 msgid ""
 "``element_size`` gives an estimate of the current element diameter (using "
 "getfem::convex_radius_estimate)."
 msgstr ""
 "``element_size`` は，（ getfem::convex_radius_estimate を使って）現在の要素の直径の推定値を返します．"
 
-#: ../source/userdoc/gasm_high.rst:553
+#: ../source/userdoc/gasm_high.rst:561
 msgid ""
 "``element_K`` gives the gradient of the geometric transformation (see "
 ":ref:`dp-transgeo`) from the reference (parent) element. It can be used only"
 " if the mesh does not contain elements of mixed dimensions."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:555
+#: ../source/userdoc/gasm_high.rst:563
 msgid ""
 "``element_B`` gives the transpose of the pseudo-inverse of the gradient of "
 "the geometric transformation (see :ref:`dp-transgeo`) from the reference "
@@ -1287,7 +1298,7 @@ msgid ""
 "of mixed dimensions."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:557
+#: ../source/userdoc/gasm_high.rst:565
 msgid ""
 "``element_curvature`` gives, on a hypersurface mesh (curve in 2D or surface "
 "in 3D, i.e. reference elements of dimension N-1 in a mesh of dimension N), "
@@ -1316,11 +1327,11 @@ msgid ""
 "field."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:563
+#: ../source/userdoc/gasm_high.rst:571
 msgid "Print command"
 msgstr "プリントコマンド"
 
-#: ../source/userdoc/gasm_high.rst:565
+#: ../source/userdoc/gasm_high.rst:573
 msgid ""
 "For debugging purposes, the command ``Print(a)`` prints the tensor ``a`` and"
 " passes it unchanged. For instance ``Grad_u.Print(Grad_Test_u)`` has the "
@@ -1331,11 +1342,11 @@ msgid ""
 "instead of the term itself."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:568
+#: ../source/userdoc/gasm_high.rst:576
 msgid "Reshape a tensor"
 msgstr "テンソルを変形する"
 
-#: ../source/userdoc/gasm_high.rst:570
+#: ../source/userdoc/gasm_high.rst:578
 msgid ""
 "The command ``Reshape(t, i, j, ...)`` reshapes the tensor ``t`` (which could"
 " be an expression). The only constraint is that the numbers of components "
@@ -1345,23 +1356,23 @@ msgid ""
 "order for compatibility with BLAS/LAPACK."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:573
+#: ../source/userdoc/gasm_high.rst:581
 msgid "Trace, Deviator, Sym and Skew operators"
 msgstr "Trace, Deviator, Sym と Skew 演算子"
 
-#: ../source/userdoc/gasm_high.rst:575
+#: ../source/userdoc/gasm_high.rst:583
 msgid ""
 "Trace, Deviator, Sym and Skew operators are linear operators acting on "
 "square matrices:"
 msgstr "Trace, Deviator, Sym および Skew 演算子は，正方行列に作用する線形演算子です．"
 
-#: ../source/userdoc/gasm_high.rst:577
+#: ../source/userdoc/gasm_high.rst:585
 msgid ""
 "``Trace(m)`` gives the trace (sum of diagonal components) of a square matrix"
 " ``m``."
 msgstr "``Trace(m)`` は正方行列 ``m`` のTrace（対角成分の合計）を返します．"
 
-#: ../source/userdoc/gasm_high.rst:579
+#: ../source/userdoc/gasm_high.rst:587
 msgid ""
 "``Deviator(m)`` gives the deviator of a square matrix ``m``. It is "
 "equivalent to ``m - Trace(m)*Id(n)/n``, where ``n`` is the number of rows "
@@ -1370,19 +1381,19 @@ msgstr ""
 "``Deviator(m)`` は正方行列 ``m`` の偏差を与えます。これは ``m - Trace(m)*Id(n)/n`` と等価です。ここで "
 "``n`` は ``m`` の行数(および列数)です。"
 
-#: ../source/userdoc/gasm_high.rst:581
+#: ../source/userdoc/gasm_high.rst:589
 msgid ""
 "``Sym(m)`` gives the symmetric part of a square matrix ``m``, i.e. ``(m + "
 "m')/2``."
 msgstr "``Sym(m)`` は正方行列 ``m`` の対称部分，すなわち ``(m + m')/2`` を与えます．"
 
-#: ../source/userdoc/gasm_high.rst:583
+#: ../source/userdoc/gasm_high.rst:591
 msgid ""
 "``Skew(m)`` gives the skew-symmetric part of a square matrix ``m``, i.e. "
 "``(m - m')/2``."
 msgstr "``Skew(m)`` は，正方行列のSkew-対称部分， ``(m - m')/2`` を返します．"
 
-#: ../source/userdoc/gasm_high.rst:585
+#: ../source/userdoc/gasm_high.rst:593
 msgid ""
 "The four operators can be applied to test functions, which means that, for "
 "instance, both ``Trace(Grad_u)`` and ``Trace(Grad_Test_u)`` are valid when "
@@ -1390,11 +1401,11 @@ msgid ""
 "dimension as the mesh)."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:590
+#: ../source/userdoc/gasm_high.rst:600
 msgid "Nonlinear operators"
 msgstr "非線形演算子"
 
-#: ../source/userdoc/gasm_high.rst:592
+#: ../source/userdoc/gasm_high.rst:602
 msgid ""
 "GWFL provides some predefined nonlinear operators. Each nonlinear operator "
 "is available together with its first and second derivatives. Nonlinear "
@@ -1402,20 +1413,20 @@ msgid ""
 "not contain test functions."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:594
+#: ../source/userdoc/gasm_high.rst:604
 msgid ""
 "``Norm(v)`` for ``v`` a vector or a matrix gives the Euclidean norm of a "
 "vector or the |Frobenius| norm of a matrix."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:596
+#: ../source/userdoc/gasm_high.rst:606
 msgid ""
 "``Norm_sqr(v)`` for ``v`` a vector or a matrix gives the square of the "
 "Euclidean norm of a vector or of the |Frobenius| norm of a matrix. For a "
 "vector this is equivalent to ``v.v`` and for a matrix to ``m:m``."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:598
+#: ../source/userdoc/gasm_high.rst:608
 msgid ""
 "``Normalized(v)`` for ``v`` a vector or a matrix gives ``v`` divided by its "
 "Euclidean (for vectors) or |Frobenius| (for matrices) norm. To avoid "
@@ -1425,7 +1436,7 @@ msgid ""
 " derivative of ``v``."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:600
+#: ../source/userdoc/gasm_high.rst:610
 msgid ""
 "``Normalized_reg(v, eps)`` for ``v`` a vector or a matrix gives a "
 "regularized version of ``Normalized(v)`` : ``v/sqrt(|v|*|v|+eps*eps)``."
@@ -1433,18 +1444,18 @@ msgstr ""
 "``v`` の ``Normalized_reg(v, eps)`` ベクトルまたは行列は ``Normalized(v)`` : "
 "``v/sqrt(|v|*|v|+eps*eps)`` の正規化されたバージョンを与えます．"
 
-#: ../source/userdoc/gasm_high.rst:602
+#: ../source/userdoc/gasm_high.rst:612
 msgid ""
 "``Ball_projection(v, r)`` for ``v`` a vector or a matrix and ``r`` a scalar,"
 " gives the projection of ``v`` on the ball of radius ``r`` centered at the "
 "origin."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:604
+#: ../source/userdoc/gasm_high.rst:614
 msgid "``Det(m)`` gives the determinant of a square matrix ``m``."
 msgstr "``Det(m)`` は正方行列 ``m`` の行列式を与えます．"
 
-#: ../source/userdoc/gasm_high.rst:606
+#: ../source/userdoc/gasm_high.rst:616
 msgid ""
 "``Inv(m)`` gives the inverse of a square matrix ``m``. The second derivative"
 " is not available since it is an order 6 tensor. This means that ``Inv(m)`` "
@@ -1454,28 +1465,28 @@ msgstr ""
 "の逆行列を返します．2次導関数は，6次テンソルであるため利用できません．つまり，ポテンシャルエネルギーの記述には ``Inv(m)`` "
 "は使用できません．"
 
-#: ../source/userdoc/gasm_high.rst:608
+#: ../source/userdoc/gasm_high.rst:618
 msgid "``Expm(m)`` gives the exponential of a square matrix ``m``."
 msgstr "``Expm(m)`` は正方行列 ``m`` の指数を与えます．"
 
-#: ../source/userdoc/gasm_high.rst:610
+#: ../source/userdoc/gasm_high.rst:620
 msgid "``Logm(m)`` gives the logarithm of a square matrix ``m``."
 msgstr "``Logm(m)`` は正方行列 ``m`` の対数を返します．"
 
-#: ../source/userdoc/gasm_high.rst:612
+#: ../source/userdoc/gasm_high.rst:622
 msgid ""
 "``Matrix_i2(m)`` gives the second invariant of a square matrix ``m``, "
 "defined by ``(sqr(Trace(m)) - Trace(m*m))/2``."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:614
+#: ../source/userdoc/gasm_high.rst:624
 msgid ""
 "``Matrix_j1(m)`` gives the modified first invariant of a square matrix "
 "defined by ``Trace(m)*pow(Det(m),-1/3)``."
 msgstr ""
 "``Matrix_j1(m)`` は ``Trace(m)*pow(Det(m),-1/3)`` と定義される正方行列の修正第 1 不変量を与えます。"
 
-#: ../source/userdoc/gasm_high.rst:616
+#: ../source/userdoc/gasm_high.rst:626
 msgid ""
 "``Matrix_j2(m)`` gives the modified second invariant of a square matrix "
 "defined by ``Matrix_i2(m)*pow(Det(m),-2/3)``."
@@ -1483,11 +1494,19 @@ msgstr ""
 "``Matrix_j2(m)`` は ``Matrix_i2(m)*pow(Det(m),-2/3)`` と定義される正方行列の修正第 2 "
 "不変量を与えます。"
 
-#: ../source/userdoc/gasm_high.rst:621
+#: ../source/userdoc/gasm_high.rst:628
+msgid ""
+"``Norm_sqr``, ``Normalized``, ``Normalized_reg``, ``Matrix_i2``, "
+"``Matrix_j1`` and ``Matrix_j2`` are in fact predefined macros (see :ref:`ud-"
+"gasm-high_macros`), so that they have derivatives of any order and can also "
+"be applied to expressions containing test functions."
+msgstr ""
+
+#: ../source/userdoc/gasm_high.rst:633
 msgid "Macro definition"
 msgstr "マクロ定義"
 
-#: ../source/userdoc/gasm_high.rst:623
+#: ../source/userdoc/gasm_high.rst:635
 msgid ""
 "GWFL allows the use of macros, either predefined in the model or "
 "ga_workspace object, or directly defined at the beginning of an assembly "
@@ -1495,13 +1514,13 @@ msgid ""
 "follows::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:631
+#: ../source/userdoc/gasm_high.rst:643
 msgid ""
 "The definition of a macro in an assembly string is inserted before any "
 "regular expression, separated by a semicolon, with the following syntax::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:635
+#: ../source/userdoc/gasm_high.rst:647
 msgid ""
 "where ``name`` is the macro name, which can then be used in GWFL and also "
 "contains the macro parameters, and ``expr`` is a valid GWFL expression "
@@ -1509,51 +1528,80 @@ msgid ""
 "macro with no parameter is::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:639
+#: ../source/userdoc/gasm_high.rst:651
 msgid ""
 "where ``alpha`` should be a valid declared variable or data. A valid macro "
 "with two parameters is for instance::"
 msgstr "``alpha`` は有効な宣言された変数またはデータでなければなりません． 2つのパラメータを持つ有効なマクロは，例えば次の通りです．"
 
-#: ../source/userdoc/gasm_high.rst:643
+#: ../source/userdoc/gasm_high.rst:655
 msgid ""
 "The following assembly string is then valid (if ``u`` is a valid variable)::"
 msgstr "次の構築文字列は有効です（ ``u`` が有効な変数である場合）．"
 
-#: ../source/userdoc/gasm_high.rst:647
+#: ../source/userdoc/gasm_high.rst:659
 msgid ""
 "Parameters can be postfixed to the ``Grad_``, ``Hess_``, ``Test_`` and "
 "``Test2_`` prefixes, so that the following assembly string is valid::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:651
+#: ../source/userdoc/gasm_high.rst:663
 msgid "or with two nested macros::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:655
+#: ../source/userdoc/gasm_high.rst:667
 msgid ""
 "A macro can be deleted from a ga_workspace or model object as follows::"
 msgstr "マクロは，次のようにga_workspaceオブジェクトまたはmodelオブジェクトから削除できます．"
 
-#: ../source/userdoc/gasm_high.rst:660
+#: ../source/userdoc/gasm_high.rst:672
 msgid ""
 "Note that a macro defined at the beginning of an assembly string is only "
 "defined in this assembly string, and cannot be used later without being "
 "added to a model or ga_workspace object."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:662
+#: ../source/userdoc/gasm_high.rst:674
+msgid "Some macros are predefined in all model and ga_workspace objects:"
+msgstr ""
+
+#: ../source/userdoc/gasm_high.rst:676
+msgid "``Hess(u)`` and ``Div(u)``, giving ``Hess_u`` and ``Div_u``,"
+msgstr ""
+
+#: ../source/userdoc/gasm_high.rst:677
+msgid ""
+"``Norm_sqr(v)``, ``Normalized(v)``, ``Normalized_reg(v, eps)``, "
+"``Matrix_i2(m)``, ``Matrix_j1(m)`` and ``Matrix_j2(m)`` (see :ref:`ud-gasm-"
+"high-nonlinear-op`),"
+msgstr ""
+
+#: ../source/userdoc/gasm_high.rst:678
+msgid ""
+"``Right_Cauchy_Green(F)``, ``Left_Cauchy_Green(F)``, ``Green_Lagrangian(F)``"
+" and ``Cauchy_stress_from_PK2(sigma, Grad_u)`` (see :ref:`ud-model-"
+"nonlinear-elasticity`)."
+msgstr ""
+
+#: ../source/userdoc/gasm_high.rst:679
+msgid ""
+"the potentials and second Piola-Kirchhoff tensors of the hyperelastic laws, "
+"for instance ``Saint_Venant_Kirchhoff_PK2(Grad_u, params)`` (see :ref:`ud-"
+"model-nonlinear-elasticity`)."
+msgstr ""
+
+#: ../source/userdoc/gasm_high.rst:681
 msgid ""
 "The macros are expanded inline in the lexical analysis phase. Note that, in "
 "the compilation phase, the repeated expressions are automatically factorized"
 " and computed only once."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:665
+#: ../source/userdoc/gasm_high.rst:684
 msgid "Explicit Differentiation"
 msgstr "陽な微分"
 
-#: ../source/userdoc/gasm_high.rst:666
+#: ../source/userdoc/gasm_high.rst:685
 msgid ""
 "The workspace object automatically differentiates the terms of lower "
 "derivation order. However, it is also possible to explicitly differentiate "
@@ -1563,25 +1611,25 @@ msgid ""
 "behavior, for instance when using a potential energy. The syntax is::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:670
+#: ../source/userdoc/gasm_high.rst:689
 msgid "For instance, the following expression::"
 msgstr "例えば，次の式の場合"
 
-#: ../source/userdoc/gasm_high.rst:674 ../source/userdoc/gasm_high.rst:691
+#: ../source/userdoc/gasm_high.rst:693 ../source/userdoc/gasm_high.rst:710
 msgid "will result in::"
 msgstr "結果は次の通りです．"
 
-#: ../source/userdoc/gasm_high.rst:678
+#: ../source/userdoc/gasm_high.rst:697
 msgid "So that::"
 msgstr "そのため次のようにします．"
 
-#: ../source/userdoc/gasm_high.rst:682
+#: ../source/userdoc/gasm_high.rst:701
 msgid ""
 "is a valid expression. A third argument can be added to the ``Diff`` command"
 " to specify the direction::"
 msgstr "これは有効な式です．方向を指定するために ``Diff`` コマンドに3番目の引数を追加することができます．"
 
-#: ../source/userdoc/gasm_high.rst:686
+#: ../source/userdoc/gasm_high.rst:705
 msgid ""
 "in that case, it replaces ``Test_variable`` with the expression "
 "``direction``, which has to be of the same dimension as ``variable``. It "
@@ -1589,44 +1637,44 @@ msgid ""
 "the direction ``direction``. For instance::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:695
+#: ../source/userdoc/gasm_high.rst:714
 msgid "if ``v`` is any valid expression of the same dimension as ``u``."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:698
+#: ../source/userdoc/gasm_high.rst:717
 msgid "Explicit Gradient"
 msgstr "陽な勾配"
 
-#: ../source/userdoc/gasm_high.rst:699
+#: ../source/userdoc/gasm_high.rst:718
 msgid ""
 "It is possible to ask for the symbolic computation of the gradient of an "
 "expression with::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:703
+#: ../source/userdoc/gasm_high.rst:722
 msgid ""
 "It is computed as far as possible. The limitations come from the fact that "
 "|gf| is limited to second order derivatives of the shape functions, and that"
 " nonlinear operators only provide first and second order derivatives."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:705
+#: ../source/userdoc/gasm_high.rst:724
 msgid "Of course::"
 msgstr "もちろん，"
 
-#: ../source/userdoc/gasm_high.rst:709
+#: ../source/userdoc/gasm_high.rst:728
 msgid "is equivalent to::"
 msgstr "は次と等価です．"
 
-#: ../source/userdoc/gasm_high.rst:713
+#: ../source/userdoc/gasm_high.rst:732
 msgid "for a variable ``u``."
 msgstr "変数 ``u`` に対して。"
 
-#: ../source/userdoc/gasm_high.rst:718
+#: ../source/userdoc/gasm_high.rst:737
 msgid "Interpolate transformations"
 msgstr "補間変換"
 
-#: ../source/userdoc/gasm_high.rst:720
+#: ../source/userdoc/gasm_high.rst:739
 msgid ""
 "The ``Interpolate`` operation computes integrals between quantities defined "
 "either on different parts of a mesh or even on different meshes. It is a "
@@ -1635,7 +1683,7 @@ msgid ""
 "interpolation, which may have a non-negligible computational cost."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:722
+#: ../source/userdoc/gasm_high.rst:741
 msgid ""
 "To use this feature, the user first has to declare to the workspace or model"
 " object an interpolate transformation, which describes the map between the "
@@ -1643,7 +1691,7 @@ msgid ""
 " mesh."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:724
+#: ../source/userdoc/gasm_high.rst:743
 msgid ""
 "Several kinds of transformations have been implemented. The first one, "
 "described hereafter, is a transformation defined by an expression. A second "
@@ -1653,13 +1701,13 @@ msgid ""
 "sections."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:726
+#: ../source/userdoc/gasm_high.rst:745
 msgid ""
 "The transformation defined by an expression can be added to the workspace or"
 " to the model with the command::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:736
+#: ../source/userdoc/gasm_high.rst:755
 msgid ""
 "where ``workspace`` is a workspace object, ``model`` a model object, "
 "``transname`` is the name given to the transformation, ``source_mesh`` the "
@@ -1668,50 +1716,50 @@ msgid ""
 "may contain references to the variables of the workspace/model."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:738
+#: ../source/userdoc/gasm_high.rst:757
 msgid "For instance, an expression::"
 msgstr "例えば，次の式は，"
 
-#: ../source/userdoc/gasm_high.rst:743
+#: ../source/userdoc/gasm_high.rst:762
 msgid ""
 "integrates expressions at the current position with a shift of -1 in the "
 "first coordinate. This simple kind of transformation can be used to "
 "prescribe a periodic condition."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:745
+#: ../source/userdoc/gasm_high.rst:764
 msgid "Of course, more complex expressions can be used, such as::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:753
+#: ../source/userdoc/gasm_high.rst:772
 msgid "where ``u`` is a vector variable of the workspace/model."
 msgstr "ここで ``u`` はworkspace/modelのベクトル変数です．"
 
-#: ../source/userdoc/gasm_high.rst:755
+#: ../source/userdoc/gasm_high.rst:774
 msgid ""
 "Once a transformation is defined in the workspace/model, one can interpolate"
 " a variable or its test functions, the position or the unit normal vector to"
 " a boundary with one of these expressions::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:770
+#: ../source/userdoc/gasm_high.rst:789
 msgid "where ``u`` is the name of the variable to be interpolated."
 msgstr "ここで ``u`` は補間される変数の名前です．"
 
-#: ../source/userdoc/gasm_high.rst:772
+#: ../source/userdoc/gasm_high.rst:791
 msgid ""
 "For instance, the assembly expression to prescribe the equality of a "
 "variable ``u`` with its interpolation (for instance for prescribing a "
 "periodic boundary condition) with a multiplier ``lambda`` could be written::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:776
+#: ../source/userdoc/gasm_high.rst:795
 msgid ""
 "(see :file:`demo\\_periodic\\_laplacian.m` in the "
 ":file:`interface/tests/matlab-octave` directory)."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:778
+#: ../source/userdoc/gasm_high.rst:797
 msgid ""
 "In some situations, the interpolation of a point may fail if the transformed"
 " point is outside the target mesh. Both to treat this case and to allow the "
@@ -1725,7 +1773,7 @@ msgid ""
 "of GWFL::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:782
+#: ../source/userdoc/gasm_high.rst:801
 msgid ""
 "where ``transname`` is the name of the transformation, ``expr`` is the "
 "expression to be evaluated and ``i`` the value of the returned integer "
@@ -1736,14 +1784,14 @@ msgid ""
 "``u`` with its interpolation could be written::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:787
+#: ../source/userdoc/gasm_high.rst:806
 msgid ""
 "In that case, the equality is only prescribed in the part of the domain "
 "where the transformation succeeds, and in the other part, the multiplier is "
 "forced to vanish."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:790
+#: ../source/userdoc/gasm_high.rst:809
 msgid ""
 "**CAUTION**: When some variables are used in the transformation, the "
 "computation of the tangent system takes this dependence into account. "
@@ -1753,11 +1801,11 @@ msgid ""
 "differentiated twice."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:793
+#: ../source/userdoc/gasm_high.rst:812
 msgid "Element extrapolation transformation"
 msgstr "要素外挿変換"
 
-#: ../source/userdoc/gasm_high.rst:795
+#: ../source/userdoc/gasm_high.rst:814
 msgid ""
 "A specific transformation (see the previous section) is defined for the "
 "evaluation of some quantities by extrapolation from another element (in "
@@ -1772,7 +1820,7 @@ msgid ""
 "functions which add such a transformation to a model or a workspace are::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:803
+#: ../source/userdoc/gasm_high.rst:822
 msgid ""
 "The map elt_corr should contain the correspondences between the elements "
 "where the transformation is applied and the respective elements where the "
@@ -1781,17 +1829,17 @@ msgid ""
 "current element."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:805
+#: ../source/userdoc/gasm_high.rst:824
 msgid ""
 "The following functions change the element correspondence of a previously "
 "added element extrapolation transformation::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:817
+#: ../source/userdoc/gasm_high.rst:836
 msgid "Evaluating discontinuities across inter-element edges/faces"
 msgstr "要素間エッジ/面間の不連続性の評価します．"
 
-#: ../source/userdoc/gasm_high.rst:819
+#: ../source/userdoc/gasm_high.rst:838
 msgid ""
 "A specific interpolate transformation (see the previous sections), called "
 "``neighbor_element``, is defined by default in all models. This "
@@ -1803,7 +1851,7 @@ msgid ""
 "expressions::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:832
+#: ../source/userdoc/gasm_high.rst:851
 msgid ""
 "are available (as with any other interpolate transformation) and compute a "
 "field at the current point, but on the neighbor element. Of course, "
@@ -1814,21 +1862,21 @@ msgid ""
 " is of interest."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:834
+#: ../source/userdoc/gasm_high.rst:853
 msgid "The jump on a variable ``u`` can be computed with::"
 msgstr "変数 ``u`` のジャンプは，"
 
-#: ../source/userdoc/gasm_high.rst:838
+#: ../source/userdoc/gasm_high.rst:857
 msgid "and a penalization term of the jump can be written::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:842
+#: ../source/userdoc/gasm_high.rst:861
 msgid ""
 "Note that the region representing the set of all internal faces of a mesh "
 "can be obtained with the function::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:846
+#: ../source/userdoc/gasm_high.rst:865
 msgid ""
 "where ``mr`` is an optional mesh region. If ``mr`` is specified, only the "
 "faces internal to this region are returned. An important aspect is that each"
@@ -1836,36 +1884,36 @@ msgid ""
 "arbitrarily chosen."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:848
+#: ../source/userdoc/gasm_high.rst:867
 msgid ""
 "See for instance :file:`interface/tests/python/demo_laplacian_DG.py` or "
 ":file:`interface/tests/matlab-octave/demo_laplacian_DG.m` for an example."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:850
+#: ../source/userdoc/gasm_high.rst:869
 msgid ""
 "Compared to other interpolate transformations, this transformation is more "
 "optimized and benefits from the precomputations of finite elements and "
 "geometric transformations."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:855
+#: ../source/userdoc/gasm_high.rst:874
 msgid ""
 "Double domain integrals or terms (convolution - Kernel - Exchange integrals)"
 msgstr "2重領域の積分または項（畳み込み - カーネル - 交換積分）"
 
-#: ../source/userdoc/gasm_high.rst:857
+#: ../source/userdoc/gasm_high.rst:876
 msgid ""
 "In some very special cases, it can be interesting to compute an integral on "
 "the direct product of two domains, i.e. a double integral such as for "
 "instance"
 msgstr "いくつかの非常に特殊な場合には，2つの領域の直積，すなわち例えば2重積分の積分を計算することに着目する必要があります．"
 
-#: ../source/userdoc/gasm_high.rst:859
+#: ../source/userdoc/gasm_high.rst:878
 msgid "\\int_{\\Omega_1}\\int_{\\Omega_2}k(x,y)u(x)v(y)dydx,"
 msgstr "\\int_{\\Omega_1}\\int_{\\Omega_2}k(x,y)u(x)v(y)dydx,"
 
-#: ../source/userdoc/gasm_high.rst:863
+#: ../source/userdoc/gasm_high.rst:882
 msgid ""
 "where :math:`k(x,y)` is a given kernel, :math:`u` a quantity defined on "
 ":math:`\\Omega_1` and :math:`v` a quantity defined on :math:`\\Omega_2`, "
@@ -1874,13 +1922,13 @@ msgid ""
 "interaction term between two variables defined on two different domains."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:865
+#: ../source/userdoc/gasm_high.rst:884
 msgid ""
 "CAUTION: Of course, this kind of term has to be used with great care, since "
 "it naturally leads to dense stiffness or tangent matrices."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:868
+#: ../source/userdoc/gasm_high.rst:887
 msgid ""
 "GWFL provides a mechanism to compute such a term. First, the secondary "
 "domain has to be declared in the workspace/model with its integration "
@@ -1888,7 +1936,7 @@ msgid ""
 " the two following functions::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:874
+#: ../source/userdoc/gasm_high.rst:893
 msgid ""
 "where ``model`` or ``workspace`` is the model or workspace where the "
 "secondary domain has to be declared, ``domain_name`` is a string for the "
@@ -1901,7 +1949,7 @@ msgid ""
 "dedicated to this in |gf|."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:876
+#: ../source/userdoc/gasm_high.rst:895
 msgid ""
 "Once a secondary domain has been declared, a GWFL expression can be "
 "assembled on the direct product of the current domain and the secondary "
@@ -1911,36 +1959,36 @@ msgid ""
 "functions::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:883
+#: ../source/userdoc/gasm_high.rst:902
 msgid ""
 "For the use with the Python/Scilab/Octave/Matlab interfaces, see the "
 "documentation of the ``gf_asm`` command and of the ``model`` object."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:886
+#: ../source/userdoc/gasm_high.rst:905
 msgid ""
 "Inside a GWFL expression, one can refer to the unit normal vector to a "
 "boundary, to the current position or to the value of a variable on the "
 "secondary domain with the expressions::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:899
+#: ../source/userdoc/gasm_high.rst:918
 msgid "For instance, a term like"
 msgstr "たとえば，"
 
-#: ../source/userdoc/gasm_high.rst:901
+#: ../source/userdoc/gasm_high.rst:920
 msgid "\\int_{\\Omega_1}\\int_{\\Omega_1}e^{-\\|x-y\\|}u(x)u(y)dydx,"
 msgstr "\\int_{\\Omega_1}\\int_{\\Omega_1}e^{-\\|x-y\\|}u(x)u(y)dydx,"
 
-#: ../source/userdoc/gasm_high.rst:905
+#: ../source/userdoc/gasm_high.rst:924
 msgid "would correspond to the following weak form language expression::"
 msgstr "は次の弱形式言語に対応します．"
 
-#: ../source/userdoc/gasm_high.rst:913
+#: ../source/userdoc/gasm_high.rst:932
 msgid "Elementary transformations"
 msgstr "初等変換"
 
-#: ../source/userdoc/gasm_high.rst:915
+#: ../source/userdoc/gasm_high.rst:934
 msgid ""
 "An elementary transformation is a linear transformation of the shape "
 "functions, given by a matrix (which may depend on the element) applied to "
@@ -1951,13 +1999,13 @@ msgid ""
 "perform a reduction such as the one used in MITC elements."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:923
+#: ../source/userdoc/gasm_high.rst:942
 msgid ""
 "Once a transformation is defined, it can be added to the model/workspace "
 "with the method::"
 msgstr "変換が定義されると，model/workspaceに次のメソッドを追加することができます．"
 
-#: ../source/userdoc/gasm_high.rst:928
+#: ../source/userdoc/gasm_high.rst:947
 msgid ""
 "where ``pelementary_transformation`` is a pointer to an object deriving from"
 " ``virtual_elementary_transformation``. Once it is added to the "
@@ -1966,7 +2014,7 @@ msgstr ""
 "ここで ``pelementary_transformation`` は ``virtual_elementary_transformation`` "
 "から派生したオブジェクトへのポインタです．model/workspaceに追加されると，GWFLで次の式を使用することができます．"
 
-#: ../source/userdoc/gasm_high.rst:939
+#: ../source/userdoc/gasm_high.rst:958
 msgid ""
 "where ``u`` is one of the FEM variables of the model/workspace, and ``dest``"
 " is an optional parameter, the name of a variable or data of the model whose"
@@ -1974,7 +2022,7 @@ msgid ""
 " is from the fem of the first variable to itself."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:941
+#: ../source/userdoc/gasm_high.rst:960
 msgid ""
 "A typical transformation is the projection on the rotated RT0 element for "
 "two-dimensional elements, which is an ingredient of the MITC plate element. "
@@ -1982,7 +2030,7 @@ msgid ""
 ":file:`src/getfem/getfem_linearized_plates.h`)::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:945
+#: ../source/userdoc/gasm_high.rst:964
 msgid ""
 "Some other transformations are available for Hybrid High-Order methods (HHO "
 "methods, see :ref:`ud-hho` for more information). These transformations "
@@ -1992,11 +2040,11 @@ msgid ""
 "be added with the functions (defined in :file:`src/getfem/getfem_HHO.h`)::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:960
+#: ../source/userdoc/gasm_high.rst:979
 msgid "Xfem discontinuity evaluation (with mesh_fem_level_set)"
 msgstr "Xfem不連続性評価（mesh_fem_level_setを使用）"
 
-#: ../source/userdoc/gasm_high.rst:962
+#: ../source/userdoc/gasm_high.rst:981
 msgid ""
 "When using a fem cut by a level-set (with fem_level_set or "
 "mesh_fem_level_set objects), it is often useful to integrate the jump of a "
@@ -2004,7 +2052,7 @@ msgid ""
 "GWFL provides the following expressions for ``u`` a FEM variable::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:982
+#: ../source/userdoc/gasm_high.rst:1001
 msgid ""
 "which are only available when the evaluation (integration) is made on the "
 "curve/surface separating two zones of continuity, i.e. on the zero level-set"
@@ -2012,11 +2060,11 @@ msgid ""
 "For instance, the jump of the variable ``u`` is given by::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:986
+#: ../source/userdoc/gasm_high.rst:1005
 msgid "and the average by::"
 msgstr "平均値は次のようになります．"
 
-#: ../source/userdoc/gasm_high.rst:990
+#: ../source/userdoc/gasm_high.rst:1009
 msgid ""
 "The value ``Xfem_plus(u)`` is the value of ``u`` on the side where the "
 "corresponding level-set function is positive and ``Xfem_minus(u)`` the value"
@@ -2025,7 +2073,7 @@ msgstr ""
 "値 ``Xfem_plus(u)`` は，対応するlevel-set関数が正である側の ``u`` の値であり，level-set関数が負である側の "
 "``Xfem_minus(u)`` の値です．"
 
-#: ../source/userdoc/gasm_high.rst:992
+#: ../source/userdoc/gasm_high.rst:1011
 msgid ""
 "Additionally, note that, when integrating on a level-set with a "
 "``mesh_im_level_set`` object, ``Normal`` stands for the unit normal vector "
@@ -2033,11 +2081,11 @@ msgid ""
 "function."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:995
+#: ../source/userdoc/gasm_high.rst:1014
 msgid "Storage of sub-expressions in a getfem::im_data object during assembly"
 msgstr "構築中の getfem::im_data オブジェクトへのサブ式の格納"
 
-#: ../source/userdoc/gasm_high.rst:997
+#: ../source/userdoc/gasm_high.rst:1016
 msgid ""
 "It is possible to store a part of an assembly computation in a vector "
 "associated with a getfem::im_data object, for instance to use this "
@@ -2045,13 +2093,13 @@ msgid ""
 " functions, which avoids computing the same expression twice."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:999
+#: ../source/userdoc/gasm_high.rst:1018
 msgid ""
 "The method to add such an assignment in the assembly is the following for a "
 "model or a ga_workspace::"
 msgstr "このような割り当てを構築に追加する方法は， model または ga_workspace です．"
 
-#: ../source/userdoc/gasm_high.rst:1007
+#: ../source/userdoc/gasm_high.rst:1026
 msgid ""
 "It adds the expression `expr`, evaluated at assembly time and assigned to "
 "the data `dataname`, which has to be of im_data type. `order` represents the"
@@ -2065,10 +2113,10 @@ msgid ""
 " terms."
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:1019
+#: ../source/userdoc/gasm_high.rst:1038
 msgid "Additionally, in a model, the method::"
 msgstr ""
 
-#: ../source/userdoc/gasm_high.rst:1023
+#: ../source/userdoc/gasm_high.rst:1042
 msgid "cancels all the assembly assignments previously added."
 msgstr ""
