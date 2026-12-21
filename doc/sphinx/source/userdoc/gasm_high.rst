@@ -601,11 +601,11 @@ Nonlinear operators
 
 GWFL provides some predefined nonlinear operators. Each nonlinear operator is available together with its first and second derivatives. Nonlinear operators can be applied to an expression as long as this expression does not contain test functions.
 
-  - ``Norm(v)`` for ``v`` a vector or a matrix gives the Euclidean norm of a vector or the |Frobenius| norm of a matrix.
+  - ``Norm(v)`` for ``v`` a vector or a matrix gives the Euclidean norm of a vector or the |Frobenius| norm of a matrix. More generally, for a tensor of any order, it is the square root of the sum of the squares of its components.
 
-  - ``Norm_sqr(v)`` for ``v`` a vector or a matrix gives the square of the Euclidean norm of a vector or of the |Frobenius| norm of a matrix. For a vector this is equivalent to ``v.v`` and for a matrix to ``m:m``.
+  - ``Norm_sqr(v)`` gives the square of ``Norm(v)``, the sum of the squares of the components of a tensor of any order. For a vector this is equivalent to ``v.v`` and for a matrix to ``m:m``.
 
-  - ``Normalized(v)`` for ``v`` a vector or a matrix gives ``v`` divided by its Euclidean (for vectors) or |Frobenius| (for matrices) norm. To avoid problems when ``v`` is close to 0, it is implemented as ``Normalized_reg(v, 1E-25)``. Use with care: the derivative at the origin of ``Normalized(v)*Norm(v)`` is wrong (it vanishes) and very different from the derivative of ``v``.
+  - ``Normalized(v)`` gives ``v``, a tensor of any order, divided by ``Norm(v)``. To avoid problems when ``v`` is close to 0, it is implemented as ``Normalized_reg(v, 1E-25)``. Use with care: the derivative at the origin of ``Normalized(v)*Norm(v)`` is wrong (it vanishes) and very different from the derivative of ``v``.
 
   - ``Normalized_reg(v, eps)`` for ``v`` a vector or a matrix gives a regularized version of ``Normalized(v)`` : ``v/sqrt(|v|*|v|+eps*eps)``.
 
