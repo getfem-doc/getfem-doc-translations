@@ -129,7 +129,7 @@ gf_fem_get
 
   ``string = gf_fem_get(fem F, 'char')``
 
-    Ouput a (unique) string representation of the fem.
+    Output a (unique) string representation of the fem.
     
     This can be used to perform comparisons between two different fem
     objects.

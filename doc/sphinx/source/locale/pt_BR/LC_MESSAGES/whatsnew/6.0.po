@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 04:26+0000\n"
+"POT-Creation-Date: 2026-12-31 05:35+0000\n"
 "PO-Revision-Date: 2026-12-01 15:21+0000\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/tkoyama010/teams/87607/pt_BR/)\n"
 "MIME-Version: 1.0\n"
@@ -164,6 +164,12 @@ msgstr ""
 
 #: ../source/whatsnew/6.0.rst:108
 msgid ""
+"The tests of the Python interface can be run with ``ctest`` in the cmake "
+"build. The Linux build on GitHub runs them, also for the pull requests."
+msgstr ""
+
+#: ../source/whatsnew/6.0.rst:111
+msgid ""
 "The GWFL operators ``Expm`` and ``Logm`` and their derivatives are computed "
 "with a spectral decomposition for the symmetric matrices of size at most 3 "
 "(Daleckii-Krein formula for the derivatives), which is several times faster "
@@ -171,7 +177,7 @@ msgid ""
 "law) and more accurate."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:114
+#: ../source/whatsnew/6.0.rst:117
 msgid ""
 "In the other cases (nonsymmetric matrices or size larger than 3), ``Expm`` "
 "and its derivative are computed with a Pade approximation (ported from Eigen"
@@ -179,7 +185,7 @@ msgid ""
 " 25 times faster."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:119
+#: ../source/whatsnew/6.0.rst:122
 msgid ""
 "One-point integration methods ``IM_SIMPLEX4D(1)``, ``IM_SIMPLEX5D(1)`` and "
 "``IM_SIMPLEX6D(1)`` for the simplices of dimension 4 to 6, and direct "
@@ -188,7 +194,7 @@ msgid ""
 " 6."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:125
+#: ../source/whatsnew/6.0.rst:128
 msgid ""
 "GWFL: the contractions of tensor products involving test functions are "
 "simplified at compile time (rules taken from GetFEM-rs): for instance "
@@ -196,7 +202,7 @@ msgid ""
 "``Div_Test2_u@Div_Test_u``, about 10 times faster in 3D."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:130
+#: ../source/whatsnew/6.0.rst:133
 msgid ""
 "GWFL: fix of the tensor product ``A@B`` when ``A`` contains the second test "
 "function and ``B`` the first one (or ``A`` the first test function and ``B``"
@@ -205,7 +211,7 @@ msgid ""
 "``(Grad_Test2_u@Grad_Test_u)(1,1,2,2)`` or ``(Test2_p@Grad_Test_u):Grad_u``."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:137
+#: ../source/whatsnew/6.0.rst:140
 msgid ""
 "GWFL: the matrix assembly is fused over the integration points of an element"
 " when the assembled expression is a sum of products of a tensor with the "
@@ -223,7 +229,7 @@ msgid ""
 "computed (up to 2.6 times faster for P4 elements in 3D)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:153
+#: ../source/whatsnew/6.0.rst:156
 msgid ""
 "The sparsity structure of the (real) tangent matrix of a model is now kept "
 "from an assembly to the next one (the values are set to zero instead of "
@@ -236,7 +242,7 @@ msgid ""
 "The tangent matrix may then contain some explicit zeros."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:164
+#: ../source/whatsnew/6.0.rst:167
 msgid ""
 "Lower cost of the loop on the elements and integration points of the generic"
 " assembly: the real point of an integration point is computed in place (no "
@@ -249,7 +255,7 @@ msgid ""
 "gradients of the base functions."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:174
+#: ../source/whatsnew/6.0.rst:177
 msgid ""
 "Faster addition of the element matrices to a sparse matrix of the generic "
 "assembly (``col_matrix<rsvector>``): the entries above the threshold are "
@@ -259,7 +265,7 @@ msgid ""
 " times faster (3D linear elasticity with P2 elements)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:182
+#: ../source/whatsnew/6.0.rst:185
 msgid ""
 "Faster computation of the value and gradient of a variable at the "
 "integration points (sums kept in registers, for fields of 1 to 3 components "
@@ -267,7 +273,7 @@ msgid ""
 "transformations in dimension 1 to 3."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:187
+#: ../source/whatsnew/6.0.rst:190
 msgid ""
 "Vector assembly fused over the integration points of an element when the "
 "assembled expression is a sum of products of the value or the gradient of "
@@ -278,7 +284,7 @@ msgid ""
 "problem."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:195
+#: ../source/whatsnew/6.0.rst:198
 msgid ""
 "Lower cost of the assemblies on faces (computation of the unit normal "
 "vector) and of the base function values copied at each integration point. "
@@ -286,27 +292,27 @@ msgid ""
 "assembly."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:200
+#: ../source/whatsnew/6.0.rst:203
 msgid ""
 "Faster access to slices of tensors in GWFL (``Grad_u(1,:)``, ...): strided "
 "copy instead of a multi-index loop (1.6 times faster assembly for "
 "expressions using them)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:204
+#: ../source/whatsnew/6.0.rst:207
 msgid ""
 "Faster iteration on the regions of convex faces: a contiguous copy of the "
 "region (kept until the region is changed) is iterated instead of its map, in"
 " serial code (up to 1.4 times faster assembly on a boundary in 2D)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:209
+#: ../source/whatsnew/6.0.rst:212
 msgid ""
 "Direct copy of the precomputed values of the base functions of a standard "
 "fem at each integration point."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:212
+#: ../source/whatsnew/6.0.rst:215
 msgid ""
 "Faster derivatives of Expm and Logm for small symmetric matrices (factorized"
 " Daleckii-Krein formula, about ten times fewer operations) and reuse of the "
@@ -314,13 +320,13 @@ msgid ""
 "(assembly of tangent matrices with an Ogden law 5 to 10 % faster)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:218
+#: ../source/whatsnew/6.0.rst:221
 msgid ""
 "Expm and Logm keep separately their last eigen decomposition (tangent "
 "matrices with an Ogden law 8 to 15 % faster)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:221
+#: ../source/whatsnew/6.0.rst:224
 msgid ""
 "Faster product of a matrix by a tensor depending on a test function (for "
 "instance F*Grad_Test_u), in one pass on the result (assembly of linearized "
@@ -328,7 +334,7 @@ msgid ""
 "faster)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:226
+#: ../source/whatsnew/6.0.rst:229
 msgid ""
 "Fused matrix assembly of sums with several times the same product of test "
 "functions (with different scalar factors, computed once) and of sums mixing "
@@ -336,14 +342,14 @@ msgid ""
 "stiffness and Div_Test_u*Div_Test2_u terms, 30 to 40 % faster)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:232
+#: ../source/whatsnew/6.0.rst:235
 msgid ""
 "Sym(A):Sym(B) and Skew(A):Skew(B) simplified into Sym(A):B and Skew(A):B in "
 "the semantic analysis (linearized elasticity written with Sym about 30 % "
 "faster)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:236
+#: ../source/whatsnew/6.0.rst:239
 msgid ""
 "Fused matrix assembly of products of vectorized gradients of test functions "
 "multiplied by matrices, such as "
@@ -352,20 +358,20 @@ msgid ""
 "coupling matrix (about 20 % faster for P2 elements)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:241
+#: ../source/whatsnew/6.0.rst:244
 msgid ""
 "Matrix assembly by the scalar block (format 10) also used when all the fused"
 " terms are block diagonal, as Grad_Test_u:(Grad_Test2_u*S) (about 45 % "
 "faster in 3D)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:245
+#: ../source/whatsnew/6.0.rst:248
 msgid ""
 "K, J and B of affine elements in dimension 2 and 3 computed at once "
 "(assembly of the P1 Laplacian about 10 % faster)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:248
+#: ../source/whatsnew/6.0.rst:251
 msgid ""
 "GWFL: factored test functions (method taken from GetFEM-rs). In a matrix "
 "term, the test functions of each variable are replaced by a fixed-size "
@@ -385,21 +391,21 @@ msgid ""
 "vector assembly (residuals of hyperelasticity, about 10 % faster)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:267
+#: ../source/whatsnew/6.0.rst:270
 msgid ""
 "The infinity norm of the element matrices (threshold of the addition to the "
 "global matrix) computed without branch: up to 1.4 times faster assembly of "
 "the elasticity terms on P2 tetrahedra."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:271
+#: ../source/whatsnew/6.0.rst:274
 msgid ""
 "Fused matrix assembly of the vectorized mass and stiffness terms: the scalar"
 " base functions read directly, without the copy of the vectorized test "
 "functions (about 10 % faster)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:275
+#: ../source/whatsnew/6.0.rst:278
 msgid ""
 "Factored test functions: the subtrees of constants (stand-ins of the test "
 "functions included) are evaluated once, at compilation. A matrix term whose "
@@ -413,7 +419,7 @@ msgid ""
 "times faster, depending on its form."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:288
+#: ../source/whatsnew/6.0.rst:291
 msgid ""
 "Factored test functions: a matrix term which is a sum of products of an "
 "expression of the first test function by an expression of the second one "
@@ -423,7 +429,7 @@ msgid ""
 "than the size of the stand-ins."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:295
+#: ../source/whatsnew/6.0.rst:298
 msgid ""
 "Insertion of the element matrices: the entries below the threshold skipped "
 "on the fly, without their prior compaction (assembly of the matrices 5 to 10"
@@ -431,7 +437,7 @@ msgid ""
 "zeros, as P2 elasticity on structured 3D meshes)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:301
+#: ../source/whatsnew/6.0.rst:304
 msgid ""
 "Models: the matrices of the linear bricks are merged column by column into "
 "the tangent matrix, whose structure is kept, instead of an addition entry by"
@@ -439,7 +445,7 @@ msgid ""
 " to 1.6 times faster)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:306
+#: ../source/whatsnew/6.0.rst:309
 msgid ""
 "Raytracing and projection transformations (contact): the face boxes kept "
 "from one assembly to the next while the master faces and their displacement "
@@ -448,7 +454,7 @@ msgid ""
 " the derivatives (identical results; contact terms 15 to 30 % faster)."
 msgstr ""
 
-#: ../source/whatsnew/6.0.rst:313
+#: ../source/whatsnew/6.0.rst:316
 msgid ""
 "Interpolate transformations: a single call per integration point when some "
 "terms need the derivatives of the transformation and others not (it was "

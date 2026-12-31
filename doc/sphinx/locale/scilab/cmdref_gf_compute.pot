@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GetFEM 5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 05:33+0000\n"
+"POT-Creation-Date: 2026-12-31 05:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -135,7 +135,7 @@ msgid "``UP = gf_compute(mesh_fem MF, vec U, 'eval on triangulated surface', int
 msgstr ""
 
 #: ../source/scilab/cmdref_gf_compute.rst:126
-msgid "[OBSOLETE FUNCTION! will be removed in a future release] Utility function designed for 2D triangular meshes : returns a list of triangles coordinates with interpolated U values. This can be used for the accurate visualization of data defined on a discontinous high order element. On output, the six first rows of UP contains the triangle coordinates, and the others rows contain the interpolated values of U (one for each triangle vertex) CVLIST may indicate the list of convex number that should be consider, if not used then all the mesh convexes will be used. U should be a row vector."
+msgid "[OBSOLETE FUNCTION! will be removed in a future release] Utility function designed for 2D triangular meshes : returns a list of triangles coordinates with interpolated U values. This can be used for the accurate visualization of data defined on a discontinuous high order element. On output, the six first rows of UP contains the triangle coordinates, and the others rows contain the interpolated values of U (one for each triangle vertex) CVLIST may indicate the list of convex number that should be consider, if not used then all the mesh convexes will be used. U should be a row vector."
 msgstr ""
 
 #: ../source/scilab/cmdref_gf_compute.rst:138
@@ -179,7 +179,7 @@ msgid "Extrapolate a field on another mesh_fem."
 msgstr ""
 
 #: ../source/scilab/cmdref_gf_compute.rst:159
-msgid "If the mesh of <literal>mfe</literal> is stricly included in the mesh of <literal>mf</literal>, this function does stricly the same job as gf_compute('interpolate_on'). However, if the mesh of <literal>mfe</literal> is not exactly included in <literal>mf</literal> (imagine interpolation between a curved refined mesh and a coarse mesh), then values which are outside <literal>mf</literal> will be extrapolated."
+msgid "If the mesh of <literal>mfe</literal> is strictly included in the mesh of <literal>mf</literal>, this function does strictly the same job as gf_compute('interpolate_on'). However, if the mesh of <literal>mfe</literal> is not exactly included in <literal>mf</literal> (imagine interpolation between a curved refined mesh and a coarse mesh), then values which are outside <literal>mf</literal> will be extrapolated."
 msgstr ""
 
 #: ../source/scilab/cmdref_gf_compute.rst:166
@@ -212,5 +212,5 @@ msgid "``gf_compute(mesh_fem MF, vec U, 'convect', mesh_fem mf_v, vec V, scalar 
 msgstr ""
 
 #: ../source/scilab/cmdref_gf_compute.rst:187
-msgid "Compute a convection of <literal>U</literal> with regards to a steady state velocity field <literal>V</literal> with a Characteristic-Galerkin method. The result is returned in-place in <literal>U</literal>. This method is restricted to pure Lagrange fems for U. <literal>mf_v</literal> should represent a continuous finite element method. <literal>dt</literal> is the integration time and <literal>nt</literal> is the number of integration step on the caracteristics. <literal>option</literal> is an option for the part of the boundary where there is a re-entrant convection. <literal>option = 'extrapolation'</literal> for an extrapolation on the nearest element, <literal>option = 'unchanged'</literal> for a constant value on that boundary or <literal>option = 'periodicity'</literal> for a peridiodic boundary. For this latter option the two vectors per_min, per_max has to be given and represent the limits of the periodic domain (on components where per_max[k] < per_min[k] no operation is done). This method is rather dissipative, but stable."
+msgid "Compute a convection of <literal>U</literal> with regards to a steady state velocity field <literal>V</literal> with a Characteristic-Galerkin method. The result is returned in-place in <literal>U</literal>. This method is restricted to pure Lagrange fems for U. <literal>mf_v</literal> should represent a continuous finite element method. <literal>dt</literal> is the integration time and <literal>nt</literal> is the number of integration step on the characteristics. <literal>option</literal> is an option for the part of the boundary where there is a re-entrant convection. <literal>option = 'extrapolation'</literal> for an extrapolation on the nearest element, <literal>option = 'unchanged'</literal> for a constant value on that boundary or <literal>option = 'periodicity'</literal> for a peridiodic boundary. For this latter option the two vectors per_min, per_max has to be given and represent the limits of the periodic domain (on components where per_max[k] < per_min[k] no operation is done). This method is rather dissipative, but stable."
 msgstr ""

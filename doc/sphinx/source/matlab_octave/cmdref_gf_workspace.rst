@@ -54,12 +54,12 @@ gf_workspace
 
   ``gf_workspace('stat')``
 
-    Print informations about variables in current workspace.
+    Print information about variables in current workspace.
 
 
   ``gf_workspace('stats')``
 
-    Print informations about all getfem variables.
+    Print information about all getfem variables.
 
 
   ``gf_workspace('keep', i[,j,k...])``

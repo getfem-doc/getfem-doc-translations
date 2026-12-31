@@ -83,7 +83,7 @@ gf_integ_get
 
   ``s = gf_integ_get(integ I, 'char')``
 
-    Ouput a (unique) string representation of the integration method.
+    Output a (unique) string representation of the integration method.
     
     This can be used to  comparisons between two different integ
     objects.

@@ -181,7 +181,7 @@ gf_asm
     Assembly of a boundary source term.
     
     <literal>G</literal> should be a [Qdim x N] matrix, where N is the number of dof
-    of <literal>mf_d</literal>, and Qdim is the dimension of the unkown u (that is set
+    of <literal>mf_d</literal>, and Qdim is the dimension of the unknown u (that is set
     when creating the mesh_fem).
     
     Return a vec object.
@@ -192,7 +192,7 @@ gf_asm
     Assembly of Dirichlet conditions of type <literal>h.u = r</literal>.
     
     Handle <literal>h.u = r</literal> where h is a square matrix (of any rank) whose
-    size is equal to the dimension of the unkown u. This matrix is
+    size is equal to the dimension of the unknown u. This matrix is
     stored in <literal>H</literal>, one column per dof in <literal>mf_d</literal>, each column containing
     the values of the matrix h stored in fortran order:
     
@@ -217,8 +217,8 @@ gf_asm
 
     Assembly of a boundary qu term.
     
-    <literal>q</literal> should be be a [Qdim x Qdim x N] array, where N is the number
-    of dof of <literal>mf_d</literal>, and Qdim is the dimension of the unkown u (that
+    <literal>q</literal> should be a [Qdim x Qdim x N] array, where N is the number
+    of dof of <literal>mf_d</literal>, and Qdim is the dimension of the unknown u (that
     is set when creating the mesh_fem).
     
     Return a spmat object.

@@ -182,7 +182,7 @@ gf_asm
     Assembly of a boundary source term.
     
     `G` should be a [Qdim x N] matrix, where N is the number of dof
-    of `mf_d`, and Qdim is the dimension of the unkown u (that is set
+    of `mf_d`, and Qdim is the dimension of the unknown u (that is set
     when creating the mesh_fem).
     
     Return a vec object.
@@ -193,7 +193,7 @@ gf_asm
     Assembly of Dirichlet conditions of type `h.u = r`.
     
     Handle `h.u = r` where h is a square matrix (of any rank) whose
-    size is equal to the dimension of the unkown u. This matrix is
+    size is equal to the dimension of the unknown u. This matrix is
     stored in `H`, one column per dof in `mf_d`, each column containing
     the values of the matrix h stored in fortran order:
     
@@ -218,8 +218,8 @@ gf_asm
 
     Assembly of a boundary qu term.
     
-    `q` should be be a [Qdim x Qdim x N] array, where N is the number
-    of dof of `mf_d`, and Qdim is the dimension of the unkown u (that
+    `q` should be a [Qdim x Qdim x N] array, where N is the number
+    of dof of `mf_d`, and Qdim is the dimension of the unknown u (that
     is set when creating the mesh_fem).
     
     Return a spmat object.
@@ -341,7 +341,7 @@ gf_asm
     Assembly of pdetool boundary conditions.
     
     `B` is the boundary matrix exported by pdetool, and `E` is the
-    edges array. `f_expr` is an optionnal expression (or vector) for
+    edges array. `f_expr` is an optional expression (or vector) for
     the volumic term. On return `Q, G, H, R, F` contain the assembled
     boundary conditions (`Q` and `H` are matrices), similar to the
     ones returned by the function ASSEMB from PDETOOL.

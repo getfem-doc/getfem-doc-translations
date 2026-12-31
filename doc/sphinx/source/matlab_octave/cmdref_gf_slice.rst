@@ -29,7 +29,7 @@ General constructor for slice objects.
     sl = gf_slice({'planar',+1,[0;0],[1;0]}, m, 5);
 
   cuts the original mesh with the half space {y>0}. Each convex of the
-  original mesh `m` is simplexified (for example a quadrangle is splitted
+  original mesh `m` is simplexified (for example a quadrangle is split
   into 2 triangles), and each simplex is refined 5 times.
 
   Slicing operations can be:
@@ -89,7 +89,7 @@ General constructor for slice objects.
       considered (i.e. it is equivalent to {'boundary',{'none'}}).
     
     * {'explode', mat Coef} :
-      Build an 'exploded' view of the mesh: each convex is shrinked (:math:`0 <
+      Build an 'exploded' view of the mesh: each convex is shrunk (:math:`0 <
       \text{Coef} \leq 1`). In the case of 3D convexes, only their faces are kept.
     
     * {'union', SLICEOP1, SLICEOP2} :
@@ -109,7 +109,7 @@ General constructor for slice objects.
     
     * {'mesh', mesh m} :
       Build a slice which is the intersection of the sliced mesh with another
-      mesh. The slice is such that all of its simplexes are stricly contained
+      mesh. The slice is such that all of its simplexes are strictly contained
       into a convex of each mesh.
     
 

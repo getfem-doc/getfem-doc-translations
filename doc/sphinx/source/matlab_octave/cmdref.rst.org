@@ -235,7 +235,7 @@ gf_asm
     Assembly of a boundary source term.
     
     `G` should be a [Qdim x N] matrix, where N is the number of dof
-    of `mf_d`, and Qdim is the dimension of the unkown u (that is set
+    of `mf_d`, and Qdim is the dimension of the unknown u (that is set
     when creating the mesh_fem).
     
     Return a vec object.
@@ -246,7 +246,7 @@ gf_asm
     Assembly of Dirichlet conditions of type `h.u = r`.
     
     Handle `h.u = r` where h is a square matrix (of any rank) whose
-    size is equal to the dimension of the unkown u. This matrix is
+    size is equal to the dimension of the unknown u. This matrix is
     stored in `H`, one column per dof in `mf_d`, each column containing
     the values of the matrix h stored in fortran order:
     
@@ -271,8 +271,8 @@ gf_asm
 
     Assembly of a boundary qu term.
     
-    `q` should be be a [Qdim x Qdim x N] array, where N is the number
-    of dof of `mf_d`, and Qdim is the dimension of the unkown u (that
+    `q` should be a [Qdim x Qdim x N] array, where N is the number
+    of dof of `mf_d`, and Qdim is the dimension of the unknown u (that
     is set when creating the mesh_fem).
     
     Return a spmat object.
@@ -394,7 +394,7 @@ gf_asm
     Assembly of pdetool boundary conditions.
     
     `B` is the boundary matrix exported by pdetool, and `E` is the
-    edges array. `f_expr` is an optionnal expression (or vector) for
+    edges array. `f_expr` is an optional expression (or vector) for
     the volumic term. On return `Q, G, H, R, F` contain the assembled
     boundary conditions (`Q` and `H` are matrices), similar to the
     ones returned by the function ASSEMB from PDETOOL.
@@ -524,7 +524,7 @@ gf_compute
     Utility function designed for 2D triangular meshes : returns a list
     of triangles coordinates with interpolated U values. This can be
     used for the accurate visualization of data defined on a
-    discontinous high order element. On output, the six first rows of UP
+    discontinuous high order element. On output, the six first rows of UP
     contains the triangle coordinates, and the others rows contain the
     interpolated values of U (one for each triangle vertex) CVLIST may
     indicate the list of convex number that should be consider, if not
@@ -553,8 +553,8 @@ gf_compute
 
     Extrapolate a field on another mesh_fem.
     
-    If the mesh of `mfe` is stricly included in the mesh of `mf`, this
-    function does stricly the same job as gf_compute('interpolate_on').
+    If the mesh of `mfe` is strictly included in the mesh of `mf`, this
+    function does strictly the same job as gf_compute('interpolate_on').
     However, if the mesh of `mfe` is not exactly included in `mf`
     (imagine interpolation between a curved refined mesh and a coarse
     mesh), then values which are outside `mf` will be
@@ -586,7 +586,7 @@ gf_compute
     in-place in `U`.
     This method is restricted to pure Lagrange fems for U. `mf_v` should
     represent a continuous finite element method. `dt` is the integration time
-    and `nt` is the number of integration step on the caracteristics. `option`
+    and `nt` is the number of integration step on the characteristics. `option`
     is an option for the part of the boundary where there is a re-entrant
     convection.
     `option = 'extrapolation'` for an extrapolation on the nearest element,
@@ -1184,7 +1184,7 @@ gf_fem_get
 
   ``string = gf_fem_get(fem F, 'char')``
 
-    Ouput a (unique) string representation of the fem.
+    Output a (unique) string representation of the fem.
     
     This can be used to perform comparisons between two different fem
     objects.
@@ -1473,7 +1473,7 @@ General constructor for integ objects.
        Gauss methods on triangles `k=1,3,5,6,7,8,9,10,13,17,19`.
      - IM_QUAD(k) :
        Gauss methods on quadrilaterons `k=2,3,5, ...,17`. Note that
-       IM_GAUSS_PARALLELEPIPED should be prefered for QK fem's.
+       IM_GAUSS_PARALLELEPIPED should be preferred for QK fem's.
      - IM_TETRAHEDRON(k) :
        Gauss methods on tetrahedrons `k=1,2,3,5,6 or 8`.
      - IM_SIMPLEX4D(3) :
@@ -1573,7 +1573,7 @@ gf_integ_get
 
   ``s = gf_integ_get(integ I, 'char')``
 
-    Ouput a (unique) string representation of the integration method.
+    Output a (unique) string representation of the integration method.
     
     This can be used to  comparisons between two different integ
     objects.
@@ -3440,7 +3440,7 @@ General constructor for mesh_im objects.
     The first levelset is always referred to with "a", the second
     with "b", and so on.
     
-     for intance INSIDE(a*b*c)
+     for instance INSIDE(a*b*c)
     
     CAUTION: this integration method will be defined only on elements
     cut by the level-set. For the 'ALL', 'INSIDE' and 'OUTSIDE' options
@@ -3588,7 +3588,7 @@ gf_mesh_im_set
     assigned to all convexes. It is possible to assign a specific
     integration method with an integration method handle `im` obtained
     via gf_integ('IM_SOMETHING'), or to let getfem choose a suitable
-    integration method with `im_degree` (choosen such that polynomials
+    integration method with `im_degree` (chosen such that polynomials
     of :math:`\text{degree} \leq \text{im\_degree}` are exactly integrated.
     If `im_degree=-1`, then the dummy integration method IM_NONE will
     be used.)
@@ -4294,12 +4294,12 @@ gf_model_get
        method is considered to diverge (default is 1e200; Newton's method
        with a line search).
     - 'lsolver', string SOLVER_NAME
-       select explicitely the solver used for the linear systems (the
+       select explicitly the solver used for the linear systems (the
        default value is 'auto', which lets getfem choose itself).
        Possible values are 'superlu', 'mumps' (if supported),
        'cg/ildlt', 'gmres/ilu' and 'gmres/ilut'.
     - 'lsearch', string LINE_SEARCH_NAME
-       select explicitely the line search method used for the linear systems (the
+       select explicitly the line search method used for the linear systems (the
        default value is 'default').
        Possible values are 'simplest', 'systematic', 'quadratic' or 'basic'.
     - 'rtol', scalar RTOL
@@ -4458,7 +4458,7 @@ gf_model_get
     so see the documentation of this function for the explanations.
     Basically, this brick computes the plastic strain
     and the plastic multiplier and stores them for the next step.
-    Additionaly, it copies the computed displacement to the data
+    Additionally, it copies the computed displacement to the data
     that stores the displacement of the previous time step (typically
     'u' to 'Previous_u'). It has to be called before any use of
     `compute_small_strain_elastoplasticity_Von_Mises`.
@@ -4770,7 +4770,7 @@ gf_model_set
 
     Add a data to the model linked to a mesh_fem. `name` is the data name,
     `sizes` an optional parameter which is either an
-    integer  or a vector of suplementary dimensions with respect to `mf`.
+    integer  or a vector of supplementary dimensions with respect to `mf`.
 
 
   ``gf_model_set(model M, 'add initialized fem data', string name, mesh_fem mf, vec V[, sizes])``
@@ -4778,7 +4778,7 @@ gf_model_set
     Add a data to the model linked to a mesh_fem. `name` is the data name.
     The data is initiakized with `V`. The data can be a scalar or vector
     field. `sizes` an optional parameter which is either an
-    integer or a vector of suplementary dimensions with respect to `mf`.
+    integer or a vector of supplementary dimensions with respect to `mf`.
 
 
   ``gf_model_set(model M, 'add data', string name, int size)``
@@ -4903,7 +4903,7 @@ gf_model_set
     variable of the model. CAUTION: the derivative of the
     transformation with used variable is taken into account in the
     computation of the tangen system. However, order two derivative is not
-    implemented, so such tranformation is not allowed in the definition
+    implemented, so such transformation is not allowed in the definition
     of a potential.
 
 
@@ -5015,7 +5015,7 @@ gf_model_set
 
     Adds a linear term given by a weak form language expression like
     gf_model_set(model M, 'add linear term') but for an integration on a direct
-    product of two domains, a first specfied by ``mim`` and ``region``
+    product of two domains, a first specified by ``mim`` and ``region``
     and a second one by ``secondary_domain`` which has to be declared
     first into the model.
 
@@ -5058,7 +5058,7 @@ gf_model_set
 
     Adds a nonlinear term given by a weak form language expression like
     gf_model_set(model M, 'add nonlinear term') but for an integration on a direct
-    product of two domains, a first specfied by ``mim`` and ``region``
+    product of two domains, a first specified by ``mim`` and ``region``
     and a second one by ``secondary_domain`` which has to be declared
     first into the model.
 
@@ -5083,7 +5083,7 @@ gf_model_set
 
     Adds a source term given by a weak form language expression like
     gf_model_set(model M, 'add source term') but for an integration on a direct
-    product of two domains, a first specfied by ``mim`` and ``region``
+    product of two domains, a first specified by ``mim`` and ``region``
     and a second one by ``secondary_domain`` which has to be declared
     first into the model.
 
@@ -5100,15 +5100,15 @@ gf_model_set
     This allows for instance to store a sub-expression of an assembly
     computation to be used on an other assembly. It can be used for instance
     to store the plastic strain in plasticity models.
-    `order` represents the order of assembly where this assignement has to be
+    `order` represents the order of assembly where this assignment has to be
     done (potential(0), weak form(1) or tangent system(2) or at each
     order(-1)). The default value is 1.
-    If before = 1, the the assignement is perfromed before the computation
+    If before = 1, the assignment is performed before the computation
     of the other assembly terms, such that the data can be used in the
     remaining of the assembly as an intermediary result (be careful that it is
     still considered as a data, no derivation of the expression is performed
     for the tangent system).
-    If before = 0 (default), the assignement is done after the assembly
+    If before = 0 (default), the assignment is done after the assembly
     terms.
 
 
@@ -5139,7 +5139,7 @@ gf_model_set
     not. If the data is a scalar or a matrix and the variable is vector
     valued then the term is added componentwise. An order four tensor data
     is allowed for vector valued variable only. The data can be constant or
-    describbed on a fem. Of course, when the data is a tensor describe on a
+    described on a fem. Of course, when the data is a tensor described on a
     finite element method (a tensor field) the data can be a huge vector.
     The components of the matrix/tensor have to be stored with the fortran
     order (columnwise) in the data vector (compatibility with blas). The
@@ -5241,7 +5241,7 @@ gf_model_set
     positive or negative. `theta = 1` corresponds to the standard symmetric
     method which is conditionally coercive for  `gamma0` small.
     `theta = -1` corresponds to the skew-symmetric method which is
-    inconditionally coercive. `theta = 0` (default) is the simplest method
+    unconditionally coercive. `theta = 0` (default) is the simplest method
     for which the second derivative of the Neumann term is not necessary
     even for nonlinear problems. Return the brick index in the model.
 
@@ -5317,7 +5317,7 @@ gf_model_set
     positive or negative. `theta = 1` corresponds to the standard symmetric
     method which is conditionally coercive for  `gamma0` small.
     `theta = -1` corresponds to the skew-symmetric method which is
-    inconditionally coercive. `theta = 0` is the simplest method
+    unconditionally coercive. `theta = 0` is the simplest method
     for which the second derivative of the Neumann term is not necessary
     even for nonlinear problems.
     Returns the brick index in the model.
@@ -5356,7 +5356,7 @@ gf_model_set
     where `H` is a matrix field.
     The region should be a boundary. The Dirichlet
     condition is prescribed with penalization. The penalization coefficient
-    is intially `coeff` and will be added to the data of the model.
+    is initially `coeff` and will be added to the data of the model.
     `dataname` is the right hand side of the Dirichlet condition.
     It could be constant or described on a fem; scalar or vector valued,
     depending on the variable on which the Dirichlet condition is prescribed.
@@ -5388,7 +5388,7 @@ gf_model_set
     positive or negative. `theta = 1` corresponds to the standard symmetric
     method which is conditionally coercive for  `gamma0` small.
     `theta = -1` corresponds to the skew-symmetric method which is
-    inconditionally coercive. `theta = 0` is the simplest method
+    unconditionally coercive. `theta = 0` is the simplest method
     for which the second derivative of the Neumann term is not necessary
     even for nonlinear problems. `Hname` is the data
     corresponding to the matrix field `H`. It has to be a constant matrix
@@ -5567,7 +5567,7 @@ gf_model_set
     `region` is an optional mesh region on which the term is added.
     If it is not specified, it is added
     on the whole mesh.
-    On two-dimensional meshes, the term will correpsond to a plain strain
+    On two-dimensional meshes, the term will correspond to a plane strain
     approximation. On three-dimensional meshes, it will correspond to the
     standard model.
     Return the brick index in the model.
@@ -5581,7 +5581,7 @@ gf_model_set
     `region` is an optional mesh region on which the term is added.
     If it is not specified, it is added
     on the whole mesh.
-    On two-dimensional meshes, the term will correpsond to a plain stress
+    On two-dimensional meshes, the term will correspond to a plane stress
     approximation. On three-dimensional meshes, it will correspond to the
     standard model.
     Return the brick index in the model.
@@ -5633,7 +5633,7 @@ gf_model_set
     variable `varname`. `lawname` is the constitutive law which
     could be 'SaintVenant Kirchhoff', 'Mooney Rivlin', 'Neo Hookean',
     'Ciarlet Geymonat' or 'Generalized Blatz Ko'.
-    'Mooney Rivlin' and 'Neo Hookean' law names have to be preceeded with
+    'Mooney Rivlin' and 'Neo Hookean' law names have to be preceded with
     the word 'Compressible' or 'Incompressible' to force using the
     corresponding version.
     The compressible version of these laws requires one additional material
@@ -5760,7 +5760,7 @@ gf_model_set
     
     - an expression for the initial bulk modulus K,
     - an expression for the initial shear modulus G,
-    - the name of a user predefined function that decribes
+    - the name of a user predefined function that describes
       the yield limit as a function of the hardening variable
       (both the yield limit and the hardening variable values are
       assumed to be Frobenius norms of appropriate stress and strain
@@ -5971,7 +5971,7 @@ gf_model_set
   ``gf_model_set(model M, 'shift variables for time integration')``
 
     Function used to shift the variables of a model to the data
-    corresponding of ther value on the previous time step for time
+    corresponding of their value on the previous time step for time
     integration schemes. For each variable for which a time integration
     scheme has been declared, the scheme is called to perform the shift.
     This function has to be called between two time steps.
@@ -5980,7 +5980,7 @@ gf_model_set
   ``gf_model_set(model M, 'perform init time derivative', scalar ddt)``
 
     By calling this function, indicates that the next solve will compute
-    the solution for a (very) small time step `ddt` in order to initalize
+    the solution for a (very) small time step `ddt` in order to initialize
     the data corresponding to the derivatives needed by time integration
     schemes (mainly the initial time derivative for order one in time
     problems  and the second order time derivative for second order in time
@@ -6160,7 +6160,7 @@ gf_model_set
     be described with the data `dataname_obstacle` being a signed distance to
     the obstacle (interpolated on a finite element method).
     `multname` should be a fem variable representing the contact stress.
-    An inf-sup condition beetween `multname` and `varname_u` is required.
+    An inf-sup condition between `multname` and `varname_u` is required.
     The augmentation parameter `dataname_r` should be chosen in a
     range of acceptabe values.
     The optional parameter `dataname_friction_coeff` is the friction
@@ -6205,7 +6205,7 @@ gf_model_set
     positive or negative. `theta = 1` corresponds to the standard symmetric
     method which is conditionally coercive for  `gamma0` small.
     `theta = -1` corresponds to the skew-symmetric method which is
-    inconditionally coercive. `theta = 0` is the simplest method
+    unconditionally coercive. `theta = 0` is the simplest method
     for which the second derivative of the Neumann term is not necessary.
     The optional parameter `dataname_friction_coeff` is the friction
     coefficient which could be constant or defined on a finite element
@@ -6229,7 +6229,7 @@ gf_model_set
     positive or negative. `theta = 1` corresponds to the standard symmetric
     method which is conditionally coercive for  `gamma0` small.
     `theta = -1` corresponds to the skew-symmetric method which is
-    inconditionally coercive. `theta = 0` is the simplest method
+    unconditionally coercive. `theta = 0` is the simplest method
     for which the second derivative of the Neumann term is not necessary.
     The optional parameter `dataname_friction_coeff` is the friction
     coefficient which could be constant or defined on a finite element
@@ -6251,7 +6251,7 @@ gf_model_set
     `theta` is a scalar value which can be positive or negative.
     `theta = 1` corresponds to the standard symmetric method which is
     conditionally coercive for  `gamma0` small.
-    `theta = -1` corresponds to the skew-symmetric method which is inconditionally coercive.
+    `theta = -1` corresponds to the skew-symmetric method which is unconditionally coercive.
     `theta = 0` is the simplest method for which the second derivative of
     the Neumann term is not necessary. The optional parameter `dataname_friction_coeff`
     is the friction coefficient which could be constant or defined on a finite element method.
@@ -6285,7 +6285,7 @@ gf_model_set
     parameters `slave1` and `slave2` declare if the regions defined in `rg1`
     and `rg2` are correspondingly considered as "slaves". By default
     `slave1` is true and `slave2` is false, i.e. `rg1` contains the slave
-    surfaces, while 'rg2' the master surfaces. Preferrably only one of
+    surfaces, while 'rg2' the master surfaces. Preferably only one of
     `slave1` and `slave2` is set to true.  The parameter `augmented_version`
     indicates the augmentation strategy : 1 for the non-symmetric
     Alart-Curnier augmented Lagrangian, 2 for the symmetric one (except for
@@ -6762,7 +6762,7 @@ General constructor for precond objects.
     Create an ILDLTT (Cholesky with filling) preconditioner for the
     (symmetric) sparse matrix `m`. The preconditioner may add at most
     `fillin` additional non-zero entries on each line. The default value
-    for `fillin` is 10, and the default threshold is1e-7.
+    for `fillin` is 10, and the default threshold is 1e-7.
 
 
   ``PC = gf_precond('ilut', spmat m[, int fillin[, scalar threshold]])``
@@ -6783,7 +6783,7 @@ General constructor for precond objects.
 
   ``PC = gf_precond('spmat', spmat m)``
 
-    Preconditioner given explicitely by a sparse matrix.
+    Preconditioner given explicitly by a sparse matrix.
 
 gf_precond_get
 -------------------------------------------
@@ -6874,7 +6874,7 @@ General constructor for slice objects.
     sl = gf_slice({'planar',+1,[0;0],[1;0]}, m, 5);
 
   cuts the original mesh with the half space {y>0}. Each convex of the
-  original mesh `m` is simplexified (for example a quadrangle is splitted
+  original mesh `m` is simplexified (for example a quadrangle is split
   into 2 triangles), and each simplex is refined 5 times.
 
   Slicing operations can be:
@@ -6934,7 +6934,7 @@ General constructor for slice objects.
       considered (i.e. it is equivalent to {'boundary',{'none'}}).
     
     * {'explode', mat Coef} :
-      Build an 'exploded' view of the mesh: each convex is shrinked (:math:`0 <
+      Build an 'exploded' view of the mesh: each convex is shrunk (:math:`0 <
       \text{Coef} \leq 1`). In the case of 3D convexes, only their faces are kept.
     
     * {'union', SLICEOP1, SLICEOP2} :
@@ -6954,7 +6954,7 @@ General constructor for slice objects.
     
     * {'mesh', mesh m} :
       Build a slice which is the intersection of the sliced mesh with another
-      mesh. The slice is such that all of its simplexes are stricly contained
+      mesh. The slice is such that all of its simplexes are strictly contained
       into a convex of each mesh.
     
 
@@ -7692,12 +7692,12 @@ gf_workspace
 
   ``gf_workspace('stat')``
 
-    Print informations about variables in current workspace.
+    Print information about variables in current workspace.
 
 
   ``gf_workspace('stats')``
 
-    Print informations about all getfem variables.
+    Print information about all getfem variables.
 
 
   ``gf_workspace('keep', i[,j,k...])``

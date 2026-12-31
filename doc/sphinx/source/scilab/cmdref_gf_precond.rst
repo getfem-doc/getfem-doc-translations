@@ -68,7 +68,7 @@ General constructor for precond objects.
     Create an ILDLTT (Cholesky with filling) preconditioner for the
     (symmetric) sparse matrix <literal>m</literal>. The preconditioner may add at most
     <literal>fillin</literal> additional non-zero entries on each line. The default value
-    for <literal>fillin</literal> is 10, and the default threshold is1e-7.
+    for <literal>fillin</literal> is 10, and the default threshold is 1e-7.
 
 
   ``PC = gf_precond('ilut', spmat m[, int fillin[, scalar threshold]])``
@@ -89,5 +89,5 @@ General constructor for precond objects.
 
   ``PC = gf_precond('spmat', spmat m)``
 
-    Preconditioner given explicitely by a sparse matrix.
+    Preconditioner given explicitly by a sparse matrix.
 

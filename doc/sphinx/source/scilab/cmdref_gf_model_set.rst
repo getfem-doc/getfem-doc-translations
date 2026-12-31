@@ -225,7 +225,7 @@ gf_model_set
 
     Add a data to the model linked to a mesh_fem. <literal>name</literal> is the data name,
     <literal>sizes</literal> an optional parameter which is either an
-    integer  or a vector of suplementary dimensions with respect to <literal>mf</literal>.
+    integer  or a vector of supplementary dimensions with respect to <literal>mf</literal>.
 
 
   ``gf_model_set(model M, 'add initialized fem data', string name, mesh_fem mf, vec V[, sizes])``
@@ -233,7 +233,7 @@ gf_model_set
     Add a data to the model linked to a mesh_fem. <literal>name</literal> is the data name.
     The data is initiakized with <literal>V</literal>. The data can be a scalar or vector
     field. <literal>sizes</literal> an optional parameter which is either an
-    integer or a vector of suplementary dimensions with respect to <literal>mf</literal>.
+    integer or a vector of supplementary dimensions with respect to <literal>mf</literal>.
 
 
   ``gf_model_set(model M, 'add data', string name, int size)``
@@ -358,7 +358,7 @@ gf_model_set
     variable of the model. CAUTION: the derivative of the
     transformation with used variable is taken into account in the
     computation of the tangen system. However, order two derivative is not
-    implemented, so such tranformation is not allowed in the definition
+    implemented, so such transformation is not allowed in the definition
     of a potential.
 
 
@@ -470,7 +470,7 @@ gf_model_set
 
     Adds a linear term given by a weak form language expression like
     gf_model_set(model M, 'add linear term') but for an integration on a direct
-    product of two domains, a first specfied by <literal></literal>mim<literal></literal> and <literal></literal>region<literal></literal>
+    product of two domains, a first specified by <literal></literal>mim<literal></literal> and <literal></literal>region<literal></literal>
     and a second one by <literal></literal>secondary_domain<literal></literal> which has to be declared
     first into the model.
 
@@ -513,7 +513,7 @@ gf_model_set
 
     Adds a nonlinear term given by a weak form language expression like
     gf_model_set(model M, 'add nonlinear term') but for an integration on a direct
-    product of two domains, a first specfied by <literal></literal>mim<literal></literal> and <literal></literal>region<literal></literal>
+    product of two domains, a first specified by <literal></literal>mim<literal></literal> and <literal></literal>region<literal></literal>
     and a second one by <literal></literal>secondary_domain<literal></literal> which has to be declared
     first into the model.
 
@@ -538,7 +538,7 @@ gf_model_set
 
     Adds a source term given by a weak form language expression like
     gf_model_set(model M, 'add source term') but for an integration on a direct
-    product of two domains, a first specfied by <literal></literal>mim<literal></literal> and <literal></literal>region<literal></literal>
+    product of two domains, a first specified by <literal></literal>mim<literal></literal> and <literal></literal>region<literal></literal>
     and a second one by <literal></literal>secondary_domain<literal></literal> which has to be declared
     first into the model.
 
@@ -555,15 +555,15 @@ gf_model_set
     This allows for instance to store a sub-expression of an assembly
     computation to be used on an other assembly. It can be used for instance
     to store the plastic strain in plasticity models.
-    <literal>order</literal> represents the order of assembly where this assignement has to be
+    <literal>order</literal> represents the order of assembly where this assignment has to be
     done (potential(0), weak form(1) or tangent system(2) or at each
     order(-1)). The default value is 1.
-    If before = 1, the the assignement is perfromed before the computation
+    If before = 1, the assignment is performed before the computation
     of the other assembly terms, such that the data can be used in the
     remaining of the assembly as an intermediary result (be careful that it is
     still considered as a data, no derivation of the expression is performed
     for the tangent system).
-    If before = 0 (default), the assignement is done after the assembly
+    If before = 0 (default), the assignment is done after the assembly
     terms.
 
 
@@ -594,7 +594,7 @@ gf_model_set
     not. If the data is a scalar or a matrix and the variable is vector
     valued then the term is added componentwise. An order four tensor data
     is allowed for vector valued variable only. The data can be constant or
-    describbed on a fem. Of course, when the data is a tensor describe on a
+    described on a fem. Of course, when the data is a tensor described on a
     finite element method (a tensor field) the data can be a huge vector.
     The components of the matrix/tensor have to be stored with the fortran
     order (columnwise) in the data vector (compatibility with blas). The
@@ -696,7 +696,7 @@ gf_model_set
     positive or negative. <literal>theta = 1</literal> corresponds to the standard symmetric
     method which is conditionally coercive for  <literal>gamma0</literal> small.
     <literal>theta = -1</literal> corresponds to the skew-symmetric method which is
-    inconditionally coercive. <literal>theta = 0</literal> (default) is the simplest method
+    unconditionally coercive. <literal>theta = 0</literal> (default) is the simplest method
     for which the second derivative of the Neumann term is not necessary
     even for nonlinear problems. Return the brick index in the model.
 
@@ -772,7 +772,7 @@ gf_model_set
     positive or negative. <literal>theta = 1</literal> corresponds to the standard symmetric
     method which is conditionally coercive for  <literal>gamma0</literal> small.
     <literal>theta = -1</literal> corresponds to the skew-symmetric method which is
-    inconditionally coercive. <literal>theta = 0</literal> is the simplest method
+    unconditionally coercive. <literal>theta = 0</literal> is the simplest method
     for which the second derivative of the Neumann term is not necessary
     even for nonlinear problems.
     Returns the brick index in the model.
@@ -811,7 +811,7 @@ gf_model_set
     where <literal>H</literal> is a matrix field.
     The region should be a boundary. The Dirichlet
     condition is prescribed with penalization. The penalization coefficient
-    is intially <literal>coeff</literal> and will be added to the data of the model.
+    is initially <literal>coeff</literal> and will be added to the data of the model.
     <literal>dataname</literal> is the right hand side of the Dirichlet condition.
     It could be constant or described on a fem; scalar or vector valued,
     depending on the variable on which the Dirichlet condition is prescribed.
@@ -843,7 +843,7 @@ gf_model_set
     positive or negative. <literal>theta = 1</literal> corresponds to the standard symmetric
     method which is conditionally coercive for  <literal>gamma0</literal> small.
     <literal>theta = -1</literal> corresponds to the skew-symmetric method which is
-    inconditionally coercive. <literal>theta = 0</literal> is the simplest method
+    unconditionally coercive. <literal>theta = 0</literal> is the simplest method
     for which the second derivative of the Neumann term is not necessary
     even for nonlinear problems. <literal>Hname</literal> is the data
     corresponding to the matrix field <literal>H</literal>. It has to be a constant matrix
@@ -1022,7 +1022,7 @@ gf_model_set
     <literal>region</literal> is an optional mesh region on which the term is added.
     If it is not specified, it is added
     on the whole mesh.
-    On two-dimensional meshes, the term will correpsond to a plain strain
+    On two-dimensional meshes, the term will correspond to a plane strain
     approximation. On three-dimensional meshes, it will correspond to the
     standard model.
     Return the brick index in the model.
@@ -1036,7 +1036,7 @@ gf_model_set
     <literal>region</literal> is an optional mesh region on which the term is added.
     If it is not specified, it is added
     on the whole mesh.
-    On two-dimensional meshes, the term will correpsond to a plain stress
+    On two-dimensional meshes, the term will correspond to a plane stress
     approximation. On three-dimensional meshes, it will correspond to the
     standard model.
     Return the brick index in the model.
@@ -1088,7 +1088,7 @@ gf_model_set
     variable <literal>varname</literal>. <literal>lawname</literal> is the constitutive law which
     could be 'SaintVenant Kirchhoff', 'Mooney Rivlin', 'Neo Hookean',
     'Ciarlet Geymonat' or 'Generalized Blatz Ko'.
-    'Mooney Rivlin' and 'Neo Hookean' law names have to be preceeded with
+    'Mooney Rivlin' and 'Neo Hookean' law names have to be preceded with
     the word 'Compressible' or 'Incompressible' to force using the
     corresponding version.
     The compressible version of these laws requires one additional material
@@ -1215,7 +1215,7 @@ gf_model_set
     
     - an expression for the initial bulk modulus K,
     - an expression for the initial shear modulus G,
-    - the name of a user predefined function that decribes
+    - the name of a user predefined function that describes
       the yield limit as a function of the hardening variable
       (both the yield limit and the hardening variable values are
       assumed to be Frobenius norms of appropriate stress and strain
@@ -1426,7 +1426,7 @@ gf_model_set
   ``gf_model_set(model M, 'shift variables for time integration')``
 
     Function used to shift the variables of a model to the data
-    corresponding of ther value on the previous time step for time
+    corresponding of their value on the previous time step for time
     integration schemes. For each variable for which a time integration
     scheme has been declared, the scheme is called to perform the shift.
     This function has to be called between two time steps.
@@ -1435,7 +1435,7 @@ gf_model_set
   ``gf_model_set(model M, 'perform init time derivative', scalar ddt)``
 
     By calling this function, indicates that the next solve will compute
-    the solution for a (very) small time step <literal>ddt</literal> in order to initalize
+    the solution for a (very) small time step <literal>ddt</literal> in order to initialize
     the data corresponding to the derivatives needed by time integration
     schemes (mainly the initial time derivative for order one in time
     problems  and the second order time derivative for second order in time
@@ -1615,7 +1615,7 @@ gf_model_set
     be described with the data <literal>dataname_obstacle</literal> being a signed distance to
     the obstacle (interpolated on a finite element method).
     <literal>multname</literal> should be a fem variable representing the contact stress.
-    An inf-sup condition beetween <literal>multname</literal> and <literal>varname_u</literal> is required.
+    An inf-sup condition between <literal>multname</literal> and <literal>varname_u</literal> is required.
     The augmentation parameter <literal>dataname_r</literal> should be chosen in a
     range of acceptabe values.
     The optional parameter <literal>dataname_friction_coeff</literal> is the friction
@@ -1660,7 +1660,7 @@ gf_model_set
     positive or negative. <literal>theta = 1</literal> corresponds to the standard symmetric
     method which is conditionally coercive for  <literal>gamma0</literal> small.
     <literal>theta = -1</literal> corresponds to the skew-symmetric method which is
-    inconditionally coercive. <literal>theta = 0</literal> is the simplest method
+    unconditionally coercive. <literal>theta = 0</literal> is the simplest method
     for which the second derivative of the Neumann term is not necessary.
     The optional parameter <literal>dataname_friction_coeff</literal> is the friction
     coefficient which could be constant or defined on a finite element
@@ -1684,7 +1684,7 @@ gf_model_set
     positive or negative. <literal>theta = 1</literal> corresponds to the standard symmetric
     method which is conditionally coercive for  <literal>gamma0</literal> small.
     <literal>theta = -1</literal> corresponds to the skew-symmetric method which is
-    inconditionally coercive. <literal>theta = 0</literal> is the simplest method
+    unconditionally coercive. <literal>theta = 0</literal> is the simplest method
     for which the second derivative of the Neumann term is not necessary.
     The optional parameter <literal>dataname_friction_coeff</literal> is the friction
     coefficient which could be constant or defined on a finite element
@@ -1706,7 +1706,7 @@ gf_model_set
     <literal>theta</literal> is a scalar value which can be positive or negative.
     <literal>theta = 1</literal> corresponds to the standard symmetric method which is
     conditionally coercive for  <literal>gamma0</literal> small.
-    <literal>theta = -1</literal> corresponds to the skew-symmetric method which is inconditionally coercive.
+    <literal>theta = -1</literal> corresponds to the skew-symmetric method which is unconditionally coercive.
     <literal>theta = 0</literal> is the simplest method for which the second derivative of
     the Neumann term is not necessary. The optional parameter <literal>dataname_friction_coeff</literal>
     is the friction coefficient which could be constant or defined on a finite element method.
@@ -1740,7 +1740,7 @@ gf_model_set
     parameters <literal>slave1</literal> and <literal>slave2</literal> declare if the regions defined in <literal>rg1</literal>
     and <literal>rg2</literal> are correspondingly considered as "slaves". By default
     <literal>slave1</literal> is true and <literal>slave2</literal> is false, i.e. <literal>rg1</literal> contains the slave
-    surfaces, while 'rg2' the master surfaces. Preferrably only one of
+    surfaces, while 'rg2' the master surfaces. Preferably only one of
     <literal>slave1</literal> and <literal>slave2</literal> is set to true.  The parameter <literal>augmented_version</literal>
     indicates the augmentation strategy : 1 for the non-symmetric
     Alart-Curnier augmented Lagrangian, 2 for the symmetric one (except for

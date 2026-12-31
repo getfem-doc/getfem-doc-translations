@@ -127,7 +127,7 @@ gf_compute
     Utility function designed for 2D triangular meshes : returns a list
     of triangles coordinates with interpolated U values. This can be
     used for the accurate visualization of data defined on a
-    discontinous high order element. On output, the six first rows of UP
+    discontinuous high order element. On output, the six first rows of UP
     contains the triangle coordinates, and the others rows contain the
     interpolated values of U (one for each triangle vertex) CVLIST may
     indicate the list of convex number that should be consider, if not
@@ -156,8 +156,8 @@ gf_compute
 
     Extrapolate a field on another mesh_fem.
     
-    If the mesh of <literal>mfe</literal> is stricly included in the mesh of <literal>mf</literal>, this
-    function does stricly the same job as gf_compute('interpolate_on').
+    If the mesh of <literal>mfe</literal> is strictly included in the mesh of <literal>mf</literal>, this
+    function does strictly the same job as gf_compute('interpolate_on').
     However, if the mesh of <literal>mfe</literal> is not exactly included in <literal>mf</literal>
     (imagine interpolation between a curved refined mesh and a coarse
     mesh), then values which are outside <literal>mf</literal> will be
@@ -189,7 +189,7 @@ gf_compute
     in-place in <literal>U</literal>.
     This method is restricted to pure Lagrange fems for U. <literal>mf_v</literal> should
     represent a continuous finite element method. <literal>dt</literal> is the integration time
-    and <literal>nt</literal> is the number of integration step on the caracteristics. <literal>option</literal>
+    and <literal>nt</literal> is the number of integration step on the characteristics. <literal>option</literal>
     is an option for the part of the boundary where there is a re-entrant
     convection.
     <literal>option = 'extrapolation'</literal> for an extrapolation on the nearest element,
